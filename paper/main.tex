@@ -26,7 +26,7 @@ season), we treat the random partner draw as a natural experiment: each team's o
 opponents' strength is measured from its other events that season, leaving out the event being studied. A
 randomly drawn partner's strength moves a team's win rate as much as the team's own strength (ratio
 \prPB{} and \prHS{} in two exploration seasons; \prOU{}, \prSU{} and \prTP{} in three held-out seasons
-analysed against a frozen plan). Within an event, a team's win rate in half of its matches agrees weakly
+analyzed against a frozen plan). Within an event, a team's win rate in half of its matches agrees weakly
 with the other half (median Spearman \shWinRange{}), while ridge OPR, a rating built from alliance scores in
 the same matches, agrees at \shOprRange{}. Ratings built only from qualification matches call
 \elDiffRange{} percentage points more elimination winners than the official ranking on at least
@@ -76,7 +76,7 @@ schedule six to ten. Surrogate appearances, used to fill a schedule, do not coun
 
 \paragraph{Strength ratings from alliance scores.} OPR estimates each team's contribution to its
 alliance's score by least squares on the event's alliance-level scores; CCWM does the same for the
-winning margin and so credits defence \citep{gardner2016}. Expected Points Added extends Elo to points
+winning margin and so credits defense \citep{gardner2016}. Expected Points Added extends Elo to points
 for FRC \citep{statbotics}. \citet{lim2018} compared OPR-type models with the FRC ranking for the 2018
 championship divisions and asked how many qualification matches are needed. Community TrueSkill
 ratings exist for VEX \citep{vrcdata,trueskill} but have not been evaluated in print. More generally,
@@ -98,11 +98,11 @@ between teams of players \citep{cohen2021}; tournament schedules are rarely stud
 All data come from the VEX Events API (version 2), which publishes every sanctioned event's schedule,
 match scores and official rankings. We downloaded every V5RC event in five seasons. Push Back (2025--26)
 and High Stakes (2024--25) were used for exploration; Over Under (2023--24) and Spin Up (2022--23) were
-downloaded but not analysed until the analysis plan was frozen (Section~\ref{sec:design}). Tipping Point (2021--22) was added afterwards as a further replication: the prediction for it was
+downloaded but not analyzed until the analysis plan was frozen (Section~\ref{sec:design}). Tipping Point (2021--22) was added afterwards as a further replication: the prediction for it was
 added to the plan, and committed, before its data were downloaded. Qualification
 matches recorded as 0--0 were dropped as unplayed placeholders. Ratings use every qualification
 appearance; ranks and Win Points come from the published rankings table. Table~\ref{tab:data}
-summarises the data.
+summarizes the data.
 
 \begin{table}[t]
 \centering\small
@@ -114,7 +114,7 @@ summarises the data.
 \section{Methods}
 
 \subsection{Alliance-score model and ratings}
-For an event with teams $i=1,\dots,n$, the score of alliance $\{a,b\}$ in a match is modelled as
+For an event with teams $i=1,\dots,n$, the score of alliance $\{a,b\}$ in a match is modeled as
 \begin{equation}
 y = \mu + \theta_a + \theta_b + \varepsilon,
 \end{equation}
@@ -128,7 +128,7 @@ $\hat\tau/\hat\sigma$ is the event's signal-to-noise ratio.
 \subsection{Partner luck as a natural experiment}
 For each target event (at least 24 teams, or a Signature, Regional, State, National or World event)
 we estimate every team's season strength from all of its \emph{other} events that season: a ridge
-regression of within-event standardised alliance scores on team indicators, refitted with the target
+regression of within-event standardized alliance scores on team indicators, refitted with the target
 event left out. A team's own strength, the mean strength of its scheduled partners and the mean strength
 of its scheduled opponents are then known before the event's results. We regress the team's win rate (wins plus half of ties, divided by
 counted matches; Autonomous Win Points are left out so that the outcome is the match result
@@ -140,7 +140,7 @@ bootstrap over events \citep{efron1993}.
 
 Because the draw is the identifying assumption, we test it. For each event we compare the observed
 correlation between a team's strength and its partners' mean strength with the same correlation after
-randomly relabelling teams on the real schedule, which reproduces the small negative correlation that
+randomly relabeling teams on the real schedule, which reproduces the small negative correlation that
 drawing partners without replacement creates. A pooled $z$ statistic near zero means the schedule is
 consistent with a random draw.
 
@@ -172,9 +172,9 @@ frozen and hashed before the confirmation seasons were opened. H1: the partner-t
 interval lies above 0.5. H2: ridge OPR calls more elimination winners than the official ranking, with
 the interval above zero. H3: ridge OPR predicts next-event rank better than current rank does. H4: ridge
 OPR is more reproducible than win rate in the median event and in most events. H5: the schedule check
-gives $|z|<3$. Each confirmation season was analysed once with the frozen code. A fifth season, Tipping
+gives $|z|<3$. Each confirmation season was analyzed once with the frozen code. A fifth season, Tipping
 Point, was then run with the same code as a replication, with one added prediction (P6) recorded before
-its data were downloaded: because Tipping Point centred on mobile goals that both alliances fought over \citep{vexqa807}, CCWM should call elimination
+its data were downloaded: because Tipping Point centered on mobile goals that both alliances fought over \citep{vexqa807}, CCWM should call elimination
 winners at least as well as ridge OPR.
 
 \section{Results}
@@ -241,10 +241,10 @@ On elimination matches, which the ratings never saw, ridge OPR called \elRoprPB{
 Back against \elRankPB{}\% for the official ranking, a difference of \elDiffPB{} points (95\% CI
 \elDiffCIPB{}) on \elNPB{} matches (Figure~\ref{fig:elims}). The difference was \elDiffHS{},
 \elDiffOU{}, \elDiffSU{} and \elDiffTP{} points in the other seasons. Average Win Points alone is barely better than the
-rank. CCWM, which credits defence, was never better than ridge OPR, including in Tipping Point, where
+rank. CCWM, which credits defense, was never better than ridge OPR, including in Tipping Point, where
 opposing robots fought directly over shared mobile goals \citep{vexqa807}. We had predicted in advance that it would be at least as good
 there; it was
-\ccwmMinusOprTP{} points behind. Either defence did not dominate scores even there, or CCWM's extra noise,
+\ccwmMinusOprTP{} points behind. Either defense did not dominate scores even there, or CCWM's extra noise,
 since it also absorbs the opponents' match noise, outweighs what it gains. At the team's next event, ridge OPR predicts its rank percentile better than its current rank
 percentile does in every season (Table~\ref{tab:results}; for example Spearman \nxOprPB{} against \nxRankPB{}
 in Push Back).
@@ -270,7 +270,7 @@ smallest elimination gain had a lower bound of \elCIlo{} points, against a thres
 
 \begin{table}[t]
 \centering\small
-\caption{Pre-registered hypotheses in the held-out seasons, each analysed once with the frozen code. P6 was
+\caption{Pre-registered hypotheses in the held-out seasons, each analyzed once with the frozen code. P6 was
 added for Tipping Point before its data were downloaded.}
 \label{tab:hyp}
 \input{tab_hyp.tex}
@@ -315,20 +315,20 @@ winners and better predict the next event. That does not by itself mean events s
 \paragraph{Where the information is lost.} A follow-up simulation, run after the plan was frozen,
 separates two sources of error (32 teams, 8 matches; signal-to-noise 0.7 and 1.3). Win rate alone puts
 \dcWinLo{} and \dcWinHi{} of the true top eight in the top eight. Removing the partner and opponent draw
-from each win, using the teams' \emph{true} strengths, which no organiser could know, raises this only to
+from each win, using the teams' \emph{true} strengths, which no organizer could know, raises this only to
 \dcAdjLo{} and \dcAdjHi{}. Ranking by ridge OPR, estimated from the same matches, reaches \dcOprLo{} and
 \dcOprHi{}. The partner draw is a large part of any single result, but most of what the ranking misses
 is lost when a match score is reduced to a win or a loss. The official tiebreakers, which use the losing
 alliance's score, recover a little of it (\dcOffLo{} and \dcOffHi{}).
 
-\paragraph{What organisers could change.} Four options follow from the results, in increasing order of
+\paragraph{What organizers could change.} Four options follow from the results, in increasing order of
 disruption. (1) Publish a score-based rating next to the official ranking, so that alliance captains,
 who already scout, and award committees can see it; this changes no incentive. (2) Use a rating as the
 first tiebreaker after Win Points instead of Autonomous Points; in simulation this helps only a little,
 because most of the error is in Win Points themselves. (3) Add qualification matches where time allows;
 the gain is real but slow, about a fifth of a true top-eight team per two extra matches. (4) Seed by a
 score-based rating. This is the only change that moved simulated seeding accuracy by about one team, but it
-changes what teams play for: a team ranked by points has less reason to play defence or to protect a
+changes what teams play for: a team ranked by points has less reason to play defense or to protect a
 lead, and more reason to inflate its own alliance's score. A margin-based rating such as CCWM keeps the
 incentive to stop the opponent; in our data it was never more accurate than ridge OPR and usually
 slightly less. One change
@@ -355,7 +355,7 @@ credit.
 In VEX qualification, the strength of a randomly drawn partner moves a team's record as much as the
 team's own strength. The resulting ranking is only moderately reproducible, and simple score-based
 ratings built from the same matches recover information it discards. These findings held in two
-exploration seasons, in two confirmation seasons and in a fifth replication season, all analysed against a
+exploration seasons, in two confirmation seasons and in a fifth replication season, all analyzed against a
 frozen plan.
 
 \section*{Data and code availability}
@@ -387,8 +387,8 @@ balanced partners (strongest with weakest in each group of four, using a noisy p
 second half (teams grouped by current Win Points, either first-and-second against third-and-fourth or
 first-and-fourth against second-and-third); Win Points with an OPR tiebreak; ranking by average margin,
 ridge CCWM, OPR and ridge OPR; skewed (log-normal) strengths; no Autonomous Win Point and a common
-Autonomous Win Point; and a defence component in which each opponent lowers the alliance's score by an
-amount correlated with its own strength. With defence equal to 60\% of the spread of offence, ridge OPR
+Autonomous Win Point; and a defense component in which each opponent lowers the alliance's score by an
+amount correlated with its own strength. With defense equal to 60\% of the spread of offence, ridge OPR
 loses most of its advantage and CCWM becomes the best rating; in the real data ridge OPR beat or tied CCWM in
 every season, including Tipping Point, where contact over shared goals was central.
 
@@ -407,7 +407,7 @@ attenuates the own and partner coefficients alike, because a partner mean averag
 strengths are measured as precisely as the team's own; the ratio is therefore approximately unbiased.
 Restricting to teams with at least 20 outside alliance appearances lowers the ratio slightly (Section~\ref{sec:partner}) but leaves it well above the 0.5 threshold.
 
-\paragraph{Randomisation check.} An earlier version of the check used full-season strengths, which
+\paragraph{Randomization check.} An earlier version of the check used full-season strengths, which
 include the target event; partners who won together then share that event's noise, and the check
 wrongly suggested non-random schedules ($z = 7.5$ in Push Back, on the part of the season downloaded at that point). The reported check uses
 leave-one-event-out strengths.
