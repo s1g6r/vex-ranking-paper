@@ -51,6 +51,18 @@ for s in SEASONS:
     mac(f"twBestM{t}", f"{100 * tw['best_missed_matched']:.0f}")
     mac(f"topOverlap{t}", f"{8 * d['top8_overlap_ropr_mean']:.1f}")
 
+# range of the noise-share across seasons
+tg = [100 * S[s]["tango_median_share"] for s in SEASONS]
+mac("tangoRange", f"{min(tg):.0f}--{max(tg):.0f}")
+
+# post-hoc: schedule effect in ranking places (pooled over the seasons in the file)
+spp = os.path.join(OUT, "schedule_places.csv")
+if os.path.exists(spp):
+    SP = pd.read_csv(spp)
+    mac("spTeams", f"{SP.median_teams.median():.0f}"); mac("spShift", f"{SP.mean_shift.mean():.1f}")
+    mac("spPninety", f"{SP.p90_shift.mean():.0f}"); mac("spKept", f"{8 * SP.top8_kept.mean():.1f}")
+    mac("spSeasons", str(len(SP)))
+
 # placeholders for seasons not analysed yet, so the draft compiles
 done_tags = [TAG[s] for s in SEASONS]
 if done_tags:

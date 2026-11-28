@@ -3,6 +3,23 @@
 Every number here comes from `out/summary.json` (real data) or the named `out/sim_*.csv` (simulation).
 Newest entries first.
 
+## 2026-11-27: confirmation season 1, Over Under (181), frozen code
+
+Run once with the code and plan hashed at freeze (`sha256sum -c out/freeze_hashes.txt` passed before the
+run). 1,355 event-divisions, 78,669 qualification matches; median 31 teams, 6.1 matches per team.
+
+| Hypothesis | Result | Verdict |
+| --- | --- | --- |
+| H1 partner / own effect, CI lower bound > 0.5 | 0.97 (0.92-1.03); 991 events, 35,790 teams | supported |
+| H2 ridge OPR minus rank on eliminations, CI > 0 | 76.7% vs 75.0%, +1.7 pts (0.9-2.4), 12,544 matches | supported |
+| H3 ridge OPR beats rank pct at predicting next-event rank | 0.376 vs 0.332, difference 0.044 (0.038-0.051) | supported |
+| H4 ridge OPR more reproducible | reliability 0.64 vs 0.45, median difference 0.19; 84% of events | supported |
+| H5 schedule random, abs(z) < 3 | z = 0.01 | supported |
+
+Also: teams with >= 20 outside appearances, ratio 0.89 (0.82-0.96); CCWM equal to ridge OPR on
+eliminations (76.7%); simulated true top 8 seeded top 8, official 4.7, ridge OPR 5.5 (direct and matched
+noise level coincide, 0.61); best team misses the top 8 in 17% of simulated events.
+
 ## 2026-11-27: plan frozen
 
 `PLAN.md` frozen before any analysis of seasons 181 and 173. Hashes of the plan and every script at
