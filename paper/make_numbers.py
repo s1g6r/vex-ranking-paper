@@ -51,7 +51,7 @@ for s in SEASONS:
     mac(f"twBestM{t}", f"{100 * tw['best_missed_matched']:.0f}")
     mac(f"topOverlap{t}", f"{8 * d['top8_overlap_ropr_mean']:.1f}")
 
-# min-max ranges across the analysed seasons (used in abstract and summary sentences)
+# min-max ranges across the analyzed seasons (used in abstract and summary sentences)
 def rng_(vals, fmt):
     lo, hi = fmt(min(vals)), fmt(max(vals))
     if min(vals) < 0:
@@ -100,7 +100,7 @@ if os.path.exists(dcp):
                     ("margin_true_adjusted", "dcMarg"), ("ridge_opr", "dcOpr")]:
         mac(nm + "Lo", f"{DC.loc[0.7, col]:.1f}"); mac(nm + "Hi", f"{DC.loc[1.3, col]:.1f}")
 
-# placeholders for seasons not analysed yet, so the draft compiles
+# placeholders for seasons not analyzed yet, so the draft compiles
 done_tags = [TAG[s] for s in SEASONS]
 if done_tags:
     first = done_tags[0]
@@ -120,7 +120,7 @@ def row(label, fn):
     return " & ".join([label] + [fn(S[s]) for s in SEASONS]) + r" \\"
 
 data_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, sub, r"\midrule",
-    row("Event-divisions analysed", lambda d: num(d["calib"]["events"])),
+    row("Event-divisions analyzed", lambda d: num(d["calib"]["events"])),
     row("Qualification matches", lambda d: num(d["calib"]["matches"])),
     row("Median teams per event", lambda d: f"{d['calib']['teams_median']:.0f}"),
     row("Median matches per team", lambda d: f"{d['calib']['mpt_median']:.1f}"),
@@ -133,7 +133,7 @@ res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\mid
     row("Partner / own effect", lambda d: f2(d["luck"]["partner_ratio"])),
     row("\\quad 95\\% CI", lambda d: ci2(d["luck"]["partner_ratio_ci"])),
     row("Mean opponent / own effect", lambda d: f2(d["luck"]["opponent_ratio"])),
-    row("Randomisation check $z$", lambda d: f2(d["randcheck"]["z"])),
+    row("Randomization check $z$", lambda d: f2(d["randcheck"]["z"])),
     r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Reproducibility within an event (E7), median event}} \\",
     row("Half-vs-half, win rate", lambda d: f2(d["splithalf"]["half_win"])),
     row("Half-vs-half, ridge OPR", lambda d: f2(d["splithalf"]["half_ropr"])),
@@ -174,10 +174,10 @@ if hyp_rows:
         [" & ".join([lab] + [("--" if h[i] is None else verdict(h[i])) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
             "H1 partner/own effect, CI above 0.5", "H2 ridge OPR beats rank on eliminations",
             "H3 ridge OPR beats rank on next-event rank", "H4 ridge OPR more reproducible",
-            "H5 schedule random ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defence game)"])
+            "H5 schedule random ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defense game)"])
          if i < 5 or any(h[5] is not None for _, h in hyp_rows)] + [r"\bottomrule", r"\end{tabular}"])
 else:
-    hyp_tab = r"\emph{Confirmation seasons not yet analysed.}"
+    hyp_tab = r"\emph{Confirmation seasons not yet analyzed.}"
 
 with open(os.path.join(os.path.dirname(__file__), "numbers.tex"), "w") as fh:
     fh.write("\n".join(macros) + "\n")
