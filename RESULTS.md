@@ -113,3 +113,35 @@ Retained failures and corrections:
 Simulated fixes (32 teams, 8 matches; `out/sim_fixes.csv`), true top 8 seeded top 8, at noise 0.7 / 1.3:
 today's rule 5.1 / 5.6; Swiss-style second half 5.1 / 5.8; win points with OPR tiebreak 5.2 / 5.7;
 rank by ridge OPR 5.9 / 6.8; pair strong with weak 3.3 / 4.2. Each extra 2 matches adds about 0.2.
+
+## Post-hoc checks after self-review (28 Nov 2026)
+
+Added after a referee-style read of the draft. None of these were in the frozen plan; the frozen
+results stay the headline. Every check run is listed. Code: `code/posthoc_*.py`; numbers in
+`out/posthoc_summary.json`.
+
+1. What a record is made of (`posthoc_decompose.py`). Share of the spread in win rate at an event
+   (mean over events with 24+ teams): own strength 46 / 44 / 41 / 39 / 34 %, partners and opponents
+   21 / 20 / 20 / 20 / 19 %, match noise 33 / 36 / 39 / 40 / 47 % (PB / HS / OU / SU / TP).
+   Own share = split-half reliability of win rate; draw share from a margin model; noise = remainder.
+   Checked on 1,200 simulated events: own share understated by about 5 points, draw share within 1.
+   First version took the noise share from the model too; it understated own strength by about 7-8
+   points (ridge ratings are shrunk), so it was replaced. A moment-matched rescaling was also tried
+   and did not help.
+2. Eliminations with probabilities (`posthoc_elims.py`). Cross-validated log-loss, folds grouped by
+   event. Adding ridge OPR to the rank lowers log-loss by 0.034-0.063 per match (z 20-35, event
+   clustered). Adding the rank to ridge OPR changes little. Chronological Elo (K = 64, chosen on Push
+   Back quals only): before the event it is worse than the rank; after the event's quals it is about
+   as good as ridge OPR; pre-event Elo plus in-event ridge OPR beats ridge OPR alone in every season.
+3. Season strength measure (`posthoc_strength.py`). Simulated seasons with a true ratio of 1 (24
+   seasons: plain, regions, strong regions with little travel, regions plus improvement): the E2
+   pipeline recovered 1.00-1.01 on average in every setting. Real data, sample of up to 300 events per
+   season: event-intercept model, earlier-events-only strength, and unknown teams dropped all give
+   ratios near 1 (see summary file; earlier-events-only is lowest, about 0.91-0.94).
+4. Fairer split-half (`posthoc_splithalf.py`). Official-style order per half (win points, then losing
+   alliance score, then high score; AWP and autonomous bonus not recoverable): median half-vs-half
+   Spearman 0.25-0.33, barely above raw win rate; ridge OPR 0.37-0.53 and more reproducible in 77-90%
+   of events.
+5. Data appendix (`posthoc_datacount.py`, `fetch_teams.py`). Filter counts per season. About 27-31%
+   of teams are listed as middle school and 41-45% of E2 events mix grades. On single-grade events the
+   partner ratio is 0.94-1.00 and the record split is close to the full result.
