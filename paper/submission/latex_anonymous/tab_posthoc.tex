@@ -1,0 +1,28 @@
+\begin{tabular}{lccccc}
+\toprule
+ & Push Back & High Stakes & Over Under & Spin Up & Tipping Point \\
+\midrule
+\multicolumn{6}{l}{\emph{Share of the spread in win rate at an event, mean over events (\%)}} \\
+Team's own strength & 46 & 44 & 41 & 39 & 34 \\
+Partners and opponents drawn & 21 & 20 & 20 & 20 & 19 \\
+Match-to-match noise & 33 & 36 & 39 & 40 & 47 \\
+Events & 982 & 925 & 868 & 664 & 470 \\
+\multicolumn{6}{l}{\emph{Half-vs-half Spearman, median event}} \\
+Win rate (as E7) & 0.31 & 0.30 & 0.29 & 0.28 & 0.25 \\
+Official-style order & 0.33 & 0.33 & 0.31 & 0.31 & 0.25 \\
+Ridge OPR (as E7) & 0.47 & 0.53 & 0.47 & 0.52 & 0.37 \\
+\multicolumn{6}{l}{\emph{Elimination matches, cross-validated log-loss (lower is better)}} \\
+Official rank & 0.476 & 0.522 & 0.533 & 0.560 & 0.575 \\
+Ridge OPR & 0.418 & 0.460 & 0.495 & 0.498 & 0.546 \\
+Rank and ridge OPR & 0.414 & 0.459 & 0.486 & 0.497 & 0.541 \\
+Season Elo before the event & 0.503 & 0.553 & 0.547 & 0.572 & 0.601 \\
+Season Elo after qualification & 0.413 & 0.482 & 0.480 & 0.513 & 0.547 \\
+Season Elo before + ridge OPR & 0.394 & 0.450 & 0.463 & 0.484 & 0.531 \\
+Brier score, rank / ridge OPR & 0.156 / 0.135 & 0.174 / 0.150 & 0.178 / 0.163 & 0.189 / 0.164 & 0.196 / 0.184 \\
+\multicolumn{6}{l}{\emph{Partner / own ratio under other strength measures (sample of up to 300 events)}} \\
+Original measure, same sample & 1.16 & 1.00 & 0.95 & 0.99 & 1.03 \\
+Season model with event intercepts & 1.07 & 1.01 & 0.99 & 0.99 & 1.05 \\
+Earlier events only & 1.12 & 0.91 & 0.94 & 0.93 & 0.91 \\
+Original, unknown teams dropped & 1.18 & 0.98 & 1.01 & 1.00 & 0.99 \\
+\bottomrule
+\end{tabular}

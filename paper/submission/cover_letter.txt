@@ -1,0 +1,27 @@
+Dear Dr. Fellingham,
+
+Please consider the enclosed manuscript, "How Much of a Robotics Ranking Is the Robot? Partner Luck and
+Ranking Accuracy in VEX Qualification," for publication in the Journal of Quantitative Analysis in Sports.
+
+The VEX V5 Robotics Competition is a large amateur competition: more than a thousand sanctioned
+tournaments a season for middle and high school teams, with regional, state and world championships.
+Like doubles formats in other sports, each qualification match pairs a team with a randomly drawn partner
+against two randomly drawn opponents, and teams are ranked by the alliance's wins. The paper asks how much
+of that ranking reflects the team's own robot. Using every published event from five seasons, it treats
+the random draw as a natural experiment, splits records into own strength, the draw and match noise,
+tests score-based ratings on matches they never saw, and simulates rule changes. Three of the five seasons
+were held out and analyzed once against an analysis plan frozen in advance; the one prediction that
+failed is reported.
+
+I believe the paper fits the journal's scope on amateur competition and on the design of ranking systems,
+and its methods apply to any competition that ranks individuals from shared team results, including
+FIRST robotics and rotating-partner formats.
+
+The manuscript has not been published and is not under consideration elsewhere. All data are public, and
+code is available at an anonymized repository for review. The use of AI tools is disclosed on the title
+page. The author competes in this competition as a member of a team; no team's individual results are
+reported.
+
+Sincerely,
+Sagar Raut
+rs1g6r@gmail.com
