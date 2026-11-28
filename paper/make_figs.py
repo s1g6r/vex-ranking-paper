@@ -1,0 +1,100 @@
+"""Paper figures, drawn from the analysis outputs. Usage: python paper/make_figs.py"""
+import json, os
+import numpy as np, pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+BASE = os.path.join(os.path.dirname(__file__), "..")
+OUT = os.path.join(BASE, "out"); FIG = os.path.join(os.path.dirname(__file__), "figs")
+os.makedirs(FIG, exist_ok=True)
+S = json.load(open(os.path.join(OUT, "summary.json")))
+SEASONS = [s for s in ["197", "190", "181", "173"] if s in S]
+NAME = {"197": "Push Back 25-26", "190": "High Stakes 24-25", "181": "Over Under 23-24", "173": "Spin Up 22-23"}
+ROLE = {"197": "exploration", "190": "exploration", "181": "confirmation", "173": "confirmation"}
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.edgecolor": GRID, "axes.labelcolor": TEXT,
+                     "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.grid": True, "axes.axisbelow": True,
+                     "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
+                     "legend.frameon": False, "lines.linewidth": 2, "figure.dpi": 200})
+ylab = [f"{NAME[s]}\n({ROLE[s]})" for s in SEASONS]
+Y = np.arange(len(SEASONS))[::-1]
+
+
+def save(fig, name):
+    fig.tight_layout(); fig.savefig(os.path.join(FIG, name)); plt.close(fig)
+
+
+# Figure 1: partner and opponent effects relative to own effect
+fig, ax = plt.subplots(figsize=(6.2, 2.6))
+for y, s in zip(Y, SEASONS):
+    L = S[s]["luck"]
+    ax.errorbar(L["partner_ratio"], y, xerr=[[L["partner_ratio"] - L["partner_ratio_ci"][0]], [L["partner_ratio_ci"][1] - L["partner_ratio"]]],
+                fmt="o", color=BLUE, ms=5, elinewidth=2, capsize=0)
+    ax.text(L["partner_ratio_ci"][1] + 0.03, y, f"{L['partner_ratio']:.2f}", va="center", color=TEXT, fontsize=8)
+ax.axvline(1, color=TEXT2, lw=1); ax.axvline(0.5, color=GRID, lw=1, ls="-")
+ax.text(1.0, Y.max() + 0.55, "partner counts as much as you", ha="center", color=TEXT2, fontsize=7)
+ax.text(0.5, Y.max() + 0.55, "confirmation threshold", ha="center", color=TEXT2, fontsize=7)
+ax.set_yticks(Y, ylab); ax.set_xlim(0, 1.4); ax.set_ylim(-0.6, Y.max() + 0.9)
+ax.set_xlabel("Effect of mean partner strength on win rate, relative to own strength (95% CI)")
+ax.grid(axis="y", visible=False)
+save(fig, "fig_partner.pdf")
+
+# Figure 2: split-half reproducibility per event
+fig, ax = plt.subplots(figsize=(6.2, 2.8))
+for y, s in zip(Y, SEASONS):
+    SH = pd.read_parquet(os.path.join(OUT, f"splithalf_{s}.parquet"))
+    for off, col, colr, lab in [(0.17, "half_win", "#9c9c9c", "Win rate"), (-0.17, "half_ropr", BLUE, "Ridge OPR")]:
+        v = SH[col].dropna()
+        q1, med, q3 = np.percentile(v, [25, 50, 75])
+        ax.plot([q1, q3], [y + off, y + off], color=colr, lw=5, solid_capstyle="butt", alpha=0.45)
+        ax.plot(med, y + off, "o", color=colr, ms=5, label=lab if s == SEASONS[0] else None)
+ax.set_yticks(Y, ylab); ax.set_xlim(-0.1, 1); ax.grid(axis="y", visible=False)
+ax.set_xlabel("Spearman correlation between the two halves of an event")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=8)
+save(fig, "fig_splithalf.pdf")
+
+# Figure 3: elimination accuracy by method
+fig, ax = plt.subplots(figsize=(6.2, 2.8))
+for y, s in zip(Y, SEASONS):
+    e = S[s]["elims"]
+    for k, col, lab, mk in [("common_rank", "#9c9c9c", "Official rank", "o"), ("common_ccwm", AQUA, "CCWM", "s"),
+                            ("common_ropr", BLUE, "Ridge OPR", "D")]:
+        ax.plot(100 * e[k], y, mk, color=col, ms=5, label=lab if s == SEASONS[0] else None)
+        if k == "common_ropr":
+            lo, hi = e["common_ropr_ci"]
+ax.set_yticks(Y, ylab); ax.grid(axis="y", visible=False)
+ax.set_xlabel("Elimination matches called correctly (%)")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), fontsize=8, ncol=3)
+save(fig, "fig_elims.pdf")
+
+# Figure 4: simulation, seeding accuracy vs matches per team
+g = pd.read_csv(os.path.join(OUT, "sim_grid.csv")); g = g[g.n == 32]
+fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.6), sharey=True)
+for ax, snr in zip(axes, [0.7, 1.2]):
+    for rk, col, lab in [("official", "#9c9c9c", "Official ranking"), ("ridge_opr", BLUE, "Ridge OPR")]:
+        d = g[(g.snr == snr) & (g.ranker == rk)].sort_values("m")
+        ax.plot(d.m, d.topk * 8, color=col, marker="o", ms=3.5, label=lab)
+    ax.set_title(f"signal-to-noise {snr}", fontsize=8, loc="left", color=TEXT2)
+    ax.set_xlabel("Qualification matches per team"); ax.set_ylim(3, 8)
+axes[0].set_ylabel("True top 8 seeded top 8")
+axes[0].legend(fontsize=7, loc="upper left")
+save(fig, "fig_sim.pdf")
+
+# Figure 5: simulated fixes
+F = pd.read_csv(os.path.join(OUT, "sim_fixes.csv")); F = F[F.m == 8]
+order = [("random schedule", "official", "Current rule"), ("swiss second half (split)", "official", "Swiss-style second half"),
+         ("random schedule", "wp_then_opr", "Win Points, OPR tiebreak"), ("random schedule", "ridge_opr", "Rank by ridge OPR"),
+         ("strong partnered with weak", "official", "Pair strong with weak")]
+fig, ax = plt.subplots(figsize=(6.2, 2.6))
+for j, (snr, col, lab) in enumerate([(0.7, "#9dc8f7", "signal-to-noise 0.7"), (1.3, BLUE, "signal-to-noise 1.3")]):
+    vals = [F[(F.snr == snr) & (F.variant == v) & (F.ranker == r)].top8.values[0] for v, r, _ in order]
+    ax.barh(np.arange(len(order)) + (j - 0.5) * 0.36, vals, height=0.32, color=col, label=lab)
+    for i, v in enumerate(vals):
+        ax.text(v + 0.06, i + (j - 0.5) * 0.36, f"{v:.1f}", va="center", fontsize=7, color=TEXT)
+ax.grid(axis="y", visible=False); ax.set_yticks(range(len(order)), [l for _, _, l in order]); ax.invert_yaxis()
+ax.set_xlim(0, 8); ax.set_xlabel("True top 8 seeded top 8 (32 teams, 8 matches per team)")
+ax.legend(fontsize=7, loc="lower right")
+save(fig, "fig_fixes.pdf")
+print("figures for", SEASONS)

@@ -7,3 +7,12 @@ out/calib_*.csv
 __pycache__/
 *.pyc
 .DS_Store
+paper/build.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.log
+paper/*.out
+figs/

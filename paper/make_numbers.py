@@ -1,0 +1,136 @@
+"""Turn out/summary.json and the simulation CSVs into LaTeX macros and tables, so every number in the
+paper is generated from the analysis outputs rather than typed. Usage: python paper/make_numbers.py"""
+import json, os
+import numpy as np, pandas as pd
+
+BASE = os.path.join(os.path.dirname(__file__), "..")
+OUT = os.path.join(BASE, "out")
+S = json.load(open(os.path.join(OUT, "summary.json")))
+SEASONS = [s for s in ["197", "190", "181", "173"] if s in S]
+TAG = {"197": "PB", "190": "HS", "181": "OU", "173": "SU"}
+NAME = {"197": "Push Back", "190": "High Stakes", "181": "Over Under", "173": "Spin Up"}
+YEAR = {"197": "2025--26", "190": "2024--25", "181": "2023--24", "173": "2022--23"}
+ROLE = {"197": "Exploration", "190": "Exploration", "181": "Confirmation", "173": "Confirmation"}
+
+f2 = lambda x: f"{x:.2f}"
+pct = lambda x: f"{100 * x:.1f}"
+pts = lambda x: f"{100 * x:+.1f}"
+ci2 = lambda c: f"{c[0]:.2f}--{c[1]:.2f}"
+cipts = lambda c: f"{100 * c[0]:+.1f} to {100 * c[1]:+.1f}"
+num = lambda x: f"{int(round(x)):,}".replace(",", "{,}")
+
+macros = []
+def mac(name, val):
+    macros.append(f"\\newcommand{{\\{name}}}{{{val}}}")
+
+for s in SEASONS:
+    d, t = S[s], TAG[s]
+    c, L, L20, rc, sh, e, n, tw = (d["calib"], d["luck"], d["luck_min20"], d["randcheck"], d["splithalf"],
+                                    d["elims"], d["next"], d["twin_matched"])
+    mac(f"nEvents{t}", num(c["events"])); mac(f"nMatches{t}", num(c["matches"]))
+    mac(f"snr{t}", f2(c["snr_median"])); mac(f"tango{t}", f"{100 * d['tango_median_share']:.0f}")
+    mac(f"awp{t}", pct(c["awp_mean"]))
+    mac(f"pr{t}", f2(L["partner_ratio"])); mac(f"prCI{t}", ci2(L["partner_ratio_ci"]))
+    mac(f"prTwenty{t}", f2(L20["partner_ratio"])); mac(f"prTwentyCI{t}", ci2(L20["partner_ratio_ci"]))
+    mac(f"orat{t}", f2(L["opponent_ratio"])); mac(f"lnEv{t}", num(L["n_events"])); mac(f"lnTeam{t}", num(L["n_teams"]))
+    mac(f"rcz{t}", f2(rc["z"])); mac(f"rcobs{t}", f"{rc['obs']:.3f}"); mac(f"rcnull{t}", f"{rc['null']:.3f}")
+    mac(f"shWin{t}", f2(sh["half_win"])); mac(f"shOpr{t}", f2(sh["half_ropr"]))
+    mac(f"relWin{t}", f2(sh["rel_win"])); mac(f"relOpr{t}", f2(sh["rel_ropr"]))
+    mac(f"shBetter{t}", f"{100 * sh['ropr_better_share']:.0f}"); mac(f"shEv{t}", num(sh["events"]))
+    mac(f"elN{t}", num(e["common_n"])); mac(f"elRank{t}", pct(e["common_rank"])); mac(f"elRopr{t}", pct(e["common_ropr"]))
+    mac(f"elCcwm{t}", pct(e["common_ccwm"])); mac(f"elOpr{t}", pct(e["common_opr"])); mac(f"elWp{t}", pct(e["common_avg_wp"]))
+    mac(f"elDiff{t}", pts(e["diff_ropr_vs_rank"])); mac(f"elDiffCI{t}", cipts(e["diff_ropr_vs_rank_ci"]))
+    mac(f"nxRank{t}", f2(n["pct->next_pct"])); mac(f"nxOpr{t}", f2(n["ropr_z->next_pct"]))
+    mac(f"nxRankR{t}", f2(n["pct->next_ropr_z"])); mac(f"nxOprR{t}", f2(n["ropr_z->next_ropr_z"]))
+    if "diff_ropr_vs_pct_nextrank_ci" in n:
+        mac(f"nxDiffCI{t}", f"{n['diff_ropr_vs_pct_nextrank_ci'][0]:.3f}--{n['diff_ropr_vs_pct_nextrank_ci'][1]:.3f}")
+    mac(f"nxPairs{t}", num(n["pairs"]))
+    mac(f"twOffD{t}", f"{tw['off_top8_direct']:.1f}"); mac(f"twOffM{t}", f"{tw['off_top8_matched']:.1f}")
+    mac(f"twOprD{t}", f"{tw['ropr_top8_direct']:.1f}"); mac(f"twOprM{t}", f"{tw['ropr_top8_matched']:.1f}")
+    mac(f"twSnrM{t}", f2(tw["snr_matched"])); mac(f"twBestD{t}", f"{100 * tw['best_missed_direct']:.0f}")
+    mac(f"twBestM{t}", f"{100 * tw['best_missed_matched']:.0f}")
+    mac(f"topOverlap{t}", f"{8 * d['top8_overlap_ropr_mean']:.1f}")
+
+# placeholders for seasons not analysed yet, so the draft compiles
+done_tags = [TAG[s] for s in SEASONS]
+if done_tags:
+    first = done_tags[0]
+    base_names = sorted({m[len("\\newcommand{\\"):].split("}")[0][:-len(first)] for m in macros if m.split("}")[0].endswith(first)})
+    for t in ["PB", "HS", "OU", "SU"]:
+        if t not in done_tags:
+            for b in base_names:
+                mac(f"{b}{t}", "\\textbf{[pending]}")
+
+# pooled exploration figures used in the abstract
+ex = [s for s in ["197", "190"] if s in S]
+cols = "l" + "c" * len(SEASONS)
+head = " & ".join([""] + [f"{NAME[s]}" for s in SEASONS]) + r" \\"
+sub = " & ".join([""] + [f"{YEAR[s]}, {ROLE[s].lower()}" for s in SEASONS]) + r" \\"
+
+def row(label, fn):
+    return " & ".join([label] + [fn(S[s]) for s in SEASONS]) + r" \\"
+
+data_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, sub, r"\midrule",
+    row("Event-divisions analysed", lambda d: num(d["calib"]["events"])),
+    row("Qualification matches", lambda d: num(d["calib"]["matches"])),
+    row("Median teams per event", lambda d: f"{d['calib']['teams_median']:.0f}"),
+    row("Median matches per team", lambda d: f"{d['calib']['mpt_median']:.1f}"),
+    row("Median signal-to-noise", lambda d: f2(d["calib"]["snr_median"])),
+    row("AWP earned per team-match (\\%)", lambda d: pct(d["calib"]["awp_mean"])),
+    r"\bottomrule", r"\end{tabular}"])
+
+res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+    r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Partner luck (E2)}} \\",
+    row("Partner / own effect", lambda d: f2(d["luck"]["partner_ratio"])),
+    row("\\quad 95\\% CI", lambda d: ci2(d["luck"]["partner_ratio_ci"])),
+    row("Mean opponent / own effect", lambda d: f2(d["luck"]["opponent_ratio"])),
+    row("Randomisation check $z$", lambda d: f2(d["randcheck"]["z"])),
+    r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Reproducibility within an event (E7), median event}} \\",
+    row("Half-vs-half, win rate", lambda d: f2(d["splithalf"]["half_win"])),
+    row("Half-vs-half, ridge OPR", lambda d: f2(d["splithalf"]["half_ropr"])),
+    row("Events where ridge OPR is more reproducible (\\%)", lambda d: f"{100 * d['splithalf']['ropr_better_share']:.0f}"),
+    r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Elimination winners called correctly, \% (E3)}} \\",
+    row("Official rank", lambda d: pct(d["elims"]["common_rank"])),
+    row("Average Win Points", lambda d: pct(d["elims"]["common_avg_wp"])),
+    row("OPR", lambda d: pct(d["elims"]["common_opr"])),
+    row("Ridge OPR", lambda d: pct(d["elims"]["common_ropr"])),
+    row("CCWM", lambda d: pct(d["elims"]["common_ccwm"])),
+    row("Ridge OPR $-$ rank (points)", lambda d: pts(d["elims"]["diff_ropr_vs_rank"])),
+    row("\\quad 95\\% CI", lambda d: cipts(d["elims"]["diff_ropr_vs_rank_ci"])),
+    row("Matches", lambda d: num(d["elims"]["common_n"])),
+    r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Predicting the team's rank at its next event, Spearman (E5)}} \\",
+    row("Rank percentile now", lambda d: f2(d["next"]["pct->next_pct"])),
+    row("Ridge OPR now", lambda d: f2(d["next"]["ropr_z->next_pct"])),
+    row("Team-event pairs", lambda d: num(d["next"]["pairs"])),
+    r"\bottomrule", r"\end{tabular}"])
+
+def verdict(ok):
+    return "supported" if ok else "\\textbf{not supported}"
+
+hyp_rows = []
+for s in SEASONS:
+    if ROLE[s] != "Confirmation":
+        continue
+    d = S[s]
+    h1 = d["luck"]["partner_ratio_ci"][0] > 0.5
+    h2 = d["elims"]["diff_ropr_vs_rank_ci"][0] > 0
+    h3 = d["next"].get("diff_ropr_vs_pct_nextrank_ci", [np.nan])[0] > 0
+    h4 = d["splithalf"]["rel_diff_median"] > 0 and d["splithalf"]["ropr_better_share"] > 0.5
+    h5 = abs(d["randcheck"]["z"]) < 3
+    hyp_rows.append((s, [h1, h2, h3, h4, h5]))
+if hyp_rows:
+    hyp_tab = "\n".join([r"\begin{tabular}{l" + "c" * len(hyp_rows) + "}", r"\toprule",
+        " & ".join(["Hypothesis"] + [NAME[s] for s, _ in hyp_rows]) + r" \\", r"\midrule"] +
+        [" & ".join([lab] + [verdict(h[i]) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
+            "H1 partner/own effect, CI above 0.5", "H2 ridge OPR beats rank on eliminations",
+            "H3 ridge OPR beats rank on next-event rank", "H4 ridge OPR more reproducible",
+            "H5 schedule random ($|z|<3$)"])] + [r"\bottomrule", r"\end{tabular}"])
+else:
+    hyp_tab = r"\emph{Confirmation seasons not yet analysed.}"
+
+with open(os.path.join(os.path.dirname(__file__), "numbers.tex"), "w") as fh:
+    fh.write("\n".join(macros) + "\n")
+for name, body in [("tab_data.tex", data_tab), ("tab_results.tex", res_tab), ("tab_hyp.tex", hyp_tab)]:
+    with open(os.path.join(os.path.dirname(__file__), name), "w") as fh:
+        fh.write(body + "\n")
+print("seasons", SEASONS, "macros", len(macros))
