@@ -59,9 +59,9 @@ save(fig, "fig_splithalf.pdf")
 fig, ax = plt.subplots(figsize=(6.2, 2.8))
 for y, s in zip(Y, SEASONS):
     e = S[s]["elims"]
-    for k, col, lab, mk in [("common_rank", "#9c9c9c", "Official rank", "o"), ("common_ccwm", AQUA, "CCWM", "s"),
-                            ("common_ropr", BLUE, "Ridge OPR", "D")]:
-        ax.plot(100 * e[k], y, mk, color=col, ms=5, label=lab if s == SEASONS[0] else None)
+    for k, col, lab, mk, dy in [("common_rank", "#9c9c9c", "Official rank", "o", 0.0), ("common_ccwm", AQUA, "CCWM", "s", 0.12),
+                                ("common_ropr", BLUE, "Ridge OPR", "D", -0.12)]:
+        ax.plot(100 * e[k], y + dy, mk, color=col, ms=5, label=lab if s == SEASONS[0] else None)
         if k == "common_ropr":
             lo, hi = e["common_ropr_ci"]
 ax.set_yticks(Y, ylab); ax.grid(axis="y", visible=False)
