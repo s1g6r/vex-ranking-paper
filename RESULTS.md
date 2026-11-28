@@ -147,3 +147,20 @@ results stay the headline. Every check run is listed. Code: `code/posthoc_*.py`;
 5. Data appendix (`posthoc_datacount.py`, `fetch_teams.py`). Filter counts per season. About 27-31%
    of teams are listed as middle school and 41-45% of E2 events mix grades. On single-grade events the
    partner ratio is 0.94-1.00 and the record split is close to the full result.
+
+## Second review pass (28 Nov 2026, afternoon)
+
+- References checked against publisher or arXiv pages: Devriesere et al. (EJOR 324(1):1-21, 2025),
+  Holzmeister and Johannesson (J. Sports Econ. 26(8):953-975, 2025), Lim et al. (arXiv:1810.05763, 2018
+  FRC Houston and Detroit championships). Added Teng, Chiang and Lim (arXiv:2207.12956).
+- Replaced the Wikipedia citation: the Guinness record (2018) is for the VEX World Championship event,
+  now cited to Guinness directly. T13 now cites the Push Back manual (a data season); the order
+  is the same in the Override manual. The unsourced "minimum of six matches" claim was removed.
+- Table 1 and the cleaning table now connect (rows for the 8+ team, 10+ match event-divisions).
+- Explained why the simulation figures use 0.7 and 1.2-1.3 (direct estimates 0.47-0.78; agreement-
+  matched 0.61-1.67).
+- Why restricting to teams with 20+ outside appearances lowers the ratio (0.82-0.99): in 12 simulated
+  seasons with a true ratio of one, the same restriction gave 0.91 on average (0.56-1.32), so the drop
+  comes from the restriction itself (`code/posthoc_precise.py`, `out/posthoc_precise_sim.csv`; the
+  seed labels of the first four rows may be swapped between seeds 1 and 2, as two runs shared a log).
+- Abstract cut to under 250 words.

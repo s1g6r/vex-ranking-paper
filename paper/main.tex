@@ -18,24 +18,23 @@
 \maketitle
 
 \begin{abstract}
-\noindent In the VEX V5 Robotics Competition (V5RC), qualification matches pair each team with a randomly
-drawn partner against two randomly drawn opponents, and teams are ranked mainly by how often their
-alliance won. The ranking decides who captains the playoff alliances. We ask how much of it reflects the
-team's own robot, using every published V5RC event from five seasons (\evRange{} event-divisions per
-season). Treating the random draw as a natural experiment, with each team's strength measured from its
-other events that season, a partner's strength moves a team's win rate as much as the team's own (ratio
-\prPB{} and \prHS{} in two exploration seasons; \prOU{}, \prSU{} and \prTP{} in three held-out seasons
-analyzed against a frozen plan). In a split added after the plan was frozen, the spread of win rates at a
-typical event is about
+\noindent In VEX V5 Robotics Competition (V5RC) qualification, each team plays beside a randomly drawn
+partner against two randomly drawn opponents, and teams are ranked mainly by how often their alliance
+won. We ask how much of that ranking reflects the team's own robot, using every published V5RC event
+from five seasons (\evRange{} event-divisions per season). Treating the random draw as a natural
+experiment, with each team's strength measured at its other events that season, a partner's strength
+moves a team's win rate as much as the team's own does (ratio \prPB{} and \prHS{} in two exploration
+seasons; \prOU{}, \prSU{} and \prTP{} in three held-out seasons analyzed against a frozen plan). In a
+decomposition added after the plan was frozen, the spread of win rates at a typical event is about
 \decOwnRange{}\% the teams' own strength, \decSchedRange{}\% the partners and opponents they drew, and
-\decNoiseRange{}\% match-to-match noise. The published scores hold much of what the ranking misses. Ridge
-OPR, a rating built from alliance scores in the same matches, is more reproducible within an event
-(median split-half Spearman \shOprRange{}, against \shOffRange{} for an official-style order), calls
-\elDiffRange{} percentage points more elimination winners on at least \elNmin{} matches per season, adds
-information once the official rank is known, and better predicts a team's rank at its next event.
-Simulations calibrated to the real events suggest that about five of the eight strongest teams are seeded
-in the top eight. Of the rule changes we simulate, only seeding by a score-based rating moves this by
-about one team; pairing strong teams with weak ones makes it worse.
+\decNoiseRange{}\% match noise. The published scores hold much of what the ranking misses. Ridge OPR, a
+rating built from alliance scores in the same matches, is more reproducible within an event (median
+split-half Spearman \shOprRange{}, against \shOffRange{} for an official-style order), calls
+\elDiffRange{} percentage points more elimination winners, adds information once the official rank is
+known, and better predicts rank at the team's next event. Simulations calibrated to the real events
+suggest that about five of the eight strongest teams are seeded in the top eight; of the rule changes
+simulated, only seeding by a score-based rating adds about one, and pairing strong teams with weak ones
+makes seeding worse.
 
 \noindent\textbf{Keywords:} robotics competitions; ranking systems; partner effects; natural experiment;
 paired comparisons; tournament design
@@ -44,8 +43,8 @@ paired comparisons; tournament design
 \section{Introduction}
 
 The VEX V5 Robotics Competition (V5RC) runs more than a thousand tournaments a season for middle and
-high school teams; it was named the largest robotics competition in the world by Guinness World Records
-in 2018 \citep{wikivex}. Every tournament has the same structure. In qualification, each match puts two randomly
+high school teams, and its world championship holds the Guinness World Records title for the largest robot
+competition \citep{guinness2018}. Every tournament has the same structure. In qualification, each match puts two randomly
 drawn alliances of two teams against each other. Teams are then ranked by average Win Points (two for
 a win, one for a tie, plus an extra point for completing an autonomous task), with tiebreakers on
 autonomous points and strength of schedule \citep{vexT13}. The top-ranked teams captain the playoff
@@ -61,7 +60,8 @@ questions are whether real scores behave this way, how large the draw is next to
 and to match noise, and what can be recovered from the scores. Robot-strength ratings that use alliance scores rather than wins,
 such as Offensive Power Rating (OPR), are common in the FIRST Robotics Competition (FRC) community
 \citep{gardner2016,statbotics} and have been studied for FRC championships \citep{lim2018}, but VEX's
-two-team alliances, its ranking rule and its far larger number of small events have not been studied.
+two-team alliances, its ranking rule and its far larger number of small events have, as far as we could
+find, no published study.
 
 This paper makes five contributions.
 \begin{enumerate}
@@ -81,14 +81,17 @@ official ranking discards.
 
 \paragraph{The V5RC ranking rule.} Rule T13 ranks teams by average Win Points, then average Autonomous
 Points, then average Strength of Schedule points, then highest and second-highest match score, then a
-random draw \citep{vexT13}. Each team plays a minimum of six qualification matches, and most events
-schedule six to ten. Surrogate appearances, used to fill a schedule, do not count toward rankings.
+random draw \citep{vexT13}; the seasons we study used the same Win Point, Autonomous Point and Strength
+of Schedule structure. Every team at an event is ranked on the same number of qualification matches, and
+surrogate appearances, used to fill a schedule, do not count toward rankings. In our data the median
+team plays six or seven qualification matches (Table~\ref{tab:data}).
 
 \paragraph{Strength ratings from alliance scores.} OPR estimates each team's contribution to its
 alliance's score by least squares on the event's alliance-level scores; CCWM does the same for the
 winning margin and so credits defense \citep{gardner2016}. Expected Points Added extends Elo to points
 for FRC \citep{statbotics}. \citet{lim2018} compared OPR-type models with the FRC ranking for the 2018
-championship divisions and asked how many qualification matches are needed. Community TrueSkill
+championship divisions, proposed a winning margin power rating (WMPR) and clustered robots into strength
+groups, and asked how many qualification matches are needed; \citet{teng2022} refine the clustering. Community TrueSkill
 ratings exist for VEX \citep{vrcdata,trueskill} but have not been evaluated in print. More generally,
 \citet{huang2008} estimate individual abilities from team comparisons, with wins or with scores as the
 outcome, and test their models on bridge partnerships, a setting with rotating partners.
@@ -174,6 +177,8 @@ and the T13 tiebreakers. The simulator is calibrated in two ways: directly, with
 signal-to-noise ratio, and indirectly, by choosing the signal-to-noise ratio at which the simulated
 agreement between the official ranking and ridge OPR matches the agreement observed at real events of
 the same sizes. We report results at both and treat the gap between them as uncertainty in the model.
+The direct estimates are \snrRange{} and the agreement-matched values \snrMatchedRange{} across seasons, so
+the illustrative simulations in Section~\ref{sec:fixes} use 0.7 and 1.2--1.3, one from each range.
 
 \subsection{Exploration and confirmation}\label{sec:design}
 All analysis choices (the main rating, the ridge rule, the event filter, the minimum outside appearances)
@@ -204,7 +209,8 @@ event of at least 24 teams and 40 qualification matches we split the variance of
 three parts. A team's own strength is the only thing its odd-numbered and even-numbered matches share,
 since partners, opponents and match noise are drawn afresh in each half, so the split-half reliability of
 win rate (Pearson correlation stepped up with the Spearman--Brown formula) estimates the own-strength
-share. The draw's share comes from a model of the winning margin fitted to the event's scores: each
+share. The draw's share comes from a model of the winning margin fitted to the event's scores (a
+ridge version of the WMPR of \citet{lim2018}): each
 team's expected win rate with its actual partners and opponents, minus its expected win rate with average
 ones. Match noise is the remainder. On \decSimN{} simulated events where the true split is known, the
 method understated the own share by about \decBiasOwn{} points and was within \decBiasSched{} point of
@@ -231,7 +237,8 @@ Push Back, \prHS{} (\prCIHS{}) in High Stakes, \prOU{} (\prCIOU{}) in Over Under
 (\prCISU{}) in Spin Up and \prTP{} (\prCITP{}) in Tipping Point. The mean-opponent coefficient is about twice the own coefficient with the
 opposite sign (\oratRange{}), as expected when two opponents each count as much as one
 partner. Restricting to teams with at least 20 outside alliance appearances, whose season strength is
-measured more precisely, gives \prTwentyPB{}, \prTwentyHS{}, \prTwentyOU{}, \prTwentySU{} and \prTwentyTP{}. The schedule
+measured more precisely, gives \prTwentyPB{}, \prTwentyHS{}, \prTwentyOU{}, \prTwentySU{} and \prTwentyTP{}; the same restriction lowers the
+ratio in simulated seasons where the true value is one (Appendix~\ref{app:robust}). The schedule
 check is consistent with a random draw in every season ($z$ from \rczRange{}), so,
 because teams did not choose their partners, the partner coefficient can be read as the causal effect of a
 partner's (measured) strength on a team's win rate.
@@ -362,7 +369,7 @@ added for Tipping Point before its data were downloaded.}
 \input{tab_hyp.tex}
 \end{table}
 
-\subsection{Possible fixes}
+\subsection{Possible fixes}\label{sec:fixes}
 Figure~\ref{fig:sim} shows that more qualification matches help slowly: each additional two matches
 adds roughly a fifth of a true top-eight team. Figure~\ref{fig:fixes} compares rule changes at eight
 matches per team. Keeping Win Points but breaking ties by OPR, or pairing teams by current standing in
@@ -537,12 +544,16 @@ original measure; the earlier-events-only measure uses events that started befor
 \paragraph{Eliminations.} Elo starts every team at 1500, uses the sum of the two partners' ratings, and
 moves both partners by $K$ times the surprise after each match, in order of event start date.
 
-\section{Robustness}
+\section{Robustness}\label{app:robust}
 
 \paragraph{Precision of season strength.} Measurement error in the leave-one-event-out strengths
 attenuates the own and partner coefficients alike, because a partner mean averages several teams whose
 strengths are measured as precisely as the team's own; the ratio is therefore approximately unbiased.
-Restricting to teams with at least 20 outside alliance appearances lowers the ratio slightly (Section~\ref{sec:partner}) but leaves it well above the 0.5 threshold.
+Restricting to teams with at least 20 outside alliance appearances lowers the ratio
+(Section~\ref{sec:partner}) but leaves it well above the 0.5 threshold. The same restriction lowers it in
+simulated seasons where the true ratio is one (mean \precSimMean{}, range \precSimRange{} over
+\precSimN{} seasons, with about 15\% of teams kept; Appendix~\ref{app:posthoc}), so a drop of this size is
+expected from the restriction itself and does not point to a smaller true partner effect.
 
 \paragraph{Randomization check.} An earlier version of the check used full-season strengths, which
 include the target event; partners who won together then share that event's noise, and the check
