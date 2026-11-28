@@ -11,9 +11,16 @@ State on 28 Nov 2026 (overnight session):
 - Side work in `explore/` (not part of the frozen study): adaptive scheduling does not help; adjusting wins
   for the draw recovers little; most of the loss is in reducing scores to wins.
 
+- Post-hoc checks after self-review (28 Nov, daytime): record decomposition, elimination log-loss with
+  season Elo, validation of the season strength measure, official-style split-half, data appendix with
+  grade mixing. All in `code/posthoc_*.py`, summarized in `out/posthoc_summary.json`, written into the
+  paper (Section 5.2, Table 3, Appendices B-C). Rebuild: `cd code && python3 posthoc_summary.py && cd
+  ../paper && python3 make_numbers.py && python3 make_figs.py`, then pdflatex/bibtex.
+
 Held for Sagar (not done by Claude):
 
-1. Write the "Use of AI tools" section in your own words, and fill in your email and affiliation.
+1. Write the "Use of AI tools" section in your own words, fill in your email, affiliation and the
+   repository URL, and check the competing-interests line (it says you compete in V5RC).
 2. Create the GitHub repository and push (only the files tracked here are vital; data and logs stay out).
 3. Re-implement or at least step through the core analysis yourself (`code/real.py`, `code/vexlib.py`)
    so you can explain every choice; the paper is only yours if you can defend it.

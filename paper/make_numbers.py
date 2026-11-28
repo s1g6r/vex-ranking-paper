@@ -153,6 +153,104 @@ res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\mid
     row("Team-event pairs", lambda d: num(d["next"]["pairs"])),
     r"\bottomrule", r"\end{tabular}"])
 
+
+# ---------------- post-hoc checks (added after the plan was frozen) ----------------
+PHp = os.path.join(OUT, "posthoc_summary.json")
+post_tab, dc_tab = r"\emph{pending}", r"\emph{pending}"
+if os.path.exists(PHp):
+    PH = json.load(open(PHp))
+    P = lambda f: [f(PH[s]) for s in SEASONS]
+    p0 = lambda x: f"{100 * x:.0f}"
+    f3 = lambda x: f"{x:.3f}"
+    for s in SEASONS:
+        t, r = TAG[s], PH[s]
+        mac(f"decOwn{t}", p0(r["dec_own"])); mac(f"decSched{t}", p0(r["dec_sched"])); mac(f"decNoise{t}", p0(r["dec_noise"]))
+        mac(f"shOff{t}", f2(r["sh_official"]))
+        E = r["elims"]
+        mac(f"llRank{t}", f3(E["rank"]["logloss"])); mac(f"llRopr{t}", f3(E["ropr"]["logloss"]))
+        mac(f"llBest{t}", f3(E["elo0+ropr"]["logloss"]))
+    mac("decOwnRange", rng_(P(lambda r: 100 * r["dec_own"]), lambda x: f"{x:.0f}"))
+    mac("decSchedRange", rng_(P(lambda r: 100 * r["dec_sched"]), lambda x: f"{x:.0f}"))
+    mac("decNoiseRange", rng_(P(lambda r: 100 * r["dec_noise"]), lambda x: f"{x:.0f}"))
+    mac("decModelOwnRange", rng_(P(lambda r: 100 * r["dec_model_own"]), lambda x: f"{x:.0f}"))
+    mac("decEvRange", rng_(P(lambda r: r["dec_events"]), num))
+    ds = PH["decompose_sim"]
+    mac("decBiasOwn", f"{abs(100 * ds['own']):.0f}"); mac("decBiasSched", f"{abs(100 * ds['sched']):.0f}")
+    mac("decBiasModel", f"{abs(100 * ds['model_own']):.0f}"); mac("decSimN", num(ds["n"]))
+    mac("shOffRange", rng_(P(lambda r: r["sh_official"]), f2))
+    mac("shOffBetterRange", rng_(P(lambda r: 100 * r["sh_ropr_better_official"]), lambda x: f"{x:.0f}"))
+    mac("shTopOffRange", rng_(P(lambda r: 8 * r["sh_top8_official"]), lambda x: f"{x:.1f}"))
+    mac("shTopOprRange", rng_(P(lambda r: 8 * r["sh_top8_ropr"]), lambda x: f"{x:.1f}"))
+    mac("llGainRange", rng_(P(lambda r: r["elims"]["gain_rank+ropr"][0]), f3))
+    mac("llGainLo", f3(min(P(lambda r: r["elims"]["gain_rank+ropr"][1]))))
+    mac("llZRange", rng_(P(lambda r: r["elims"]["glm_rank_ropr"]["z"]["ropr"]), lambda x: f"{x:.0f}"))
+    mac("llRankAddRange", rng_(P(lambda r: r["elims"]["ropr"]["logloss"] - r["elims"]["rank+ropr"]["logloss"]), f3))
+    mac("eloK", str(PH["eloK"]))
+    if all("grade_single_ratio" in PH[s] for s in SEASONS):
+        mac("gradeRatioRange", rng_(P(lambda r: r["grade_single_ratio"]), f2))
+        mac("gradeOwnRange", rng_(P(lambda r: 100 * r["grade_single_own"]), lambda x: f"{x:.0f}"))
+        mac("gradeSchedRange", rng_(P(lambda r: 100 * r["grade_single_sched"]), lambda x: f"{x:.0f}"))
+    mac("llBestGainRange", rng_(P(lambda r: r["elims"]["ropr"]["logloss"] - r["elims"]["elo0+ropr"]["logloss"]), f3))
+    ss = PH["strength_sim"]
+    mac("simRatioRange", rng_([ss["min_setting_z"], ss["max_setting_z"]], f2)); mac("simSeasons", str(ss["seasons"]))
+    mac("simRatioAll", f2(ss["overall_z"]))
+    have = [s for s in SEASONS if "strength" in PH[s]]
+    if have:
+        Q = lambda v, k="ratio": [PH[s]["strength"][v][k] for s in have if v in PH[s]["strength"]]
+        mac("stZRange", rng_(Q("z"), f2)); mac("stEventRange", rng_(Q("event"), f2)); mac("stPastRange", rng_(Q("past"), f2))
+        mac("stKnownRange", rng_(Q("z", "ratio_all_known") + Q("event", "ratio_all_known") + Q("past", "ratio_all_known"), f2))
+        mac("stLoCI", f2(min(min(PH[s]["strength"][v]["ci"][0] for v in PH[s]["strength"]) for s in have)))
+        mac("stN", str(len(have)))
+    # table of post-hoc results
+    rowp = lambda label, fn: " & ".join([label] + [fn(PH[s]) for s in SEASONS]) + r" \\"
+    mc = lambda txt: r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{" + txt + r"}} \\"
+    strow = lambda v, k="ratio": (lambda r: f2(r["strength"][v][k]) if "strength" in r and v in r["strength"] else "--")
+    post_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+        mc("Share of the spread in win rate at an event, mean over events (\\%)"),
+        rowp("Team's own strength", lambda r: p0(r["dec_own"])),
+        rowp("Partners and opponents drawn", lambda r: p0(r["dec_sched"])),
+        rowp("Match-to-match noise", lambda r: p0(r["dec_noise"])),
+        rowp("Events", lambda r: num(r["dec_events"])),
+        mc("Half-vs-half Spearman, median event"),
+        rowp("Win rate (as E7)", lambda r: f2(r["sh_win"])),
+        rowp("Official-style order", lambda r: f2(r["sh_official"])),
+        rowp("Ridge OPR (as E7)", lambda r: f2(r["sh_ropr"])),
+        mc("Elimination matches, cross-validated log-loss (lower is better)"),
+        rowp("Official rank", lambda r: f3(r["elims"]["rank"]["logloss"])),
+        rowp("Ridge OPR", lambda r: f3(r["elims"]["ropr"]["logloss"])),
+        rowp("Rank and ridge OPR", lambda r: f3(r["elims"]["rank+ropr"]["logloss"])),
+        rowp("Season Elo before the event", lambda r: f3(r["elims"]["elo0"]["logloss"])),
+        rowp("Season Elo after qualification", lambda r: f3(r["elims"]["elo1"]["logloss"])),
+        rowp("Season Elo before + ridge OPR", lambda r: f3(r["elims"]["elo0+ropr"]["logloss"])),
+        rowp("Brier score, rank / ridge OPR", lambda r: f"{r['elims']['rank']['brier']:.3f} / {r['elims']['ropr']['brier']:.3f}"),
+        mc("Partner / own ratio under other strength measures (sample of up to 300 events)"),
+        rowp("Original measure, same sample", strow("z")),
+        rowp("Season model with event intercepts", strow("event")),
+        rowp("Earlier events only", strow("past")),
+        rowp("Original, unknown teams dropped", strow("z", "ratio_all_known")),
+        r"\bottomrule", r"\end{tabular}"])
+    if "datacount" in PH:
+        DCt = PH["datacount"]
+        rowd = lambda label, fn: " & ".join([label] + [fn(DCt[s]) if s in DCt else "--" for s in SEASONS]) + r" \\"
+        dc_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+            rowd("Events listed", lambda d: num(d["events_listed"])),
+            rowd("Events with match data", lambda d: num(d["events_with_matches"])),
+            rowd("Event-divisions with match data", lambda d: num(d["divisions_with_matches"])),
+            rowd("Qualification matches downloaded", lambda d: num(d["quals_raw"])),
+            rowd("\\quad dropped: not two teams per alliance", lambda d: num(d["quals_not_2v2"])),
+            rowd("\\quad dropped: recorded 0--0", lambda d: num(d["quals_zero_zero"])),
+            rowd("Qualification matches kept", lambda d: num(d["quals_kept"])),
+            rowd("\\quad of which ties (\\%)", lambda d: pct(d["quals_ties"] / d["quals_kept"])),
+            rowd("Elimination matches kept", lambda d: num(d["elims_kept"])),
+            rowd("Teams", lambda d: num(d["teams"])),
+            rowd("E2 target event-divisions", lambda d: num(d["e2_events"])),
+            rowd("E2 team rows / with season strength", lambda d: f"{num(d['e2_team_rows'])} / {num(d['e2_team_rows_used'])}"),
+            rowd("Teams listed as middle school (\\%)", lambda d: pct(d["teams_ms_share"]) if "teams_ms_share" in d else "--"),
+            rowd("E2 events mixing grades (\\%)", lambda d: pct(d["e2_events_mixed"]) if "e2_events_mixed" in d else "--"),
+            r"\bottomrule", r"\end{tabular}"])
+        mac("msShareRange", rng_([100 * DCt[s]["teams_ms_share"] for s in SEASONS if s in DCt and "teams_ms_share" in DCt[s]], lambda x: f"{x:.0f}"))
+        mac("mixRange", rng_([100 * DCt[s]["e2_events_mixed"] for s in SEASONS if s in DCt and "e2_events_mixed" in DCt[s]], lambda x: f"{x:.0f}"))
+
 def verdict(ok):
     return "supported" if ok else "\\textbf{not supported}"
 
@@ -181,7 +279,8 @@ else:
 
 with open(os.path.join(os.path.dirname(__file__), "numbers.tex"), "w") as fh:
     fh.write("\n".join(macros) + "\n")
-for name, body in [("tab_data.tex", data_tab), ("tab_results.tex", res_tab), ("tab_hyp.tex", hyp_tab)]:
+for name, body in [("tab_data.tex", data_tab), ("tab_results.tex", res_tab), ("tab_hyp.tex", hyp_tab),
+                   ("tab_posthoc.tex", post_tab), ("tab_datacount.tex", dc_tab)]:
     with open(os.path.join(os.path.dirname(__file__), name), "w") as fh:
         fh.write(body + "\n")
 print("seasons", SEASONS, "macros", len(macros))

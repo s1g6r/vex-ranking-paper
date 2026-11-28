@@ -34,25 +34,46 @@ for y, s in zip(Y, SEASONS):
                 fmt="o", color=BLUE, ms=5, elinewidth=2, capsize=0)
     ax.text(L["partner_ratio_ci"][1] + 0.03, y, f"{L['partner_ratio']:.2f}", va="center", color=TEXT, fontsize=8)
 ax.axvline(1, color=TEXT2, lw=1); ax.axvline(0.5, color=GRID, lw=1, ls="-")
-ax.text(1.0, Y.max() + 0.55, "partner counts as much as you", ha="center", color=TEXT2, fontsize=7)
-ax.text(0.5, Y.max() + 0.55, "confirmation threshold", ha="center", color=TEXT2, fontsize=7)
+ax.text(1.02, Y.max() + 0.55, "partner counts as much as you", ha="left", color=TEXT2, fontsize=7)
+ax.text(0.48, Y.max() + 0.55, "confirmation threshold", ha="right", color=TEXT2, fontsize=7)
 ax.set_yticks(Y, ylab); ax.set_xlim(0, 1.4); ax.set_ylim(-0.6, Y.max() + 0.9)
 ax.set_xlabel("Effect of mean partner strength on win rate, relative to own strength (95% CI)")
 ax.grid(axis="y", visible=False)
 save(fig, "fig_partner.pdf")
 
+# Figure 0 (post hoc): what a qualification record is made of
+PH = json.load(open(os.path.join(OUT, "posthoc_summary.json")))
+fig, ax = plt.subplots(figsize=(6.2, 2.5))
+parts = [("dec_own", BLUE, "Team's own strength"), ("dec_sched", ORANGE, "Partners and opponents drawn"),
+         ("dec_noise", "#c8c8c8", "Match-to-match noise")]
+for y, s in zip(Y, SEASONS):
+    left = 0.0
+    for k, col, lab in parts:
+        v = 100 * PH[s][k]
+        ax.barh(y, v, left=left, height=0.62, color=col, edgecolor="white", linewidth=1.5, label=lab if s == SEASONS[0] else None)
+        ax.text(left + v / 2, y, f"{v:.0f}%", ha="center", va="center", fontsize=7.5,
+                color="white" if col != "#c8c8c8" else TEXT)
+        left += v
+ax.set_yticks(Y, ylab); ax.set_xlim(0, 100); ax.grid(axis="y", visible=False)
+ax.set_xlabel("Share of the spread in win rate at an event (mean over events of 24+ teams)")
+ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.17), ncol=3, fontsize=7.5, handlelength=1.2, columnspacing=1.0)
+save(fig, "fig_decompose.pdf")
+
 # Figure 2: split-half reproducibility per event
-fig, ax = plt.subplots(figsize=(6.2, 2.8))
+fig, ax = plt.subplots(figsize=(6.2, 3.1))
 for y, s in zip(Y, SEASONS):
     SH = pd.read_parquet(os.path.join(OUT, f"splithalf_{s}.parquet"))
-    for off, col, colr, lab in [(0.17, "half_win", "#9c9c9c", "Win rate"), (-0.17, "half_ropr", BLUE, "Ridge OPR")]:
+    SO = pd.read_parquet(os.path.join(OUT, f"posthoc_splithalf_{s}.parquet"))
+    SH = SH.merge(SO[["ed", "half_official"]], on="ed", how="left")
+    for off, col, colr, lab in [(0.25, "half_win", "#9c9c9c", "Win rate"), (0.0, "half_official", ORANGE, "Official-style order"),
+                                (-0.25, "half_ropr", BLUE, "Ridge OPR")]:
         v = SH[col].dropna()
         q1, med, q3 = np.percentile(v, [25, 50, 75])
         ax.plot([q1, q3], [y + off, y + off], color=colr, lw=5, solid_capstyle="butt", alpha=0.45)
         ax.plot(med, y + off, "o", color=colr, ms=5, label=lab if s == SEASONS[0] else None)
 ax.set_yticks(Y, ylab); ax.set_xlim(-0.1, 1); ax.grid(axis="y", visible=False)
 ax.set_xlabel("Spearman correlation between the two halves of an event")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=8)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=3, fontsize=8)
 save(fig, "fig_splithalf.pdf")
 
 # Figure 3: elimination accuracy by method
