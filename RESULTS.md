@@ -3,6 +3,27 @@
 Every number here comes from `out/summary.json` (real data) or the named `out/sim_*.csv` (simulation).
 Newest entries first.
 
+## 2026-11-28: replication season, Tipping Point (154), frozen code
+
+Prediction P6 and the replication were added to PLAN.md (addendum v1.1) and committed before the data were
+downloaded. Code hashes checked before the run (`out/freeze_check_154.txt`, 13 of 13 OK; PLAN.md differs from
+its frozen hash only by the appended addendum, and its first part still hashes to 519ca133...7fd56).
+847 event-divisions, 43,702 qualification matches; median 28 teams, 6.1 matches per team; median
+signal-to-noise 0.47, the noisiest of the five seasons.
+
+| Test | Result | Verdict |
+| --- | --- | --- |
+| H1 partner / own effect | 0.99 (0.89-1.09); 553 events, 18,462 teams | supported |
+| H2 ridge OPR minus rank on eliminations | 72.8% vs 70.9%, +1.9 pts (1.0-2.9), 6,973 matches | supported |
+| H3 next-event rank | 0.323 vs 0.283, difference 0.041 (0.032-0.050) | supported |
+| H4 reproducibility | reliability 0.54 vs 0.40; 79% of events | supported |
+| H5 schedule random | z = -1.24 | supported |
+| P6 CCWM at least as good as ridge OPR | 71.7% vs 72.8% (CCWM 1.1 pts behind) | not supported |
+
+P6 failing means the defence explanation for CCWM's weaker showing is not supported; the paper now says
+CCWM was never more accurate than ridge OPR in any season, including this defence-heavy game, and offers
+the extra-noise explanation as the alternative. Teams with >= 20 outside appearances: 0.82 (0.69-0.95).
+
 ## 2026-11-28: confirmation season 2, Spin Up (173), frozen code
 
 Freeze hashes checked before the run (`out/freeze_check_173.txt`, all 14 OK). 1,172 event-divisions,

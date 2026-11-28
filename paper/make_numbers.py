@@ -6,11 +6,11 @@ import numpy as np, pandas as pd
 BASE = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(BASE, "out")
 S = json.load(open(os.path.join(OUT, "summary.json")))
-SEASONS = [s for s in ["197", "190", "181", "173"] if s in S]
-TAG = {"197": "PB", "190": "HS", "181": "OU", "173": "SU"}
-NAME = {"197": "Push Back", "190": "High Stakes", "181": "Over Under", "173": "Spin Up"}
-YEAR = {"197": "2025--26", "190": "2024--25", "181": "2023--24", "173": "2022--23"}
-ROLE = {"197": "Exploration", "190": "Exploration", "181": "Confirmation", "173": "Confirmation"}
+SEASONS = [s for s in ["197", "190", "181", "173", "154"] if s in S]
+TAG = {"197": "PB", "190": "HS", "181": "OU", "173": "SU", "154": "TP"}
+NAME = {"197": "Push Back", "190": "High Stakes", "181": "Over Under", "173": "Spin Up", "154": "Tipping Point"}
+YEAR = {"197": "2025--26", "190": "2024--25", "181": "2023--24", "173": "2022--23", "154": "2021--22"}
+ROLE = {"197": "Exploration", "190": "Exploration", "181": "Confirmation", "173": "Confirmation", "154": "Replication"}
 
 f2 = lambda x: f"{x:.2f}"
 pct = lambda x: f"{100 * x:.1f}"
@@ -73,7 +73,9 @@ mac("twOffRange", rng_(V(lambda d: d["twin_matched"]["off_top8_direct"]) + V(lam
 mac("twOprRange", rng_(V(lambda d: d["twin_matched"]["ropr_top8_direct"]) + V(lambda d: d["twin_matched"]["ropr_top8_matched"]), lambda x: f"{x:.1f}"))
 mac("twBestRange", rng_(V(lambda d: 100 * d["twin_matched"]["best_missed_direct"]) + V(lambda d: 100 * d["twin_matched"]["best_missed_matched"]), lambda x: f"{x:.0f}"))
 mac("nSeasons", str(len(SEASONS)))
-conf = [s for s in SEASONS if ROLE[s] == "Confirmation"]
+if "154" in S:
+    mac("ccwmMinusOprTP", f"{100 * (S['154']['elims']['common_ropr'] - S['154']['elims']['common_ccwm']):.1f}")
+conf = [s for s in SEASONS if ROLE[s] in ("Confirmation", "Replication")]
 if conf:
     mac("prCIlo", f2(min(S[s]["luck"]["partner_ratio_ci"][0] for s in conf)))
     mac("elCIlo", f"{min(100 * S[s]['elims']['diff_ropr_vs_rank_ci'][0] for s in conf):+.1f}")
@@ -103,7 +105,7 @@ done_tags = [TAG[s] for s in SEASONS]
 if done_tags:
     first = done_tags[0]
     base_names = sorted({m[len("\\newcommand{\\"):].split("}")[0][:-len(first)] for m in macros if m.split("}")[0].endswith(first)})
-    for t in ["PB", "HS", "OU", "SU"]:
+    for t in ["PB", "HS", "OU", "SU", "TP"]:
         if t not in done_tags:
             for b in base_names:
                 mac(f"{b}{t}", "\\textbf{[pending]}")
@@ -156,7 +158,7 @@ def verdict(ok):
 
 hyp_rows = []
 for s in SEASONS:
-    if ROLE[s] != "Confirmation":
+    if ROLE[s] not in ("Confirmation", "Replication"):
         continue
     d = S[s]
     h1 = d["luck"]["partner_ratio_ci"][0] > 0.5
@@ -164,14 +166,16 @@ for s in SEASONS:
     h3 = d["next"].get("diff_ropr_vs_pct_nextrank_ci", [np.nan])[0] > 0
     h4 = d["splithalf"]["rel_diff_median"] > 0 and d["splithalf"]["ropr_better_share"] > 0.5
     h5 = abs(d["randcheck"]["z"]) < 3
-    hyp_rows.append((s, [h1, h2, h3, h4, h5]))
+    p6 = (d["elims"]["common_ccwm"] - d["elims"]["common_ropr"] >= 0) if s == "154" else None
+    hyp_rows.append((s, [h1, h2, h3, h4, h5, p6]))
 if hyp_rows:
     hyp_tab = "\n".join([r"\begin{tabular}{l" + "c" * len(hyp_rows) + "}", r"\toprule",
         " & ".join(["Hypothesis"] + [NAME[s] for s, _ in hyp_rows]) + r" \\", r"\midrule"] +
-        [" & ".join([lab] + [verdict(h[i]) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
+        [" & ".join([lab] + [("--" if h[i] is None else verdict(h[i])) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
             "H1 partner/own effect, CI above 0.5", "H2 ridge OPR beats rank on eliminations",
             "H3 ridge OPR beats rank on next-event rank", "H4 ridge OPR more reproducible",
-            "H5 schedule random ($|z|<3$)"])] + [r"\bottomrule", r"\end{tabular}"])
+            "H5 schedule random ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defence game)"])
+         if i < 5 or any(h[5] is not None for _, h in hyp_rows)] + [r"\bottomrule", r"\end{tabular}"])
 else:
     hyp_tab = r"\emph{Confirmation seasons not yet analysed.}"
 

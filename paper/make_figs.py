@@ -9,9 +9,9 @@ BASE = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(BASE, "out"); FIG = os.path.join(os.path.dirname(__file__), "figs")
 os.makedirs(FIG, exist_ok=True)
 S = json.load(open(os.path.join(OUT, "summary.json")))
-SEASONS = [s for s in ["197", "190", "181", "173"] if s in S]
-NAME = {"197": "Push Back 25-26", "190": "High Stakes 24-25", "181": "Over Under 23-24", "173": "Spin Up 22-23"}
-ROLE = {"197": "exploration", "190": "exploration", "181": "confirmation", "173": "confirmation"}
+SEASONS = [s for s in ["197", "190", "181", "173", "154"] if s in S]
+NAME = {"197": "Push Back 25-26", "190": "High Stakes 24-25", "181": "Over Under 23-24", "173": "Spin Up 22-23", "154": "Tipping Point 21-22"}
+ROLE = {"197": "exploration", "190": "exploration", "181": "confirmation", "173": "confirmation", "154": "replication"}
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.edgecolor": GRID, "axes.labelcolor": TEXT,
