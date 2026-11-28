@@ -1,43 +1,56 @@
-\documentclass[11pt]{article}
+% Build the reading draft with main.tex; build the anonymous JQAS manuscript with manuscript.tex,
+% which sets \anonmode to 1 (12 pt, double-spaced, figures after the text, no author details).
+\providecommand{\anonmode}{0}
+\ifnum\anonmode=1
+\documentclass[12pt,letterpaper]{article}
+\else
+\documentclass[11pt,letterpaper]{article}
+\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{natbib}
+\usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{0.4em}
 \input{numbers.tex}
+\input{config.tex}
+\ifnum\anonmode=1
+\usepackage{setspace}\doublespacing
+\usepackage[figuresonly,nolists]{endfloat}
+\else
+\setlength{\parskip}{0.4em}
+\fi
 
 \title{How Much of a Robotics Ranking Is the Robot?\\Partner Luck and Ranking Accuracy in VEX Qualification}
-\author{Sagar Raut\\\small Naperville, Illinois, USA\\\small \texttt{[email]}}
+\ifnum\anonmode=1
+\author{}\date{}
+\else
+\author{\authorName\\\small \authorPlace\\\small \texttt{\authorEmail}}
 \date{Draft, \today}
+\fi
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent In VEX V5 Robotics Competition (V5RC) qualification, each team plays beside a randomly drawn
-partner against two randomly drawn opponents, and teams are ranked mainly by how often their alliance
-won. We ask how much of that ranking reflects the team's own robot, using every published V5RC event
-from five seasons (\evRange{} event-divisions per season). Treating the random draw as a natural
-experiment, with each team's strength measured at its other events that season, a partner's strength
-moves a team's win rate as much as the team's own does (ratio \prPB{} and \prHS{} in two exploration
-seasons; \prOU{}, \prSU{} and \prTP{} in three held-out seasons analyzed against a frozen plan). In a
-decomposition added after the plan was frozen, the spread of win rates at a typical event is about
-\decOwnRange{}\% the teams' own strength, \decSchedRange{}\% the partners and opponents they drew, and
-\decNoiseRange{}\% match noise. The published scores hold much of what the ranking misses. Ridge OPR, a
-rating built from alliance scores in the same matches, is more reproducible within an event (median
-split-half Spearman \shOprRange{}, against \shOffRange{} for an official-style order), calls
-\elDiffRange{} percentage points more elimination winners, adds information once the official rank is
-known, and better predicts rank at the team's next event. Simulations calibrated to the real events
-suggest that about five of the eight strongest teams are seeded in the top eight; of the rule changes
-simulated, only seeding by a score-based rating adds about one, and pairing strong teams with weak ones
-makes seeding worse.
+\noindent In VEX V5 Robotics Competition qualification, each team plays beside a randomly drawn partner
+against two randomly drawn opponents, and teams are ranked mainly by wins. We ask how much of that
+ranking reflects the team's own robot, using every published event from five seasons. Treating the draw
+as a natural experiment, with strength measured at each team's other events, a partner's strength moves
+a team's win rate as much as its own (partner-to-own ratio \prRange{}; three of the five seasons were held
+out and analyzed against a frozen plan). In a decomposition added after the plan was frozen, the spread of
+win rates at a typical event is about \decOwnRange{}\% own strength, \decSchedRange{}\% the partners and
+opponents drawn, and \decNoiseRange{}\% match noise. A ridge-regularized offensive power rating, built from
+alliance scores in the same matches, is more reproducible within an event than an official-style order
+(median split-half Spearman \shOprRange{} against \shOffRange{}), calls \elDiffRange{} percentage points
+more elimination winners, adds information once the rank is known, and better predicts rank at the
+team's next event. Calibrated simulations suggest that about five of the eight strongest teams are seeded
+in the top eight, and that only seeding by a score-based rating adds about one.
 
-\noindent\textbf{Keywords:} robotics competitions; ranking systems; partner effects; natural experiment;
-paired comparisons; tournament design
+\noindent\textbf{Keywords:} offensive power rating; natural experiment; paired comparisons; tournament
+design; ridge regression; reproducibility
 \end{abstract}
 
 \section{Introduction}
@@ -457,14 +470,20 @@ frozen plan.
 
 \section*{Data and code availability}
 All data are public through the VEX Events API. Code, the frozen analysis plan with its hash, and every
-reported number are available at \texttt{[repository URL]}.
+reported number are available at
+\ifnum\anonmode=1 \texttt{\anonRepoURL} (anonymized for review).\else \texttt{\repoURL}.\fi
 
+\ifnum\anonmode=1
+\section*{Declarations}
+Funding, competing interests and the use of AI tools are declared on the title page.
+\else
 \section*{Funding and competing interests}
 No funding was received. The author competes in V5RC as a member of a team; no team's individual
 results are reported.
 
 \section*{Use of AI tools}
-\texttt{[To be written by the author: what AI tools were used for, and what the author did.]}
+\input{ai_statement.tex}
+\fi
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

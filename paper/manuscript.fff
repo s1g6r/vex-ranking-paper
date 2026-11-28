@@ -1,0 +1,56 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_decompose.pdf}
+\caption{What the spread of win rates at an event is made of, averaged over events with at least 24 teams.
+Own strength is the split-half reliability of win rate; the draw's share comes from a margin model
+fitted to each event; noise is the remainder. Added after the plan was frozen.}
+\label{fig:decomp}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_partner.pdf}
+\caption{Effect of a team's mean qualification partner strength on its win rate, as a multiple of the
+effect of its own strength. Strengths come from each team's other events in the season. Bars are 95\%
+bootstrap intervals over events.}
+\label{fig:partner}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_splithalf.pdf}
+\caption{How well the two halves of an event agree on the order of teams, by win rate, by an
+official-style order (win points, then the losing alliance's score; added after the plan was frozen) and by
+ridge OPR computed from the same matches. Dots are medians and bars interquartile ranges over events with at
+least 24 teams and 40 qualification matches.}
+\label{fig:split}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_elims.pdf}
+\caption{Share of elimination matches whose winner is called correctly by each measure, computed from
+qualification matches only. All measures are scored on the same matches.}
+\label{fig:elims}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_sim.pdf}
+\caption{Simulated 32-team events: true top-eight teams seeded in the top eight, by matches per team,
+under the official ranking and ridge OPR. 300 simulated events per point.}
+\label{fig:sim}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_fixes.pdf}
+\caption{Simulated rule changes, 32 teams and 8 matches per team, at the two calibrated noise levels.
+400 simulated events per bar.}
+\label{fig:fixes}
+\end{figure}
