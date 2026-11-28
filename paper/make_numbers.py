@@ -51,6 +51,29 @@ for s in SEASONS:
     mac(f"twBestM{t}", f"{100 * tw['best_missed_matched']:.0f}")
     mac(f"topOverlap{t}", f"{8 * d['top8_overlap_ropr_mean']:.1f}")
 
+# min-max ranges across the analysed seasons (used in abstract and summary sentences)
+def rng_(vals, fmt):
+    lo, hi = fmt(min(vals)), fmt(max(vals))
+    if min(vals) < 0:
+        sg = lambda t: t.replace("-", "$-$", 1) if t.startswith("-") else t
+        return f"{sg(lo)} to {sg(hi)}"
+    return f"{lo}--{hi}"
+V = lambda f: [f(S[s]) for s in SEASONS]
+mac("evRange", rng_(V(lambda d: d["calib"]["events"]), lambda x: num(x)))
+mac("prRange", rng_(V(lambda d: d["luck"]["partner_ratio"]), f2))
+mac("shWinRange", rng_(V(lambda d: d["splithalf"]["half_win"]), f2))
+mac("shOprRange", rng_(V(lambda d: d["splithalf"]["half_ropr"]), f2))
+mac("shBetterRange", rng_(V(lambda d: 100 * d["splithalf"]["ropr_better_share"]), lambda x: f"{x:.0f}"))
+mac("elDiffRange", rng_(V(lambda d: 100 * d["elims"]["diff_ropr_vs_rank"]), lambda x: f"{x:.1f}"))
+mac("elNmin", num(min(V(lambda d: d["elims"]["common_n"]))))
+mac("rczRange", rng_(V(lambda d: d["randcheck"]["z"]), f2))
+mac("oratRange", rng_(V(lambda d: d["luck"]["opponent_ratio"]), f2))
+mac("snrRange", rng_(V(lambda d: d["calib"]["snr_median"]), f2))
+mac("twOffRange", rng_(V(lambda d: d["twin_matched"]["off_top8_direct"]) + V(lambda d: d["twin_matched"]["off_top8_matched"]), lambda x: f"{x:.1f}"))
+mac("twOprRange", rng_(V(lambda d: d["twin_matched"]["ropr_top8_direct"]) + V(lambda d: d["twin_matched"]["ropr_top8_matched"]), lambda x: f"{x:.1f}"))
+mac("twBestRange", rng_(V(lambda d: 100 * d["twin_matched"]["best_missed_direct"]) + V(lambda d: 100 * d["twin_matched"]["best_missed_matched"]), lambda x: f"{x:.0f}"))
+mac("nSeasons", str(len(SEASONS)))
+
 # range of the noise-share across seasons
 tg = [100 * S[s]["tango_median_share"] for s in SEASONS]
 mac("tangoRange", f"{min(tg):.0f}--{max(tg):.0f}")
@@ -62,6 +85,14 @@ if os.path.exists(spp):
     mac("spTeams", f"{SP.median_teams.median():.0f}"); mac("spShift", f"{SP.mean_shift.mean():.1f}")
     mac("spPninety", f"{SP.p90_shift.mean():.0f}"); mac("spKept", f"{8 * SP.top8_kept.mean():.1f}")
     mac("spSeasons", str(len(SP)))
+
+# exploratory decomposition (explore/decompose.py)
+dcp = os.path.join(BASE, "explore", "decompose.csv")
+if os.path.exists(dcp):
+    DC = pd.read_csv(dcp).set_index("snr")
+    for col, nm in [("win_rate", "dcWin"), ("wins_true_adjusted", "dcAdj"), ("official", "dcOff"),
+                    ("margin_true_adjusted", "dcMarg"), ("ridge_opr", "dcOpr")]:
+        mac(nm + "Lo", f"{DC.loc[0.7, col]:.1f}"); mac(nm + "Hi", f"{DC.loc[1.3, col]:.1f}")
 
 # placeholders for seasons not analysed yet, so the draft compiles
 done_tags = [TAG[s] for s in SEASONS]
