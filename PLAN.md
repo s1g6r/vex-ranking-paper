@@ -46,3 +46,17 @@ agreement-matched noise level; E6 simulated fixes.
   observed agreement did not track across events), so E4 is reported as a range, not a point estimate.
 - E3 elimination alliances are chosen by teams, partly using the official ranking.
 - Strength is treated as constant within an event and, for E2, within a season.
+
+## Addendum v1.1, 28 Nov 2026 ~00:50 CT, before any Tipping Point data is downloaded
+
+All of seasons 197, 190, 181 and 173 have been analysed (see RESULTS.md). A fifth season, Tipping Point
+2021-22 (154), will be run once with the unchanged frozen code as an extra replication. Tipping Point
+is widely played with heavy defence (mobile goals can be taken from opponents), so it also tests a
+prediction from the simulations: when defence matters, the margin-based rating CCWM should do at least
+as well as ridge OPR.
+
+Predictions, written before download:
+- H1-H5 as above hold in 154.
+- P6: on eliminations, CCWM minus ridge OPR is >= 0 (the reverse of the four earlier seasons, where
+  CCWM was never better). If it is negative, the defence explanation offered in the paper is weakened
+  and the paper says so.
