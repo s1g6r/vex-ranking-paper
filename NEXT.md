@@ -4,7 +4,8 @@ State on 28 Nov 2026 (overnight session):
 
 - Data: all four seasons downloaded (raw API responses in `data/raw`, not in git).
 - Exploration (Push Back, High Stakes): done. Plan frozen and hashed (`out/freeze_hashes.txt`).
-- Confirmation: Over Under done, all five hypotheses supported. Spin Up: see RESULTS.md.
+- Confirmation: Over Under and Spin Up, all five hypotheses supported in both. Replication: Tipping Point,
+  H1-H5 supported; the added defence prediction P6 failed (see RESULTS.md).
 - Paper: `paper/main.tex` builds to `paper/main.pdf`; every number comes from `out/summary.json`
   through `paper/make_numbers.py`.
 - Side work in `explore/` (not part of the frozen study): adaptive scheduling does not help; adjusting wins
