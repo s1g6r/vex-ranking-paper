@@ -137,10 +137,12 @@ results stay the headline. Every check run is listed. Code: `code/posthoc_*.py`;
    seasons: plain, regions, strong regions with little travel, regions plus improvement): the E2
    pipeline recovered 1.00-1.01 on average in every setting. Real data, sample of up to 300 events per
    season: event-intercept model, earlier-events-only strength, and unknown teams dropped all give
-   ratios near 1 (see summary file; earlier-events-only is lowest, about 0.91-0.94).
+   ratios near 1. On the same 300-event samples the original measure gives 0.95-1.16 (Push Back's sample
+   happens to run high: 1.16 against 1.00 on all events); event-intercept model 0.99-1.07; earlier events only
+   0.91-1.12; unknown teams dropped 0.82-1.18 across the three measures.
 4. Fairer split-half (`posthoc_splithalf.py`). Official-style order per half (win points, then losing
    alliance score, then high score; AWP and autonomous bonus not recoverable): median half-vs-half
-   Spearman 0.25-0.33, barely above raw win rate; ridge OPR 0.37-0.53 and more reproducible in 77-90%
+   Spearman 0.25-0.33, barely above raw win rate; ridge OPR 0.37-0.53 and more reproducible in 77-89%
    of events.
 5. Data appendix (`posthoc_datacount.py`, `fetch_teams.py`). Filter counts per season. About 27-31%
    of teams are listed as middle school and 41-45% of E2 events mix grades. On single-grade events the
