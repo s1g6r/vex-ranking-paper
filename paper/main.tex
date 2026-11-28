@@ -107,7 +107,7 @@ summarises the data.
 \centering\small
 \caption{Data. Event-divisions with at least eight teams and ten usable qualification matches.}
 \label{tab:data}
-\input{tab_data.tex}
+\resizebox{\linewidth}{!}{\input{tab_data.tex}}
 \end{table}
 
 \section{Methods}
@@ -129,7 +129,9 @@ For each target event (at least 24 teams, or a Signature, Regional, State, Natio
 we estimate every team's season strength from all of its \emph{other} events that season: a ridge
 regression of within-event standardised alliance scores on team indicators, refitted with the target
 event left out. A team's own strength, the mean strength of its scheduled partners and the mean strength
-of its scheduled opponents are then known before the event's results. We regress the team's win rate
+of its scheduled opponents are then known before the event's results. We regress the team's win rate (wins plus half of ties, divided by
+counted matches; Autonomous Win Points are left out so that the outcome is the match result
+itself)
 on these three quantities, each demeaned within event, and report the ratio of the partner coefficient
 to the own coefficient. Under an additive model with random partners this ratio should be about one;
 a ranking that reflected only the team's own robot would give zero. Confidence intervals come from a
@@ -179,7 +181,7 @@ seasons: the match-to-match noise in an alliance's score is larger than the spre
 between teams. Only \tangoRange{}\% of the spread in win rates at a typical event exceeds what
 pure match noise would produce.
 
-\subsection{A random partner counts as much as you}
+\subsection{A random partner counts as much as you}\label{sec:partner}
 Table~\ref{tab:results} and Figure~\ref{fig:partner} show the central result. In every season the
 partner coefficient is close to the own coefficient: the ratio is \prPB{} (95\% CI \prCIPB{}) in
 Push Back, \prHS{} (\prCIHS{}) in High Stakes, \prOU{} (\prCIOU{}) in Over Under and \prSU{}
@@ -203,7 +205,7 @@ bootstrap intervals over events.}
 \centering\small
 \caption{Main results by season. Intervals are 95\% bootstrap intervals over events.}
 \label{tab:results}
-\input{tab_results.tex}
+\resizebox{\linewidth}{!}{\input{tab_results.tex}}
 \end{table}
 
 \paragraph{In ranking places.} To put the effect in places, we used the fitted coefficients to compare
@@ -254,7 +256,9 @@ of the true top eight in the top eight; seeding by ridge OPR from the same match
 events. These figures depend on the simulator; the real-data results above do not.
 
 \subsection{Confirmation}
-Table~\ref{tab:hyp} reports the five frozen hypotheses in the two held-out seasons.
+Table~\ref{tab:hyp} reports the five frozen hypotheses in the two held-out seasons. All ten tests
+passed. The lowest partner-to-own interval bound was \prCIlo{}, against a threshold of 0.5; the
+smallest elimination gain had a lower bound of \elCIlo{} points, against a threshold of zero.
 
 \begin{table}[t]
 \centering\small
@@ -390,12 +394,11 @@ mean agreement.
 \paragraph{Precision of season strength.} Measurement error in the leave-one-event-out strengths
 attenuates the own and partner coefficients alike, because a partner mean averages several teams whose
 strengths are measured as precisely as the team's own; the ratio is therefore approximately unbiased.
-Restricting to teams with at least 20 outside alliance appearances lowers the ratio slightly (Table
-\ref{tab:results} note and Section 5.2) but leaves it well above the 0.5 threshold.
+Restricting to teams with at least 20 outside alliance appearances lowers the ratio slightly (Section~\ref{sec:partner}) but leaves it well above the 0.5 threshold.
 
 \paragraph{Randomisation check.} An earlier version of the check used full-season strengths, which
 include the target event; partners who won together then share that event's noise, and the check
-wrongly suggested non-random schedules ($z = 7.5$ in Push Back). The reported check uses
+wrongly suggested non-random schedules ($z = 7.5$ in Push Back, on the part of the season downloaded at that point). The reported check uses
 leave-one-event-out strengths.
 
 \end{document}

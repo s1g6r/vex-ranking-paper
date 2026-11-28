@@ -73,6 +73,10 @@ mac("twOffRange", rng_(V(lambda d: d["twin_matched"]["off_top8_direct"]) + V(lam
 mac("twOprRange", rng_(V(lambda d: d["twin_matched"]["ropr_top8_direct"]) + V(lambda d: d["twin_matched"]["ropr_top8_matched"]), lambda x: f"{x:.1f}"))
 mac("twBestRange", rng_(V(lambda d: 100 * d["twin_matched"]["best_missed_direct"]) + V(lambda d: 100 * d["twin_matched"]["best_missed_matched"]), lambda x: f"{x:.0f}"))
 mac("nSeasons", str(len(SEASONS)))
+conf = [s for s in SEASONS if ROLE[s] == "Confirmation"]
+if conf:
+    mac("prCIlo", f2(min(S[s]["luck"]["partner_ratio_ci"][0] for s in conf)))
+    mac("elCIlo", f"{min(100 * S[s]['elims']['diff_ropr_vs_rank_ci'][0] for s in conf):+.1f}")
 
 # range of the noise-share across seasons
 tg = [100 * S[s]["tango_median_share"] for s in SEASONS]

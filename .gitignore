@@ -15,4 +15,4 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.log
 paper/*.out
-figs/
+/figs/

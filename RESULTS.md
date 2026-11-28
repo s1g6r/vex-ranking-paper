@@ -3,6 +3,26 @@
 Every number here comes from `out/summary.json` (real data) or the named `out/sim_*.csv` (simulation).
 Newest entries first.
 
+## 2026-11-28: confirmation season 2, Spin Up (173), frozen code
+
+Freeze hashes checked before the run (`out/freeze_check_173.txt`, all 14 OK). 1,172 event-divisions,
+59,718 qualification matches; median 28 teams, 6.1 matches per team.
+
+| Hypothesis | Result | Verdict |
+| --- | --- | --- |
+| H1 partner / own effect, CI lower bound > 0.5 | 1.05 (0.98-1.12); 800 events, 27,668 teams | supported |
+| H2 ridge OPR minus rank on eliminations, CI > 0 | 76.5% vs 73.0%, +3.5 pts (2.8-4.2), 9,886 matches | supported |
+| H3 ridge OPR beats rank pct at predicting next-event rank | 0.374 vs 0.290, difference 0.084 (0.077-0.092) | supported |
+| H4 ridge OPR more reproducible | reliability 0.69 vs 0.43, median difference 0.25; 91% of events | supported |
+| H5 schedule random, abs(z) < 3 | z = -0.11 | supported |
+
+All ten confirmation tests (five hypotheses, two seasons) passed. Teams with >= 20 outside appearances:
+0.99 (0.91-1.06). Simulated true top 8 seeded top 8: official 4.9-5.1, ridge OPR 6.0-6.2.
+
+Post-hoc (after freeze, descriptive, `out/schedule_places.csv`): in events of 24+ teams the draw alone
+moves a team's expected rank by about 4.5-4.7 places (median team), 10 places for one team in ten; 5.7 of
+the 8 teams expected top 8 on own strength stay expected top 8 once the draw is included.
+
 ## 2026-11-27: confirmation season 1, Over Under (181), frozen code
 
 Run once with the code and plan hashed at freeze (`sha256sum -c out/freeze_hashes.txt` passed before the
