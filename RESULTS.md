@@ -37,7 +37,7 @@ matches; median event 29 teams, 7 matches per team.
 | --- | --- | --- | --- |
 | E1 | Noise-corrected signal-to-noise (median, IQR) | 0.66 (0.52-0.82) | 0.78 (0.61-0.93) |
 | E1 | Share of win-rate spread above pure match noise (median event) | 0.44 | 0.39 |
-| E2 | Partner effect / own effect on win rate (95% CI); 1,084 and 1,040 events | 1.00 (0.96-1.05) | 0.97 (0.91-1.02) |
+| E2 | Partner effect / own effect on win rate (95% CI); 1,084 and 1,040 events | 1.00 (0.96-1.05) | 0.96 (0.91-1.02) |
 | E2 | Same, teams with >= 20 outside appearances | 0.94 (0.89-1.00) | 0.90 (0.83-0.96) |
 | E2 | Mean-opponent effect / own effect | -2.04 | -2.12 |
 | E2 | Randomisation check z (observed vs relabelled schedules) | -0.45 | -0.51 |

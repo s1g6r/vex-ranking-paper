@@ -18,23 +18,22 @@
 \maketitle
 
 \begin{abstract}
-\noindent In the VEX V5 Robotics Competition (V5RC), qualification
-matches pair teams with randomly drawn partners against randomly drawn opponents, and teams are ranked
-mainly by the share of matches their alliance won. The ranking decides who captains the playoff
-alliances. We ask how much of that ranking reflects the team's own robot. Using every published V5RC
-event from four seasons (about \nEventsPB{} to \nEventsSU{} event-divisions per season), we treat the
-random partner draw as a natural experiment and estimate a team's win rate as a function of its own
-strength and its partners' and opponents' strength, each measured from the team's other events that
-season. A randomly drawn partner's strength moves a team's win rate as much as the team's own strength
-(ratio \prPB{} and \prHS{} in the two exploration seasons; \prOU{} and \prSU{} in two held-out
-confirmation seasons). Within a single event, a team's win record in one half of its matches agrees
-weakly with the other half (median Spearman \shWinPB{}--\shWinSU{}), while an alliance-score rating (ridge
-OPR) built from the same matches is markedly more reproducible (\shOprPB{}--\shOprSU{}). Ratings built only
-from qualification matches call more elimination winners than the official ranking does (\elDiffPB{} to
-\elDiffSU{} percentage points on more than 10{,}000 matches per season) and better predict a team's rank
-at its next event. Simulations calibrated to the real events suggest that roughly five of the eight
-strongest teams are seeded in the top eight. Of the rule changes we simulate, only ranking by a
-score-based rating changes this substantially; pairing strong teams with weak ones makes it worse.
+\noindent In the VEX V5 Robotics Competition (V5RC), qualification matches pair each team with a randomly
+drawn partner against two randomly drawn opponents, and teams are ranked mainly by how often their
+alliance won. The ranking decides who captains the playoff alliances. We ask how much of it reflects the
+team's own robot. Using every published V5RC event from four seasons (\evRange{} event-divisions per
+season), we treat the random partner draw as a natural experiment: each team's own, partners' and
+opponents' strength is measured from its other events that season, before the event being studied. A
+randomly drawn partner's strength moves a team's win rate as much as the team's own strength (ratio
+\prPB{} and \prHS{} in two exploration seasons; \prOU{} and \prSU{} in two held-out confirmation seasons
+analysed against a frozen plan). Within an event, a team's win rate in half of its matches agrees weakly
+with the other half (median Spearman \shWinRange{}), while ridge OPR, a rating built from alliance scores in
+the same matches, agrees at \shOprRange{}. Ratings built only from qualification matches call
+\elDiffRange{} percentage points more elimination winners than the official ranking on at least
+\elNmin{} matches per season, and better predict a team's rank at its next event. Simulations
+calibrated to the real events suggest that about five of the eight strongest teams are seeded in the top
+eight. Of the rule changes we simulate, only seeding by a score-based rating moves this by about one team;
+pairing strong teams with weak ones makes it worse.
 \end{abstract}
 
 \section{Introduction}
@@ -185,10 +184,10 @@ Table~\ref{tab:results} and Figure~\ref{fig:partner} show the central result. In
 partner coefficient is close to the own coefficient: the ratio is \prPB{} (95\% CI \prCIPB{}) in
 Push Back, \prHS{} (\prCIHS{}) in High Stakes, \prOU{} (\prCIOU{}) in Over Under and \prSU{}
 (\prCISU{}) in Spin Up. The mean-opponent coefficient is about twice the own coefficient with the
-opposite sign (\oratPB{} to \oratSU{}), as expected when two opponents each count as much as one
+opposite sign (\oratRange{}), as expected when two opponents each count as much as one
 partner. Restricting to teams with at least 20 outside alliance appearances, whose season strength is
-measured more precisely, gives \prTwentyPB{} and \prTwentyHS{} in the exploration seasons. The schedule
-check is consistent with a random draw in every season ($z$ between \rczPB{} and \rczSU{}), so the
+measured more precisely, gives \prTwentyPB{}, \prTwentyHS{}, \prTwentyOU{} and \prTwentySU{} in the four seasons. The schedule
+check is consistent with a random draw in every season ($z$ from \rczRange{}), so the
 partner effect is causal in the sense of a randomised experiment: teams did not choose their partners.
 
 \begin{figure}[t]
@@ -217,9 +216,9 @@ expected top eight once the draw is taken into account, before any match is play
 
 \subsection{The ranking is not very reproducible}
 Splitting each event's qualification matches in half, a team's win rate in one half correlates with its
-win rate in the other at a median Spearman of \shWinPB{} (Push Back) to \shWinSU{} (Spin Up). Ridge OPR
-from the same halves correlates at \shOprPB{} to \shOprSU{}, and is the more reproducible measure in
-\shBetterPB{}--\shBetterSU{}\% of events (Figure~\ref{fig:split}). Stepped up to a full event, the
+win rate in the other at a median Spearman of \shWinRange{} across seasons. Ridge OPR
+from the same halves correlates at \shOprRange{}, and is the more reproducible measure in
+\shBetterRange{}\% of events (Figure~\ref{fig:split}). Stepped up to a full event, the
 reliability of the win record is about \relWinPB{}, against \relOprPB{} for ridge OPR in Push Back.
 
 \begin{figure}[t]
@@ -234,11 +233,11 @@ computed from the same matches. Events with at least 24 teams and 40 qualificati
 On elimination matches, which the ratings never saw, ridge OPR called \elRoprPB{}\% of winners in Push
 Back against \elRankPB{}\% for the official ranking, a difference of \elDiffPB{} points (95\% CI
 \elDiffCIPB{}) on \elNPB{} matches (Figure~\ref{fig:elims}). The difference was \elDiffHS{},
-\elDiffOU{} and \elDiffSU{} points in the other seasons. Average Win Points alone is no better than the
-rank, and CCWM falls between rank and OPR, suggesting that defence matters less than scoring in these
-games. At the team's next event, ridge OPR predicts its rank percentile better than its current rank
-percentile does (Spearman \nxOprPB{} against \nxRankPB{} in Push Back; \nxOprSU{} against \nxRankSU{}
-in Spin Up).
+\elDiffOU{} and \elDiffSU{} points in the other seasons. Average Win Points alone is barely better than the
+rank, and CCWM is never better than ridge OPR, which suggests that defence mattered less than scoring
+in these games. At the team's next event, ridge OPR predicts its rank percentile better than its current rank
+percentile does in every season (Table~\ref{tab:results}; for example Spearman \nxOprPB{} against \nxRankPB{}
+in Push Back).
 
 \begin{figure}[t]
 \centering
@@ -249,12 +248,10 @@ qualification matches only. All measures are scored on the same matches.}
 \end{figure}
 
 \subsection{How many deserving teams are seeded top eight?}
-At the directly measured noise level, the simulator puts \twOffDPB{} of the true top eight in the top
-eight seeds for Push Back events and \twOffDHS{} for High Stakes; at the noise level matched to the
-observed rank-versus-OPR agreement, \twOffMPB{} and \twOffMHS{}. Seeding by ridge OPR would place
-\twOprDPB{}--\twOprMPB{} and \twOprDHS{}--\twOprMHS{}. The best team in the event misses the top eight
-seeds \twBestMPB{}--\twBestDPB{}\% of the time. These figures depend on the model; the real-data results
-above do not.
+Across the four seasons and both calibrations of the simulator, the official ranking seeds \twOffRange{}
+of the true top eight in the top eight; seeding by ridge OPR from the same matches would seed
+\twOprRange{}. The best team in an event misses the top eight seeds in \twBestRange{}\% of simulated
+events. These figures depend on the simulator; the real-data results above do not.
 
 \subsection{Confirmation}
 Table~\ref{tab:hyp} reports the five frozen hypotheses in the two held-out seasons.
@@ -293,14 +290,23 @@ under the official ranking and ridge OPR. 300 simulated events per point.}
 
 \section{Discussion}
 
-The official ranking does what it is designed to do: it rewards winning. The problem is that in random
-two-team alliances, winning is shared. A team's win record is, to a first approximation, the sum of its
-own strength, its partners' strength and noise, and the partners' part is as large as its own. With
-six to ten matches the partner draw does not average out.
+The official ranking does what it is designed to do: it rewards winning. Two things make a win record a
+weak measure of a robot. It is shared: in random two-team alliances, each partner's strength counts as
+much as the team's own, and with six to ten matches the draw does not average out. And it is coarse: a
+win records which alliance scored more, not by how much.
 
 The published scores already contain much of the missing information. Ratings that credit each team
 with its share of its alliances' points are more reproducible within an event, call more playoff
 winners and better predict the next event. That does not by itself mean events should rank by them.
+
+\paragraph{Where the information is lost.} A follow-up simulation, run after the plan was frozen,
+separates two sources of error (32 teams, 8 matches; signal-to-noise 0.7 and 1.3). Win rate alone puts
+\dcWinLo{} and \dcWinHi{} of the true top eight in the top eight. Removing the partner and opponent draw
+from each win, using the teams' \emph{true} strengths, which no organiser could know, raises this only to
+\dcAdjLo{} and \dcAdjHi{}. Ranking by ridge OPR, estimated from the same matches, reaches \dcOprLo{} and
+\dcOprHi{}. The partner draw is a large part of any single result, but most of what the ranking misses
+is lost when a match score is reduced to a win or a loss. The official tiebreakers, which use the losing
+alliance's score, recover a little of it (\dcOffLo{} and \dcOffHi{}).
 
 \paragraph{What organisers could change.} Four options follow from the results, in increasing order of
 disruption. (1) Publish a score-based rating next to the official ranking, so that alliance captains,
