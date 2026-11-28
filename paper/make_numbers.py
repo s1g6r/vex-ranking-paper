@@ -69,6 +69,7 @@ mac("elNmin", num(min(V(lambda d: d["elims"]["common_n"]))))
 mac("rczRange", rng_(V(lambda d: d["randcheck"]["z"]), f2))
 mac("oratRange", rng_(V(lambda d: d["luck"]["opponent_ratio"]), f2))
 mac("snrRange", rng_(V(lambda d: d["calib"]["snr_median"]), f2))
+mac("snrMatchedRange", rng_(V(lambda d: d["twin_matched"]["snr_matched"]), f2))
 mac("twOffRange", rng_(V(lambda d: d["twin_matched"]["off_top8_direct"]) + V(lambda d: d["twin_matched"]["off_top8_matched"]), lambda x: f"{x:.1f}"))
 mac("twOprRange", rng_(V(lambda d: d["twin_matched"]["ropr_top8_direct"]) + V(lambda d: d["twin_matched"]["ropr_top8_matched"]), lambda x: f"{x:.1f}"))
 mac("twBestRange", rng_(V(lambda d: 100 * d["twin_matched"]["best_missed_direct"]) + V(lambda d: 100 * d["twin_matched"]["best_missed_matched"]), lambda x: f"{x:.0f}"))
@@ -191,6 +192,11 @@ if os.path.exists(PHp):
         mac("gradeOwnRange", rng_(P(lambda r: 100 * r["grade_single_own"]), lambda x: f"{x:.0f}"))
         mac("gradeSchedRange", rng_(P(lambda r: 100 * r["grade_single_sched"]), lambda x: f"{x:.0f}"))
     mac("llBestGainRange", rng_(P(lambda r: r["elims"]["ropr"]["logloss"] - r["elims"]["elo0+ropr"]["logloss"]), f3))
+    pp = os.path.join(OUT, "posthoc_precise_sim.csv")
+    if os.path.exists(pp):
+        PP = pd.read_csv(pp)
+        mac("precSimMean", f2(PP.ratio_20plus.mean())); mac("precSimN", str(len(PP)))
+        mac("precSimRange", rng_(list(PP.ratio_20plus), f2))
     ss = PH["strength_sim"]
     mac("simRatioRange", rng_([ss["min_setting_z"], ss["max_setting_z"]], f2)); mac("simSeasons", str(ss["seasons"]))
     mac("simRatioAll", f2(ss["overall_z"]))
@@ -241,6 +247,8 @@ if os.path.exists(PHp):
             rowd("\\quad dropped: recorded 0--0", lambda d: num(d["quals_zero_zero"])),
             rowd("Qualification matches kept", lambda d: num(d["quals_kept"])),
             rowd("\\quad of which ties (\\%)", lambda d: pct(d["quals_ties"] / d["quals_kept"])),
+            " & ".join(["Event-divisions with 8+ teams and 10+ matches (Table 1)"] + [num(S[x]["calib"]["events"]) for x in SEASONS]) + r" \\",
+            " & ".join(["\\quad qualification matches in them"] + [num(S[x]["calib"]["matches"]) for x in SEASONS]) + r" \\",
             rowd("Elimination matches kept", lambda d: num(d["elims_kept"])),
             rowd("Teams", lambda d: num(d["teams"])),
             rowd("E2 target event-divisions", lambda d: num(d["e2_events"])),
