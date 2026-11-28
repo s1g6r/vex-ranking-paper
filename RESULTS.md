@@ -1,0 +1,57 @@
+# Results ledger
+
+Every number here comes from `out/summary.json` (real data) or the named `out/sim_*.csv` (simulation).
+Newest entries first.
+
+## 2026-11-27: plan frozen
+
+`PLAN.md` frozen before any analysis of seasons 181 and 173. Hashes of the plan and every script at
+freeze time: `out/freeze_hashes.txt` (PLAN.md sha256 519ca133...7fd56).
+
+Seen before freezing: everything below, plus a look at 15 Push Back events earlier the same day.
+Seasons 181 and 173 were downloaded (raw API responses only) but not parsed or analysed.
+
+## 2026-11-27: exploration, Push Back (197) and High Stakes (190)
+
+Data: 1,539 and 1,462 event-divisions with usable qualification data; 90,980 and 84,192 qualification
+matches; median event 29 teams, 7 matches per team.
+
+| Exp | Measure | Push Back | High Stakes |
+| --- | --- | --- | --- |
+| E1 | Noise-corrected signal-to-noise (median, IQR) | 0.66 (0.52-0.82) | 0.78 (0.61-0.93) |
+| E1 | Share of win-rate spread above pure match noise (median event) | 0.44 | 0.39 |
+| E2 | Partner effect / own effect on win rate (95% CI); 1,084 and 1,040 events | 1.00 (0.96-1.05) | 0.97 (0.91-1.02) |
+| E2 | Same, teams with >= 20 outside appearances | 0.94 (0.89-1.00) | 0.90 (0.83-0.96) |
+| E2 | Mean-opponent effect / own effect | -2.04 | -2.12 |
+| E2 | Randomisation check z (observed vs relabelled schedules) | -0.45 | -0.51 |
+| E3 | Elimination matches called right: official rank / ridge OPR (n) | 79.0% / 81.0% (13,888) | 75.6% / 78.5% (13,115) |
+| E3 | Ridge OPR minus rank (95% CI) | +2.0 pts (1.4-2.6) | +2.9 pts (2.3-3.6) |
+| E3 | CCWM minus rank | +1.7 pts | +1.5 pts |
+| E5 | Predicting next-event ridge OPR: rank pct / ridge OPR (Spearman) | 0.40 / 0.49 | 0.41 / 0.52 |
+| E5 | Predicting next-event rank: rank pct / ridge OPR | 0.35 / 0.41 | 0.34 / 0.42 |
+| E7 | Half-vs-half Spearman: win rate / ridge OPR (median event) | 0.31 / 0.47 | 0.30 / 0.53 |
+| E7 | Full-event reliability: win rate / ridge OPR | 0.48 / 0.64 | 0.46 / 0.69 |
+| E7 | Events where ridge OPR is more reproducible | 82% | 91% |
+| E3b | Official top 8 vs ridge OPR top 8, mean overlap (events >= 24 teams) | 5.8 of 8 | 5.5 of 8 |
+| E4 | Simulated true top 8 seeded top 8, official (direct / matched noise) | 4.8 / 5.7 | 5.1 / 5.2 |
+| E4 | Same, ridge OPR | 5.7 / 6.9 | 6.0 / 6.2 |
+| E4 | Chance the best team is not seeded top 8 (direct / matched) | 15% / 4% | 10% / 10% |
+
+Retained failures and corrections:
+
+- Per-event simulated twins failed their validity check: across events, simulated and observed
+  rank-vs-OPR agreement were uncorrelated (r = -0.04, Push Back partial data), and observed agreement
+  fell as estimated noise level rose. Per-event noise estimates are too noisy to drive event-level
+  twins. Replaced by one season-level calibration matched to observed agreement (`twin_matched.py`).
+  E4 is reported as a range between the direct and the matched noise level.
+- First randomisation check used full-season ratings and showed partners more alike than chance
+  (z = 7.5). Cause: ratings that include the event share that event's match noise between partners.
+  Redone with leave-one-event-out ratings: z = -0.45 and -0.51.
+- Simulated fix "pair strong with weak" made the ranking worse (4.5 to 3.1 of the true top 8 at
+  SNR 0.55, 8 matches): equal alliances turn every match into a coin flip. Kept in the record.
+- A simulated defence component removes most of ridge OPR's advantage over CCWM and the ranking
+  (`out/sim_defence.csv`); in real data OPR still beat CCWM in both seasons.
+
+Simulated fixes (32 teams, 8 matches; `out/sim_fixes.csv`), true top 8 seeded top 8, at noise 0.7 / 1.3:
+today's rule 5.1 / 5.6; Swiss-style second half 5.1 / 5.8; win points with OPR tiebreak 5.2 / 5.7;
+rank by ridge OPR 5.9 / 6.8; pair strong with weak 3.3 / 4.2. Each extra 2 matches adds about 0.2.

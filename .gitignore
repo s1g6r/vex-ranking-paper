@@ -1,0 +1,9 @@
+.token
+data/
+out/*.parquet
+out/*.log
+out/twin_*.csv
+out/calib_*.csv
+__pycache__/
+*.pyc
+.DS_Store
