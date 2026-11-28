@@ -174,7 +174,7 @@ the interval above zero. H3: ridge OPR predicts next-event rank better than curr
 OPR is more reproducible than win rate in the median event and in most events. H5: the schedule check
 gives $|z|<3$. Each confirmation season was analysed once with the frozen code. A fifth season, Tipping
 Point, was then run with the same code as a replication, with one added prediction (P6) recorded before
-its data were downloaded: because Tipping Point is known for heavy defence, CCWM should call elimination
+its data were downloaded: because Tipping Point centred on mobile goals that both alliances fought over \citep{vexqa807}, CCWM should call elimination
 winners at least as well as ridge OPR.
 
 \section{Results}
@@ -241,9 +241,10 @@ On elimination matches, which the ratings never saw, ridge OPR called \elRoprPB{
 Back against \elRankPB{}\% for the official ranking, a difference of \elDiffPB{} points (95\% CI
 \elDiffCIPB{}) on \elNPB{} matches (Figure~\ref{fig:elims}). The difference was \elDiffHS{},
 \elDiffOU{}, \elDiffSU{} and \elDiffTP{} points in the other seasons. Average Win Points alone is barely better than the
-rank. CCWM, which credits defence, was never better than ridge OPR, including in Tipping Point, a game
-known for heavy defence, where we had predicted in advance that it would be at least as good (it was
-\ccwmMinusOprTP{} points behind). Either defence did not dominate scores even there, or CCWM's extra noise,
+rank. CCWM, which credits defence, was never better than ridge OPR, including in Tipping Point, where
+opposing robots fought directly over shared mobile goals \citep{vexqa807}. We had predicted in advance that it would be at least as good
+there; it was
+\ccwmMinusOprTP{} points behind. Either defence did not dominate scores even there, or CCWM's extra noise,
 since it also absorbs the opponents' match noise, outweighs what it gains. At the team's next event, ridge OPR predicts its rank percentile better than its current rank
 percentile does in every season (Table~\ref{tab:results}; for example Spearman \nxOprPB{} against \nxRankPB{}
 in Push Back).
@@ -389,7 +390,7 @@ ridge CCWM, OPR and ridge OPR; skewed (log-normal) strengths; no Autonomous Win 
 Autonomous Win Point; and a defence component in which each opponent lowers the alliance's score by an
 amount correlated with its own strength. With defence equal to 60\% of the spread of offence, ridge OPR
 loses most of its advantage and CCWM becomes the best rating; in the real data ridge OPR beat or tied CCWM in
-every season, including the defence-heavy Tipping Point.
+every season, including Tipping Point, where contact over shared goals was central.
 
 \paragraph{Calibration.} Per-event signal-to-noise estimates were too noisy to drive event-by-event
 simulations: across events, simulated and observed agreement between the official ranking and ridge OPR
