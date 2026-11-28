@@ -1,0 +1,57 @@
+snr,m,variant,ranker,top8,best_missed
+0.7,6,random schedule,official,4.7125,0.13749999999999996
+0.7,6,random schedule,wp_then_opr,4.835,0.10750000000000004
+0.7,6,random schedule,ridge_ccwm,4.68,0.14249999999999996
+0.7,6,random schedule,ridge_opr,5.59,0.04749999999999999
+0.7,6,strong partnered with weak,official,3.345,0.39
+0.7,6,swiss second half (split),official,4.755,0.1825
+0.7,6,swiss second half (mix),official,4.695,0.14
+0.7,8,random schedule,official,5.06,0.10499999999999998
+0.7,8,random schedule,wp_then_opr,5.165,0.08999999999999997
+0.7,8,random schedule,ridge_ccwm,5.0675,0.09750000000000003
+0.7,8,random schedule,ridge_opr,5.91,0.03249999999999997
+0.7,8,strong partnered with weak,official,3.315,0.37749999999999995
+0.7,8,swiss second half (split),official,5.0625,0.10750000000000004
+0.7,8,swiss second half (mix),official,5.05,0.09999999999999998
+0.7,10,random schedule,official,5.0875,0.08750000000000002
+0.7,10,random schedule,wp_then_opr,5.205,0.07250000000000001
+0.7,10,random schedule,ridge_ccwm,5.2025,0.0625
+0.7,10,random schedule,ridge_opr,6.0925,0.010000000000000009
+0.7,10,strong partnered with weak,official,3.4775,0.3125
+0.7,10,swiss second half (split),official,5.255,0.08750000000000002
+0.7,10,swiss second half (mix),official,5.2175,0.06499999999999995
+0.7,12,random schedule,official,5.3075,0.06499999999999995
+0.7,12,random schedule,wp_then_opr,5.39,0.06000000000000005
+0.7,12,random schedule,ridge_ccwm,5.495,0.057499999999999996
+0.7,12,random schedule,ridge_opr,6.2975,0.020000000000000018
+0.7,12,strong partnered with weak,official,3.6425,0.2975
+0.7,12,swiss second half (split),official,5.47,0.040000000000000036
+0.7,12,swiss second half (mix),official,5.405,0.04749999999999999
+1.3,6,random schedule,official,5.245,0.08999999999999997
+1.3,6,random schedule,wp_then_opr,5.385,0.07999999999999996
+1.3,6,random schedule,ridge_ccwm,5.3825,0.06999999999999995
+1.3,6,random schedule,ridge_opr,6.48,0.007499999999999951
+1.3,6,strong partnered with weak,official,3.92,0.21750000000000003
+1.3,6,swiss second half (split),official,5.465,0.05249999999999999
+1.3,6,swiss second half (mix),official,5.485,0.030000000000000027
+1.3,8,random schedule,official,5.5925,0.03249999999999997
+1.3,8,random schedule,wp_then_opr,5.7025,0.025000000000000022
+1.3,8,random schedule,ridge_ccwm,5.66,0.04749999999999999
+1.3,8,random schedule,ridge_opr,6.7475,0.0024999999999999467
+1.3,8,strong partnered with weak,official,4.17,0.21999999999999997
+1.3,8,swiss second half (split),official,5.8025,0.020000000000000018
+1.3,8,swiss second half (mix),official,5.8125,0.020000000000000018
+1.3,10,random schedule,official,5.8025,0.030000000000000027
+1.3,10,random schedule,wp_then_opr,5.9225,0.025000000000000022
+1.3,10,random schedule,ridge_ccwm,5.89,0.020000000000000018
+1.3,10,random schedule,ridge_opr,6.8775,0.0
+1.3,10,strong partnered with weak,official,4.23,0.17500000000000004
+1.3,10,swiss second half (split),official,5.9775,0.012499999999999956
+1.3,10,swiss second half (mix),official,6.04,0.01749999999999996
+1.3,12,random schedule,official,5.96,0.020000000000000018
+1.3,12,random schedule,wp_then_opr,6.04,0.020000000000000018
+1.3,12,random schedule,ridge_ccwm,5.945,0.012499999999999956
+1.3,12,random schedule,ridge_opr,6.92,0.0
+1.3,12,strong partnered with weak,official,4.25,0.18999999999999995
+1.3,12,swiss second half (split),official,6.1625,0.015000000000000013
+1.3,12,swiss second half (mix),official,6.2,0.0050000000000000044
