@@ -46,13 +46,3 @@ per point; bars are $\pm 2$ Monte Carlo standard errors.}
 simulated events per bar; bars show $\pm 2$ Monte Carlo standard errors.}
 \label{fig:fixes}
 \end{figure}
-\efloatseparator
- 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_decompose.pdf}
-\caption{Exploratory, model-dependent split of the spread of win rates at events with at least 24 teams
-(mean over events). See Section~\ref{sec:decomp} for the assumptions; not a partition of individual
-rankings.}
-\label{fig:decomp}
-\end{figure}

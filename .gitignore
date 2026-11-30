@@ -16,3 +16,8 @@ paper/*.fdb_latexmk
 paper/*.log
 paper/*.out
 /figs/
+# per-event simulation rows: large, regenerated exactly by the commands in README (fixed seeds);
+# the per-grid-point means are kept in out/posthoc_twin_summary.json
+out/posthoc_twin_*.csv
+out/superseded/*_awp_uncorrected.csv
+out/superseded/**/*.parquet

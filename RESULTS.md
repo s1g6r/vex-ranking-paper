@@ -184,3 +184,22 @@ Full point-by-point record in `RESPONSE_TO_REVIEW.md`. Main numbers:
   (`posthoc_aligned.py`). Per-event randomization z: mean -0.04 to 0.01, SD 1.06-1.09.
 - Decomposition demoted to exploratory (Section 5.8): its simulation "truth" used the estimator's own
   component definitions, so the check could not validate the partition.
+
+## Second outside review (30 Nov 2026)
+
+Full record in `RESPONSE_TO_REVIEW.md` (top section). Main numbers:
+
+- E5 with source end < target start (`posthoc_timing.py`): removes 0.8-3.9% of pairs; ridge-minus-rank
+  difference for next-event rank 0.041-0.085 (frozen 0.041-0.084), lowest interval bound 0.031.
+- Separated chronological split (cutoff at median start; train ends before, test starts after, crossing
+  events dropped, 1-3% of matches): rank 0.473-0.575 vs ridge OPR 0.424-0.544 log-loss; gain 0.025-0.063.
+  Parent-event grouped CV and bootstrap: gain 0.029-0.062 (lower bound 0.022).
+- AWP intercept corrected in the calibrated simulations; rates match observed within 0.04 points. Official
+  4.4-5.2, ridge OPR 5.1-6.5, gain 0.7-1.4; oracle within 0.01. Agreement-matched scenario has no solution
+  for Push Back (observed 0.81, model maximum 0.80 at r = 4.0); matched r 0.64-1.23 in the other four.
+- WMPR pseudo-inverse used NumPy's default cutoff on a singular matrix (BLAS-dependent). Fixed with an
+  explicit cutoff; simulation now gives 5.213 / 6.072 (as the reviewer's machine did). Real-data WMPR
+  log-loss 0.403-0.553: better than ridge OPR in Push Back and Over Under, worse in three. Exploratory split
+  draw share now 13-25%.
+- Strength checks: outcome definition alone moves the ratio by at most 0.04; common eligible rows give
+  0.86-1.13 (original) and 0.92-1.10 (strictly earlier).

@@ -41,7 +41,7 @@ def margin_fit(mt, rs, bs, n):
     np.add.at(D, (np.arange(k), mt[:, 2]), -1); np.add.at(D, (np.arange(k), mt[:, 3]), -1)
     y = (rs - bs).astype(float)
     G = D.T @ D
-    Gp = np.linalg.pinv(G)
+    Gp = np.linalg.pinv(G, rcond=1e-10, hermitian=True)  # G is singular (constant shift); see posthoc_sim.wmpr
     c_ls = Gp @ D.T @ y
     res = y - D @ c_ls
     s2 = (res ** 2).sum() / max(k - (n - 1), 1)

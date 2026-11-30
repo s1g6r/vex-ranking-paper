@@ -30,6 +30,7 @@ from sim import schedule, play, tabulate, official_order, metrics, run_event_swi
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "out")
 ALPHA, BETA = -1.8, 0.8
+REPS_TWIN = int(os.environ.get("REPS_TWIN", "4"))
 
 
 def design(n, matches):
@@ -69,7 +70,11 @@ def signed(n, matches):
 
 def wmpr(n, matches, rs, bs):
     D = signed(n, matches); y = rs - bs
-    G = D.T @ D; Gp = np.linalg.pinv(G)
+    # The signed design has a null space (adding a constant to every team changes nothing), so G is singular.
+    # An explicit cutoff is needed: with NumPy's default (1e-15 x largest singular value) the zero eigenvalue
+    # (~1e-14 in floating point) is sometimes kept, depending on the BLAS build, which wrecks the penalty
+    # estimate. Found when the second review could not reproduce the WMPR rows on another machine.
+    G = D.T @ D; Gp = np.linalg.pinv(G, rcond=1e-10, hermitian=True)
     c_ls = Gp @ D.T @ y
     s2 = ((y - D @ c_ls) ** 2).sum() / max(len(y) - (n - 1), 1)
     vt = max(c_ls.var(ddof=1) - s2 * np.mean(np.diag(Gp)), 1e-6 * s2)
@@ -99,12 +104,13 @@ def one_event(n, m, snr, alpha, beta, rng, C=None, balance=False, prior_noise=No
     prior = o + rng.normal(0, prior_noise, n) if balance else None
     mt, fl = schedule(n, m, rng, prior=prior, balance=balance)
     rs, bs, ar, ab, au = play(o, mt, rng, alpha, beta)
+    awp_rate = float((ar.mean() + ab.mean()) / 2)
     wp, ap, sp, hi = tabulate(n, mt, fl, rs, bs, ar, ab, au)
     X = design(n, mt); y = np.empty(2 * len(mt)); y[0::2] = rs; y[1::2] = bs
     lam_hat = est_lambda(X, y)
     r_est = ridge_fit(X, y, lam_hat)
     off = official_order(wp, ap, sp, hi, rng)
-    res = {"lam_hat": lam_hat, "lam_true": 1 / snr ** 2}
+    res = {"lam_hat": lam_hat, "lam_true": 1 / snr ** 2, "awp_rate": awp_rate}
     res["official"] = metrics(o, off)
     res["official16"] = metrics(o, off, k=16) if n >= 32 else None
     res["ridge_est"] = topk(o, r_est, rng)
@@ -163,25 +169,41 @@ def tuneC():
     json.dump({"by_C": res, "C": best}, open(os.path.join(OUT, "posthoc_sim_winonly_C.json"), "w"), indent=1)
 
 
-def twin(season):
+def awp_alpha(p, snr, beta=None):
+    """Intercept that makes the simulated AWP rate equal p on average.
+    The simulator draws AWP with probability Phi(alpha + beta*(o1 + o2)), team strengths o ~ N(0, snr^2).
+    Averaged over teams, that probability is Phi(alpha / sqrt(1 + 2 beta^2 snr^2)), so
+    alpha = Phi^-1(p) * sqrt(1 + 2 beta^2 snr^2). (The first post-hoc version, like the frozen twin
+    scripts, used alpha = Phi^-1(p), which gives a higher rate than p; pointed out in the second review.)
+    p = 0 gives alpha = -inf (no AWP at all); p = 1 gives +inf. No clipping."""
+    beta = BETA if beta is None else beta
+    return float(norm.ppf(p) * np.sqrt(1 + 2 * beta ** 2 * snr ** 2))
+
+
+TWIN_GRID = [0.3, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8]
+
+
+def twin(season, grid=None, suffix=""):
+    """grid/suffix: an extension of the grid is written to posthoc_twin_<s><suffix>.csv with its own seed."""
     C = pd.read_csv(os.path.join(OUT, f"calib_{season}.csv"))
     C = C[C.teams >= 16].reset_index(drop=True)
-    rng = np.random.default_rng(5000 + season)
+    rng = np.random.default_rng(5000 + season + (1000 if suffix else 0))
     rows = []
-    for snr in [0.5, 0.7, 0.9, 1.1, 1.4, 1.8]:
+    for snr in (grid or TWIN_GRID):
         for _, ev in C.iterrows():
             n = int(ev.teams); m = max(3, int(round(ev.mpt)))
-            alpha = norm.ppf(np.clip(ev.awp_mean, 0.005, 0.95))
-            for _ in range(4):
+            alpha = awp_alpha(float(ev.awp_mean), snr)
+            for _ in range(REPS_TWIN):
                 r = one_event(n, m, snr, alpha, BETA, rng)
-                rows.append(dict(snr=snr, teams=n, m=m, agree_rho=r["agree_rho"],
+                rows.append(dict(snr=snr, teams=n, m=m, awp_target=float(ev.awp_mean), awp_rate=r["awp_rate"],
+                                 agree_rho=r["agree_rho"],
                                  off_topk=r["official"]["topk"], ropr_est_topk=r["ridge_est"]["topk"],
                                  ropr_oracle_topk=r["ridge_oracle"]["topk"],
                                  off_best_in_top8=r["official"]["best_in_topk"],
                                  ropr_est_best_in_top8=r["ridge_est"]["best_in_topk"],
                                  lam_hat=r["lam_hat"], lam_true=r["lam_true"]))
         print(season, snr, flush=True)
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, f"posthoc_twin_{season}.csv"), index=False)
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, f"posthoc_twin_{season}{suffix}.csv"), index=False)
 
 
 def grid():
@@ -234,5 +256,8 @@ if __name__ == "__main__":
     elif mode == "twin":
         for s in sys.argv[2:]:
             twin(int(s))
+    elif mode == "twin_ext":
+        # python posthoc_sim.py twin_ext SEASON SNR [SNR ...]: extra grid points above the standard grid
+        twin(int(sys.argv[2]), grid=[float(x) for x in sys.argv[3:]], suffix="_ext")
     else:
         {"grid": grid, "fixes": fixes, "decompose": decompose}[mode]()

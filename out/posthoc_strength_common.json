@@ -1,0 +1,92 @@
+{
+ "197": {
+  "outcome_rows": 10766,
+  "outcome_events": 297,
+  "z_rebuilt": 1.1571898109116474,
+  "z_published": 1.1469198928704485,
+  "common_rows": 8709,
+  "common_events": 294,
+  "common_z": 1.1322538881321136,
+  "common_strict": 1.1016738317023518,
+  "common_z_ci": [
+   1.0220446026765209,
+   1.2064328436531517
+  ],
+  "common_strict_ci": [
+   0.9915870157611419,
+   1.2023577327063952
+  ]
+ },
+ "190": {
+  "outcome_rows": 10614,
+  "outcome_events": 299,
+  "z_rebuilt": 0.9925032306824096,
+  "z_published": 0.9503219625119218,
+  "common_rows": 8122,
+  "common_events": 283,
+  "common_z": 0.9775186210212636,
+  "common_strict": 0.9319836576678266,
+  "common_z_ci": [
+   0.8687397793309004,
+   1.1005284119261876
+  ],
+  "common_strict_ci": [
+   0.7984103339477548,
+   1.0416361196776123
+  ]
+ },
+ "181": {
+  "outcome_rows": 10550,
+  "outcome_events": 299,
+  "z_rebuilt": 0.9510813090404585,
+  "z_published": 0.9468630133834196,
+  "common_rows": 8120,
+  "common_events": 283,
+  "common_z": 0.871752048845053,
+  "common_strict": 0.9446259427723845,
+  "common_z_ci": [
+   0.7553216483312541,
+   0.9971713316763565
+  ],
+  "common_strict_ci": [
+   0.8213846634548785,
+   1.088680684490929
+  ]
+ },
+ "173": {
+  "outcome_rows": 10460,
+  "outcome_events": 298,
+  "z_rebuilt": 0.9911677365083321,
+  "z_published": 1.0033529659499907,
+  "common_rows": 8089,
+  "common_events": 290,
+  "common_z": 0.8893652255026617,
+  "common_strict": 0.9222787135255981,
+  "common_z_ci": [
+   0.7665355251966923,
+   1.009488000313937
+  ],
+  "common_strict_ci": [
+   0.7831361138522792,
+   1.0399165666965855
+  ]
+ },
+ "154": {
+  "outcome_rows": 10115,
+  "outcome_events": 299,
+  "z_rebuilt": 1.0262376759713365,
+  "z_published": 1.0029272589573432,
+  "common_rows": 7848,
+  "common_events": 281,
+  "common_z": 0.8557911288050631,
+  "common_strict": 0.9263071280230594,
+  "common_z_ci": [
+   0.703670911969457,
+   1.0104620134455662
+  ],
+  "common_strict_ci": [
+   0.742425501688152,
+   1.062168947993533
+  ]
+ }
+}

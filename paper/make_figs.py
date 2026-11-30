@@ -41,24 +41,6 @@ ax.set_xlabel("Effect of mean partner strength on win rate, relative to own stre
 ax.grid(axis="y", visible=False)
 save(fig, "fig_partner.pdf")
 
-# Figure 0 (post hoc): what a qualification record is made of
-PH = json.load(open(os.path.join(OUT, "posthoc_summary.json")))
-fig, ax = plt.subplots(figsize=(6.2, 2.5))
-parts = [("dec_own", BLUE, "Team's own strength"), ("dec_sched", ORANGE, "Partners and opponents drawn"),
-         ("dec_noise", "#c8c8c8", "Remainder (called noise)")]
-for y, s in zip(Y, SEASONS):
-    left = 0.0
-    for k, col, lab in parts:
-        v = 100 * PH[s][k]
-        ax.barh(y, v, left=left, height=0.62, color=col, edgecolor="white", linewidth=1.5, label=lab if s == SEASONS[0] else None)
-        ax.text(left + v / 2, y, f"{v:.0f}%", ha="center", va="center", fontsize=7.5,
-                color="white" if col != "#c8c8c8" else TEXT)
-        left += v
-ax.set_yticks(Y, ylab); ax.set_xlim(0, 100); ax.grid(axis="y", visible=False)
-ax.set_xlabel("Share of the spread in win rate at an event (mean over events of 24+ teams)")
-ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.17), ncol=3, fontsize=7.5, handlelength=1.2, columnspacing=1.0)
-save(fig, "fig_decompose.pdf")
-
 # Figure 2: split-half reproducibility per event
 fig, ax = plt.subplots(figsize=(6.2, 3.1))
 for y, s in zip(Y, SEASONS):
@@ -82,9 +64,10 @@ for y, s in zip(Y, SEASONS):
     e = S[s]["elims"]
     for k, col, lab, mk, dy in [("common_rank", "#9c9c9c", "Official rank", "o", 0.0), ("common_ccwm", AQUA, "CCWM", "s", 0.12),
                                 ("common_ropr", BLUE, "Ridge OPR", "D", -0.12)]:
-        ax.plot(100 * e[k], y + dy, mk, color=col, ms=5, label=lab if s == SEASONS[0] else None)
         if k == "common_ropr":
             lo, hi = e["common_ropr_ci"]
+            ax.plot([100 * lo, 100 * hi], [y + dy, y + dy], color=col, lw=1.6, solid_capstyle="butt", alpha=0.6)
+        ax.plot(100 * e[k], y + dy, mk, color=col, ms=5, label=lab if s == SEASONS[0] else None)
 ax.set_yticks(Y, ylab); ax.grid(axis="y", visible=False)
 ax.set_xlabel("Elimination matches called correctly (%)")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), fontsize=8, ncol=3)

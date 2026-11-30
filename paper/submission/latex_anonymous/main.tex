@@ -188,7 +188,7 @@ strength, the mean strength of its scheduled partners and the mean strength of i
 its qualification appearances, and regress its win rate (wins plus half of ties, divided by counted matches;
 Autonomous Win Points are left out so that the outcome is the match result) on these three quantities, each
 demeaned within event (the win rate comes from the published record, the partner and opponent means
-from every qualification appearance; Appendix~\ref{app:data} checks the effect of this mismatch). We report
+from every qualification appearance; Appendix~\ref{app:data} checks the effect of this difference). We report
 the coefficients, with standard errors clustered by event, and the ratio
 of the partner coefficient to the own coefficient, with a bootstrap interval over events
 \citep{efron1993}. The partner coefficient estimates the association between an assigned partner's
@@ -216,13 +216,20 @@ steps it up to full length.
 \subsection{Out-of-sample tests}
 \emph{Eliminations.} Ratings computed from qualification matches only are used to call the winner of
 every elimination match at the same target event: the alliance with the higher summed rating, or the
-better summed rank for the official ranking. Matches that ended in a tie, and matches where any compared
-method gives the two alliances equal sums, are excluded, so all methods are scored on the same matches.
-\emph{Next event.} For each team we pair consecutive events in the season (ordered by start date) and
-correlate each measure at the first with the team's rank percentile at the second (1 = first place). The
-next event has a different draw and field, so this tests whether a measure carries over; it does not
-measure true strength, since the next rank is itself noisy. Intervals for differences between methods
-are paired bootstraps over events.
+better summed rank for the official ranking. For these accuracy comparisons (the frozen analysis), matches
+that ended in a tie, and matches where any compared method gives the two alliances equal sums, are
+excluded, so all methods are scored on the same matches (\accNRange{} per season). The probability models
+added later (Section~\ref{sec:elims}) also exclude tied matches but keep tied predictions, since a zero
+difference simply gives a probability of one half; they score \probNRange{} matches per season. Intervals
+for elimination differences are paired bootstraps over event-divisions.
+\emph{Next event.} For each team the frozen analysis pairs each event with the team's next event in the
+season, ordered by start date, and correlates each measure at the first with the team's rank percentile
+at the second (1 = first place). The next event has a different draw and field, so this tests whether a
+measure carries over; it does not measure true strength, since the next rank is itself noisy. Intervals
+for differences between methods are paired bootstraps over teams, as the frozen plan specifies. Ordering
+by start date alone allows a source event that had not yet ended when the next one began, such as a league
+running alongside a tournament; after the plan was frozen we therefore repeated the comparison keeping
+only pairs whose source event ended before the next event started.
 
 \subsection{Simulation}
 We simulate qualification under the alliance-score model with normally distributed strengths and noise,
@@ -233,10 +240,12 @@ penalty is reported only as an idealized benchmark. All methods are scored on th
 and we report Monte Carlo standard errors for means and paired differences. The simulator is calibrated
 in two ways: directly, with each season's median estimated signal-to-noise ratio (\snrRange{}), and
 indirectly, with the ratio at which the simulated agreement between the official ranking and ridge OPR
-matches the agreement observed at real events of the same sizes (\snrMatchedRange{}). These are two
+matches the agreement observed at real events of the same sizes (\snrMatchedRange{}; in \twUnmatchedName{}
+no ratio reproduces the observed agreement, so that season has only the direct scenario). These are
 sensitivity scenarios, not an interval for the truth, and the direct calibration failed an event-level
 validity check (Appendix~\ref{app:sim}); simulated seeding accuracies should be read as model-dependent.
-The illustrative simulations in Section~\ref{sec:fixes} use 0.7 and 1.3, one value from each range.
+The illustrative simulations in Section~\ref{sec:fixes} use 0.7 and 1.3 as a lower and a higher scenario,
+with a fixed Autonomous Win Point intercept (Appendix~\ref{app:sim}).
 
 \subsection{Exploration and confirmation}\label{sec:design}
 All analysis choices (the main rating, the ridge rule, the event filter, the minimum outside appearances)
@@ -251,10 +260,13 @@ committed before its data were downloaded: because Tipping Point centered on mob
 alliances fought over \citep{vexqa807}, CCWM should call elimination winners at least as well as ridge OPR.
 
 This is an internal freeze, not a public preregistration, and the held-out seasons are past seasons, not
-future ones. The repository records the timeline, in US Central time: the exploration seasons were downloaded at 17:50--17:52 on
-27 November 2026 and Over Under at 19:54; the plan was committed at 20:33, before any held-out analysis; Spin
-Up was downloaded at 21:45; the Over Under and Spin Up results were committed at 23:06 and 00:44; and the
-Tipping Point addendum was committed at 00:45 on 28 November, before that season's download. A file hash shows that a file has not changed since; it cannot by itself show when a decision was
+future ones. The repository records the timeline, in US Central time, from commit times and the saved
+times of the raw files (listed with their hashes in the repository's data manifest): the exploration seasons
+were downloaded from 17:50 to 19:54 on 27 November 2026; Over Under was downloaded from 19:54 to 21:44, and
+the plan was committed at 20:33, while that download was still running and before any held-out analysis;
+Spin Up was downloaded from 21:45 to 23:52; the Over Under and Spin Up results were committed at 23:06 and
+00:44; and the Tipping Point addendum was committed at 00:45:28 on 28 November, eight seconds before that
+season's first file was saved. A file hash shows that a file has not changed since; it cannot by itself show when a decision was
 made, so the commit history is the record. Every analysis added after the freeze is labeled as such and
 reported, and none is given confirmatory status.
 
@@ -313,12 +325,17 @@ contaminate the measure. We checked each after the plan was frozen (Appendix~\re
 unchanged on \simSeasons{} simulated seasons with a true ratio of one, including regions of different
 strength, uneven travel between them and teams that improve during the season, the pipeline recovered an
 average ratio of \simRatioRange{} in each setting; this shows the pipeline is unbiased under those
-conditions, not that it is under every departure from them. On a random sample of up to 300 real events per
-season, where the original measure gives \stZRange{}, the ratio was \stEventRange{} with a season model on
-raw scores that gives every event its own intercept; \stStrictRange{} with strength measured only from events
-that had ended before the target event began (less precise, since early-season teams have little prior
-data); and \stKnownRange{} across measures when every team with an unknown own, partner or opponent
-strength was dropped instead of filled in (Table~\ref{tab:posthoc}).
+conditions, not that it is under every departure from them. The real-data checks were run on a random
+sample of up to 300 target events per season and, unlike the frozen analysis, take each team's win rate
+from its match scores rather than from the published record; changing only that outcome definition moves
+the ratio by at most \scOutcomeGap{} (Table~\ref{tab:posthoc}). With the rebuilt outcome, the original measure
+gives \stZRange{}, a season model on raw scores that gives every event its own intercept gives
+\stEventRange{}, and strength measured only from events that had ended before the target event began gives
+\stStrictRange{}; dropping every team with an unknown own, partner or opponent strength instead of filling
+it in gives \stKnownRange{} across measures. The earlier-events measure qualifies fewer teams, so these
+comparisons also change who is in the sample. On the \scCommonShareRange{}\% of rows eligible under both the
+original and the earlier-events measure, with the same outcome, the ratio is \scCommonZRange{} and
+\scCommonStrictRange{} respectively.
 
 \begin{figure}[t]
 \centering
@@ -331,7 +348,9 @@ frozen H1 threshold; the line at 1 is a reference value, not an equivalence test
 
 \begin{table}[t]
 \centering\small
-\caption{Main results by season. Intervals are 95\% bootstrap intervals over events.}
+\caption{Main results by season. Intervals are 95\% paired bootstrap intervals over events, except the
+next-event intervals, which resample teams as the frozen plan specifies. $^\dagger$Added after the plan was
+frozen: only pairs whose source event ended before the next event started.}
 \label{tab:results}
 \resizebox{\linewidth}{!}{\input{tab_results.tex}}
 \end{table}
@@ -384,19 +403,32 @@ not show that defense was unimportant, since CCWM also absorbs the opponents' ma
 
 At the team's next event, ridge OPR predicts its rank percentile better than its current rank percentile
 does in every season (Table~\ref{tab:results}; for example Spearman \nxOprPB{} against \nxRankPB{} in Push
-Back, with a paired interval for the difference of \nxDiffCIPB{}).
+Back, with a paired interval for the difference of \nxDiffCIPB{}). In the frozen implementation the ``next''
+event is the next by start date, so some pairs overlap in time. Keeping only pairs whose source event had
+ended before the next one began removes \nxStrictRemovedRange{}\% of pairs (at most \nxStrictRemovedMax{}
+pairs and \nxStrictTeamsLostMax{} teams in a season, almost all because the source event was still running)
+and leaves the difference at \nxStrictDiffRange{}, every interval above zero (lowest bound
+\nxStrictLoMin{}). The strictly prior version is the one that supports reading E5 as prospective prediction;
+the frozen one is reported as run.
 
 \paragraph{Probabilities, and information beyond the rank.} A gain of two or three points in accuracy
 does not by itself show that ridge OPR adds information the rank lacks. After the plan was frozen we fitted
 logistic models to every elimination match, with features known when qualification ends (red minus blue:
 the summed rank percentiles, the summed ridge OPR scaled by the event's spread, and season ratings), and
-scored them by cross-validated log-loss and Brier score with folds grouped by event
+scored them by cross-validated log-loss and Brier score with folds grouped by event-division
 (Table~\ref{tab:posthoc}). Adding ridge OPR to the rank lowers log-loss by \llGainRange{} per match (paired
 event-bootstrap lower bound at least \llGainLo{}); its coefficient given the rank has an event-clustered $z$ of
-\llZRange{}. Adding the rank to ridge OPR lowers log-loss by only \llRankAddRange{}. Fitting on the first half
-of each season's events by date and testing on the second half gives the same ordering (log-loss
-\chronoRankRange{} for the rank and \chronoOprRange{} for ridge OPR). WMPR, the signed-margin rating, also beats
-the rank (log-loss \wmprRange{}); it is about as good as ridge OPR in two seasons and worse in three.
+\llZRange{}. Adding the rank to ridge OPR lowers log-loss by only \llRankAddRange{}. Two stricter splits give
+the same ordering. In a chronological split, each season is cut at the median start date of its target
+events; models are fitted only on events that ended before the cutoff and tested only on events that
+started on or after it, the \chronoDropRange{}\% of matches at events crossing the cutoff are dropped, and
+all divisions of an event stay on one side. Log-loss on the later events is \chronoRankRange{} for the rank
+and \chronoOprRange{} for ridge OPR, a gain of \chronoGainRange{} (lower bound at least \chronoGainLo{},
+bootstrapping events). Some events have several divisions, which share a venue and possibly teams across the
+season; grouping folds and the bootstrap by parent event instead of event-division gives a gain of
+\pgGainRange{} for ridge OPR over the rank (lower bound at least \pgGainLo{}). WMPR, the signed-margin rating,
+also beats the rank (log-loss \wmprRange{}); it beats ridge OPR in Push Back and Over Under and is worse in the
+other three seasons, each difference by 0.007 to 0.015 with an interval excluding zero.
 
 Season-long ratings, the kind an organizer could publish, were also tested: a chronological Elo over all of
 a season's matches ($K = \eloK{}$, chosen on Push Back qualification matches only), whose pre-event value
@@ -416,15 +448,18 @@ bootstrap interval over events.}
 \begin{table}[t]
 \centering\small
 \caption{Checks added after the plan was frozen. Log-loss is per elimination match, from 5-fold
-cross-validation with folds grouped by event.}
+cross-validation with folds grouped by event-division; these models keep tied predictions, so they score
+more matches than Table~\ref{tab:results}. $^\ddagger$Fitted on events that ended before a date cutoff,
+tested on events that started on or after it; events crossing the cutoff are dropped. Ratios in the last
+block use a sample of events and, except the first row, win rate rebuilt from match scores.}
 \label{tab:posthoc}
 \resizebox{\linewidth}{!}{\input{tab_posthoc.tex}}
 \end{table}
 
 \subsection{Seeding accuracy in simulation}
-Across the five seasons and both calibration scenarios, the simulated official ranking seeds
+Across the five seasons and the calibration scenarios, the simulated official ranking seeds
 \twOffRange{} of the true top eight in the top eight; seeding by ridge OPR from the same matches, with the
-penalty estimated as on real data, would seed \twOprRange{}. Giving ridge OPR the true penalty changes these
+penalty estimated as on real data, would seed \twOprRange{}, a gain of \twGainRange{} teams. Giving ridge OPR the true penalty changes these
 figures by at most \twOracleDiff{} teams. The best team misses the top eight seeds in \twBestRange{}\% of
 simulated events. In 32-team events, where sixteen alliances are possible, the official ranking places
 \topSixteenOffRange{} of the true top sixteen in the top sixteen and ridge OPR \topSixteenOprRange{}. These
@@ -471,28 +506,6 @@ per point; bars are $\pm 2$ Monte Carlo standard errors.}
 \caption{Simulated rule changes, 32 teams and 8 matches per team, at two signal-to-noise scenarios. 400
 simulated events per bar; bars show $\pm 2$ Monte Carlo standard errors.}
 \label{fig:fixes}
-\end{figure}
-
-\subsection{Exploratory: a model-dependent split of records}\label{sec:decomp}
-After the plan was frozen we also tried to split the spread of win rates at an event into the teams' own
-strength, the draw and match noise. The split combines two different estimators: the split-half
-reliability of win rate (Pearson, stepped up with the Spearman--Brown formula) for own strength, and a
-fitted margin model for the draw, which compares each team's expected win rate with its actual partners
-and opponents to its expected win rate at average partner and opponent strength; match noise is the
-remainder. These are not guaranteed to be non-overlapping parts of one variance: the margin model's
-baseline is win probability at average strength rather than averaged over random schedules, covariance
-between the parts is assigned to the remainder, and Spearman--Brown assumes parallel halves. Taken at face
-value it gives \decOwnRange{}\% own strength, \decSchedRange{}\% draw and \decNoiseRange{}\% remainder
-(Figure~\ref{fig:decomp}). We report it as a rough, model-dependent description, not as a partition of
-any team's ranking, and draw no conclusion from it.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/fig_decompose.pdf}
-\caption{Exploratory, model-dependent split of the spread of win rates at events with at least 24 teams
-(mean over events). See Section~\ref{sec:decomp} for the assumptions; not a partition of individual
-rankings.}
-\label{fig:decomp}
 \end{figure}
 
 \section{Discussion}
@@ -560,7 +573,7 @@ rank better than the published qualification order and was more reproducible wit
 prediction and reproducibility tests held in two held-out seasons and a further replication season, and the
 one added prediction that failed is reported. Estimated own- and partner-strength coefficients were similar
 per unit, consistent with the shared nature of alliance outcomes, while the realized draw moved a typical
-record less than own strength did. The robustness, probability-model and decomposition analyses were added
+record less than own strength did. The robustness, probability-model, strict-timing and decomposition analyses were added
 after the plan was frozen and are exploratory. The results support publishing a score-based rating
 alongside the ranking and testing rule changes; they do not show that replacing the official ranking would
 improve competition outcomes under changed incentives.
@@ -596,8 +609,15 @@ round: teams still needing counted matches are shuffled into groups of four, the
 second; when $n$ is not a multiple of four, teams that have already played $m$ matches fill the remaining
 places as surrogates whose results do not count. Up to 20 reshuffles per round are tried to avoid repeat
 partners. Win Points are two per win plus an Autonomous Win Point earned with probability
-$\Phi(\alpha + 0.8(\theta_a + \theta_b))$, with $\alpha$ set to each event's observed Autonomous Win Point
-rate. The autonomous bonus goes to the alliance with the higher noisy autonomous score
+$\Phi(\alpha + \beta(\theta_a + \theta_b))$, $\beta = 0.8$. Averaged over teams this probability is
+$\Phi\bigl(\alpha/\sqrt{1 + 2\beta^2 r^2}\bigr)$, so in the calibrated runs we set
+$\alpha = \Phi^{-1}(p)\sqrt{1 + 2\beta^2 r^2}$, which makes the expected rate equal each event's observed
+rate $p$; an event with no Autonomous Win Points gets none ($\alpha = -\infty$). An earlier version, and the
+frozen calibration scripts, used $\alpha = \Phi^{-1}(p)$, which overstates the rate (about 10\% instead of 5\%
+at $r = 0.7$); the calibrated results reported here use the corrected rule, and the simulated rate matched
+the observed one to within \awpGapMax{} percentage points in every season. The illustrative 32-team runs use a
+fixed $\alpha = -1.8$, which gives an expected rate of about 8\% at $r = 0.7$ and 16\% at $r = 1.3$. The
+autonomous bonus goes to the alliance with the higher noisy autonomous score
 ($0.5(\theta_a+\theta_b)$ plus unit noise); Strength of Schedule points are the losing alliance's score.
 Ties are broken as in rule T13. Ridge OPR in the simulator estimates its penalty from each simulated
 event's scores exactly as on real data (Section~\ref{sec:ratings}); an idealized version given the true
@@ -620,18 +640,26 @@ every season, including Tipping Point, where contact over shared goals was centr
 simulations: across events, simulated and observed agreement between the official ranking and ridge OPR
 were uncorrelated, and observed agreement fell rather than rose with the estimated signal-to-noise
 ratio. We therefore simulate every real event of at least 16 teams (its own team count, matches per team
-and Autonomous Win Point rate) at a common signal-to-noise ratio on a grid, and report results both at the
-season's median directly estimated ratio and at the ratio whose simulated agreement matches the observed
-mean agreement.
+and Autonomous Win Point rate) at a common signal-to-noise ratio on a grid from 0.3 to 1.8, four times
+each, and report results both at the season's median directly estimated ratio and at the ratio whose
+simulated agreement matches the observed mean agreement, interpolating linearly between grid points; the
+summary code stops rather than extrapolating outside the grid. In \twUnmatchedName{} the observed mean
+agreement (\twUnmatchedObs{}) is higher than the model produces anywhere: extending the grid to 4.0 raised the
+simulated agreement only to \twUnmatchedMax{}. That season therefore has no agreement-matched scenario. In
+the earlier version with the overstated Autonomous Win Point rate a match was found, because a higher,
+strength-linked rate makes the simulated official order agree more with ridge OPR; the corrected model
+does not reproduce Push Back's agreement, which is one more reason to treat the simulated levels as
+scenario results.
 
 \section{Data}\label{app:data}
 Table~\ref{tab:datacount} gives the flow from the download to each analysis. Elimination matches drop from
 those downloaded to those in Table~\ref{tab:results} because only target events are analyzed, ties are
 excluded, and matches where a compared method gives equal sums are excluded.
 
-\paragraph{Leagues.} \leagueRange{} events per season are leagues, which run over several weeks with
-uneven participation. They were included in the frozen analyses. Removing league event-divisions from the
-targets gives a partner-to-own ratio of \nolgRatioRange{} and an elimination gain for ridge OPR of
+\paragraph{Leagues.} \leagueRange{} events per season have ``league'' in their name; we use this
+name-based screen because the API has no reliable league field, so it may miss or misclassify a few events.
+Leagues run over several weeks with uneven participation. They were included in the frozen analyses.
+Removing the screened event-divisions from the targets gives a partner-to-own ratio of \nolgRatioRange{} and an elimination gain for ridge OPR of
 \nolgElimRange{} points, close to the full results.
 
 \paragraph{Zero-zero matches.} \zzStartedRange{}\% of the qualification matches recorded as 0--0 have a
@@ -644,8 +672,9 @@ losses and ties equal those rebuilt from match scores (\recOneRange{}\% within o
 reflect disqualifications, penalties, surrogate appearances and replays, which the scores alone do not
 show. The frozen partner analysis takes each team's win rate from the published record but its partner and
 opponent means from every qualification appearance, so for these team-events the two cover slightly
-different matches. Restricted to the \alignedShareRange{}\% of team-events whose records agree exactly, the
-partner-to-own ratio is \alignedRange{}.
+different matches. Restricted to the \alignedShareRange{}\% of team-events whose published and rebuilt
+win, loss and tie counts agree, the partner-to-own ratio is \alignedRange{}. Equal counts do not prove that
+the same matches were counted, so this is a count-reconciled subset rather than a match-level alignment.
 
 \paragraph{Grades.} Team grade (middle school or high school) is the grade listed for each team when the data
 were downloaded, matched by team number, so it is a proxy for the grade in each season. About
@@ -669,9 +698,22 @@ partners whose mean strength differed from that of known teams by at most \unkno
 None of these analyses were in the frozen plan. Some were run after a self-review of the draft and the
 rest after an outside review; every check that was run is reported.
 
-\paragraph{Exploratory split of records.} The margin model is $y_{\text{red}} - y_{\text{blue}} = c_{r_1} +
+\paragraph{Exploratory split of records.}\label{sec:decomp} We also tried to split the spread of win rates
+at an event into the teams' own strength, the draw and match noise. The split combines two different
+estimators: the split-half reliability of win rate (Pearson, stepped up with the Spearman--Brown formula)
+for own strength, and a fitted margin model for the draw; match noise is the remainder. These are not
+guaranteed to be non-overlapping parts of one variance: the margin model's baseline is win probability at
+average strength rather than averaged over random schedules, covariance between the parts is assigned to
+the remainder, and Spearman--Brown assumes parallel halves. Taken at face value it gives \decOwnRange{}\% own
+strength, \decSchedRange{}\% draw and \decNoiseRange{}\% remainder (means over events of 24 or more teams). We
+report it only as a rough, model-dependent description, not as a partition of any team's ranking, and draw
+no conclusion from it. The margin model is $y_{\text{red}} - y_{\text{blue}} = c_{r_1} +
 c_{r_2} - c_{b_1} - c_{b_2} + e$, with $e \sim N(0, s^2)$ and $c$ estimated by ridge regression with the
-same penalty rule as ridge OPR. A team's chance of winning a match is $\Phi(\text{predicted margin}/s)$. The
+same penalty rule as ridge OPR. The signed design is rank-deficient (adding a constant to every team
+changes nothing), so the least-squares step uses a pseudo-inverse with an explicit cutoff; an earlier
+version used NumPy's default cutoff, which on some machines keeps the numerically zero eigenvalue and
+collapses the estimated penalty to its lower clip. The same applies to WMPR. Results here use the explicit
+cutoff. A team's chance of winning a match is $\Phi(\text{predicted margin}/s)$. The
 draw's share is the variance across teams of the difference between the mean of these chances over the
 team's actual matches and $\Phi(c_i/s)$, the chance against average partners and opponents, divided by the
 variance of win rate; own strength is the stepped-up split-half reliability; the remainder is called noise.
