@@ -1,19 +1,9 @@
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figs/fig_decompose.pdf}
-\caption{What the spread of win rates at an event is made of, averaged over events with at least 24 teams.
-Own strength is the split-half reliability of win rate; the draw's share comes from a margin model
-fitted to each event; noise is the remainder. Added after the plan was frozen.}
-\label{fig:decomp}
-\end{figure}
-\efloatseparator
- 
-\begin{figure}[t]
-\centering
 \includegraphics[width=\linewidth]{figs/fig_partner.pdf}
-\caption{Effect of a team's mean qualification partner strength on its win rate, as a multiple of the
-effect of its own strength. Strengths come from each team's other events in the season. Bars are 95\%
-bootstrap intervals over events.}
+\caption{Partner coefficient as a multiple of the own-strength coefficient. Strengths come from each team's
+other events in the season. Bars are 95\% bootstrap intervals over events. The dashed line at 0.5 is the
+frozen H1 threshold; the line at 1 is a reference value, not an equivalence test.}
 \label{fig:partner}
 \end{figure}
 \efloatseparator
@@ -33,7 +23,8 @@ least 24 teams and 40 qualification matches.}
 \centering
 \includegraphics[width=\linewidth]{figs/fig_elims.pdf}
 \caption{Share of elimination matches whose winner is called correctly by each measure, computed from
-qualification matches only. All measures are scored on the same matches.}
+qualification matches only. All measures are scored on the same matches. The bar on ridge OPR is a 95\%
+bootstrap interval over events.}
 \label{fig:elims}
 \end{figure}
 \efloatseparator
@@ -42,7 +33,8 @@ qualification matches only. All measures are scored on the same matches.}
 \centering
 \includegraphics[width=\linewidth]{figs/fig_sim.pdf}
 \caption{Simulated 32-team events: true top-eight teams seeded in the top eight, by matches per team,
-under the official ranking and ridge OPR. 300 simulated events per point.}
+under the official ranking and ridge OPR with the penalty estimated from each event. 400 simulated events
+per point; bars are $\pm 2$ Monte Carlo standard errors.}
 \label{fig:sim}
 \end{figure}
 \efloatseparator
@@ -50,7 +42,17 @@ under the official ranking and ridge OPR. 300 simulated events per point.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_fixes.pdf}
-\caption{Simulated rule changes, 32 teams and 8 matches per team, at the two calibrated noise levels.
-400 simulated events per bar.}
+\caption{Simulated rule changes, 32 teams and 8 matches per team, at two signal-to-noise scenarios. 400
+simulated events per bar; bars show $\pm 2$ Monte Carlo standard errors.}
 \label{fig:fixes}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_decompose.pdf}
+\caption{Exploratory, model-dependent split of the spread of win rates at events with at least 24 teams
+(mean over events). See Section~\ref{sec:decomp} for the assumptions; not a partition of individual
+rankings.}
+\label{fig:decomp}
 \end{figure}
