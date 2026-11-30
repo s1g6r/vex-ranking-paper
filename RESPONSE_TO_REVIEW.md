@@ -1,3 +1,98 @@
+# Response to the second review (30 Nov 2026)
+
+Thanks for running the code. Everything below was done on the full data in the workspace, not only the
+snapshot. New outputs: `out/posthoc_timing.json`, `out/posthoc_strength_common.json`, rerun
+`out/posthoc_twin_summary.json`, `out/posthoc_sim_*.csv`, `out/posthoc_elims2.json`. Run logs and package
+versions are in `logs/`. All 13 frozen files still match their hashes; nothing frozen was edited.
+
+**1. Strict timing for next-event prediction.** Done (`code/posthoc_timing.py`). Frozen E5 pairs are kept
+only when source end date < target start date; same-day ends and unknown dates are dropped. This removes
+0.8-3.9% of pairs per season (at most 1,340 pairs and 119 teams; almost all are overlaps, no unknown dates,
+no same-parent pairs). The ridge-minus-rank difference for next-event rank is 0.041-0.085 on the strict
+sample against 0.041-0.084 frozen, every team-bootstrap interval above zero (lowest bound 0.031). The frozen
+result stays in Table 3 as run; the strict rows are added and marked post hoc, and the text now says only the
+strict version supports a prospective reading.
+
+**2. Separated chronological split.** Done. Each season is cut at the median start date of its target
+parent events; training uses only events that ended before the cutoff, testing only events that started on
+or after it, crossing events are dropped (1-3% of matches), and all divisions of a parent event stay on one
+side. The code asserts latest training end < earliest test start (e.g. Push Back: train ends 2026-01-16,
+test starts 2026-01-17). Logistic models are fit on training rows only. Rank 0.473-0.575 vs ridge OPR
+0.424-0.544 log-loss; gain 0.025-0.063, parent-event bootstrap lower bound at least 0.014. Also added:
+folds and bootstrap grouped by parent event instead of event-division: gain 0.029-0.062 (lower bound
+0.022).
+
+**3. AWP calibration.** You were right. Fixed with alpha = Phi^-1(p) sqrt(1 + 2 beta^2 r^2)
+(`posthoc_sim.awp_alpha`); p = 0 now gives no AWP at all instead of clipping to 0.5%, and there is no upper
+clip. Simulated AWP rates now match each season's observed mean within 0.04 percentage points. The grid
+now runs 0.3-1.8, so Tipping Point's direct r (0.470) is inside it, and the summary code
+(`code/posthoc_twin_summary.py`, the missing writer) raises an error instead of clipping. Results: official
+4.4-5.2 of the true top eight, ridge OPR 5.1-6.5, gain 0.7-1.4 teams, oracle vs estimated at most 0.01.
+One real change: with the corrected rate, the agreement-matched scenario has no solution for Push Back.
+Its observed agreement is 0.81, and the model never gets above 0.80 even when the grid is extended to
+r = 4.0. The old match only worked because the inflated, strength-linked AWP rate made the simulated
+official order agree more with ridge OPR. The paper now says Push Back has only the direct scenario and
+treats this as another sign that the simulated levels are scenario results. The fixed-alpha illustrative
+runs are now described with their actual rates (about 8% at r = 0.7, 16% at r = 1.3). The frozen twin
+scripts had the same error; their outputs are not used in the paper and are left as frozen.
+
+**4. WMPR mismatch.** Found the cause. The signed design has a null space (adding a constant to every team
+changes nothing), so D'D is singular, and WMPR's penalty estimate used `np.linalg.pinv` with NumPy's
+default cutoff (1e-15 relative). The zero eigenvalue comes out around 1e-14 in floating point, so whether
+it is cut depends on the BLAS build. On my machine it was kept, which made the estimated strength variance
+negative and clipped the penalty to 0.25; on yours it was cut. My rerun reproduced my CSV exactly, which is
+why I had not seen it. With an explicit cutoff (rcond 1e-10, hermitian), my rerun now gives your numbers
+exactly: 5.213333 and 6.071667. The same pseudo-inverse was in the real-data margin model
+(`posthoc_decompose.margin_fit`), used for real-data WMPR and the exploratory split, so both were rerun:
+- Real-data WMPR now beats ridge OPR in Push Back and Over Under and is worse in the other three seasons,
+  each difference 0.007-0.015 log-loss with an interval excluding zero. The paper says that instead of
+  "about as good in two seasons".
+- The exploratory split's draw share moved from 19-21% to 13-25%. It is now Appendix C text only.
+Ridge OPR, CCWM and the frozen analyses do not use this pseudo-inverse; your parity and reproduction
+checks on them stand.
+
+**5. Samples and bootstraps.** Section 4.4 now states the two rules: accuracy comparisons drop tied
+matches and tied predictions (6,973-13,888 matches); probability models drop tied matches but keep tied
+predictions (7,373-14,707). Table 4 has the probability-model N. E5 intervals are described as team
+bootstraps, as the plan specifies; Table 3's caption says so. The frozen procedure is unchanged.
+
+**6. Strength sensitivities.** Text and Table 4 now say these fits use win rate rebuilt from scores, and
+separate the three changes (`code/posthoc_strength_common.py`):
+- Outcome only (original strength, same rows, published vs rebuilt win rate): moves the ratio by at
+  most 0.04.
+- Estimator only (rows eligible under both measures, same outcome): original 0.86-1.13, strictly earlier
+  0.92-1.10.
+The aligned check is now called a count-reconciled subset, with your caveat. The table also has a block
+with the frozen published-record outcome: all targets, leagues removed, count-reconciled.
+
+**7. Reproduction path.**
+- README rewritten. It separates "rebuild the paper from derived outputs" (no token) from "download and
+  reanalyze", and has a command table mapping every output to its script and its place in the paper.
+- `code/analyze5.py` runs the frozen `analyze.py` on five seasons without its four-season diagnostic PNGs
+  (none are used in the paper); `analyze.py` itself is unchanged.
+- `code/posthoc_twin_summary.py` is the writer for the twin summary. Run on the old rows, it reproduces the
+  old JSON exactly.
+- The split-half parquet files the figures need are now included.
+- `DATA_MANIFEST.tsv` lists all 16,448 raw API files with size, SHA-256 and save time.
+- `requirements.txt` and `logs/sim_env.txt` record versions.
+- The per-event simulation rows (23 MB) are not in the zip; they regenerate exactly from fixed seeds, and
+  the per-grid-point means are in the summary JSON.
+- The manifest's save times also let me state the timeline more exactly in Section 4.6. The plan was
+  committed at 20:33 while the Over Under download (19:54-21:44) was still running, before any held-out
+  analysis. The Tipping Point addendum was committed 8 seconds before that season's first file was saved.
+- Public history: the GitHub repo will carry the full history. I have to create it myself; I have not
+  done that yet.
+
+**8. Figures.** Figure 3 now draws the ridge OPR interval. The stacked decomposition figure is removed, and
+the exploratory split moved out of Results into Appendix C as text only. The paper has five figures; the
+blind manuscript is 34 pages.
+
+**Remaining scope.** Parent-event grouping is now done for the elimination models. Not done: parent-event
+clustering for the E2 partner regression, and verifying leagues against metadata. The paper calls the
+league screen name-based.
+
+---
+
 # Response to the pre-submission review (29 Nov 2026)
 
 Thanks for the detailed review. Every point below was acted on or answered. New analyses are labeled in

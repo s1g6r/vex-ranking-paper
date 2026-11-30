@@ -4,9 +4,9 @@ Submit at ScholarOne: mc.manuscriptcentral.com/dgjqas
 
 ## Files in this folder
 - `manuscript_anonymous.pdf`: blind-review manuscript (12 pt, double-spaced, letter, 1-inch margins,
-  figures after the text, about 190-word abstract, 6 keywords not in the title, author-year citations).
+  figures after the text, about 220-word abstract, 6 keywords not in the title, author-year citations).
 - `latex_anonymous/`: LaTeX source of the same manuscript (no names inside).
-- `figures/Figure1.eps` to `Figure6.eps`: figures as separate files, in order of appearance.
+- `figures/Figure1.eps` to `Figure5.eps`: figures as separate files, in order of appearance.
 - `title_page.pdf`: names, contact, funding, competing interests, data link, AI-use statement.
 - `cover_letter.txt`: paste into the cover letter box.
 

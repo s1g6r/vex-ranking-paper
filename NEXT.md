@@ -21,6 +21,11 @@ State on 28 Nov 2026 (overnight session):
   simulator rerun with the deployable penalty, all wording fixes; see RESPONSE_TO_REVIEW.md. Rebuild the
   submission folder with `paper/make_submission.sh`.
 
+- Second review from Sathvik (30 Nov): strict-timing E5, separated chronological split, parent-event
+  grouping, AWP calibration fix, WMPR pseudo-inverse fix, sample/bootstrap wording, strength-check labels,
+  reproduction path (README, analyze5.py, DATA_MANIFEST.tsv, requirements.txt, logs/), Figure 3 interval,
+  decomposition figure removed. See RESPONSE_TO_REVIEW.md. Not done: parent-event clustering for E2.
+
 Held for Sagar (not done by Claude):
 
 1. Write the "Use of AI tools" section in your own words, fill in your email, affiliation and the

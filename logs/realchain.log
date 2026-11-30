@@ -1,0 +1,34 @@
+197 14707 rows; share of rows whose pre-event Elo changed under the strict rule 0.866
+190 13748 rows; share of rows whose pre-event Elo changed under the strict rule 0.775
+181 13222 rows; share of rows whose pre-event Elo changed under the strict rule 0.78
+173 10654 rows; share of rows whose pre-event Elo changed under the strict rule 0.812
+154 7373 rows; share of rows whose pre-event Elo changed under the strict rule 0.783
+197 {'rank': 0.4761, 'ropr': 0.4179, 'wmpr': 0.403, 'rank+ropr': 0.4139, 'elo0': 0.5031, 'elo0s': 0.5083, 'elo0+ropr': 0.394, 'elo0s+ropr': 0.3953} chrono {'rank': 0.4743, 'ropr': 0.4249, 'rank+ropr': 0.4201, 'elo0s+ropr': 0.3943} elo0s+ropr vs ropr [0.0225 0.0185 0.0263]
+190 {'rank': 0.522, 'ropr': 0.4603, 'wmpr': 0.4716, 'rank+ropr': 0.4589, 'elo0': 0.5529, 'elo0s': 0.5567, 'elo0+ropr': 0.4502, 'elo0s+ropr': 0.4506} chrono {'rank': 0.5236, 'ropr': 0.4657, 'rank+ropr': 0.4637, 'elo0s+ropr': 0.4543} elo0s+ropr vs ropr [0.0098 0.0072 0.0123]
+181 {'rank': 0.5328, 'ropr': 0.4949, 'wmpr': 0.4806, 'rank+ropr': 0.4859, 'elo0': 0.5467, 'elo0s': 0.5486, 'elo0+ropr': 0.4631, 'elo0s+ropr': 0.4634} chrono {'rank': 0.5334, 'ropr': 0.5082, 'rank+ropr': 0.4961, 'elo0s+ropr': 0.4694} elo0s+ropr vs ropr [0.0315 0.0267 0.036 ]
+173 {'rank': 0.5601, 'ropr': 0.4979, 'wmpr': 0.5111, 'rank+ropr': 0.4975, 'elo0': 0.5725, 'elo0s': 0.5742, 'elo0+ropr': 0.4842, 'elo0s+ropr': 0.4846} chrono {'rank': 0.5682, 'ropr': 0.5045, 'rank+ropr': 0.504, 'elo0s+ropr': 0.4883} elo0s+ropr vs ropr [0.0133 0.0102 0.0165]
+154 {'rank': 0.5752, 'ropr': 0.5459, 'wmpr': 0.5531, 'rank+ropr': 0.5415, 'elo0': 0.6012, 'elo0s': 0.6028, 'elo0+ropr': 0.5313, 'elo0s+ropr': 0.5316} chrono {'rank': 0.5789, 'ropr': 0.5477, 'rank+ropr': 0.5434, 'elo0s+ropr': 0.5313} elo0s+ropr vs ropr [0.0142 0.0102 0.0184]
+197 E5 removed 1309 of 37016 diff frozen/strict 0.0596 0.06 [0.05423259698955097, 0.0650978043287015] | chrono {'rank': 0.4735, 'ropr': 0.4243, 'rank+ropr': 0.4193, 'wmpr': 0.4018, 'elo0s+ropr': 0.393} 6771 7612 324 | parent gain [0.0583 0.051  0.0661]
+190 E5 removed 1340 of 34199 diff frozen/strict 0.0752 0.0742 [0.0678425609337234, 0.08139960640931264] | chrono {'rank': 0.5218, 'ropr': 0.4644, 'rank+ropr': 0.4624, 'wmpr': 0.4723, 'elo0s+ropr': 0.453} 6161 7324 263 | parent gain [0.0616 0.0548 0.0684]
+181 E5 removed 1058 of 32911 diff frozen/strict 0.044 0.0427 [0.03620908704713868, 0.04972901006268018] | chrono {'rank': 0.5336, 'ropr': 0.5085, 'rank+ropr': 0.4964, 'wmpr': 0.4831, 'elo0s+ropr': 0.4695} 5990 6872 360 | parent gain [0.038  0.0303 0.0449]
+173 E5 removed 252 of 26607 diff frozen/strict 0.0839 0.0846 [0.07634776073463627, 0.0916874760465741] | chrono {'rank': 0.5685, 'ropr': 0.5053, 'rank+ropr': 0.5048, 'wmpr': 0.521, 'elo0s+ropr': 0.4915} 4517 5992 145 | parent gain [0.0623 0.0548 0.0697]
+154 E5 removed 143 of 17925 diff frozen/strict 0.0407 0.0406 [0.030628331843470292, 0.04961561853753601] | chrono {'rank': 0.5754, 'ropr': 0.544, 'rank+ropr': 0.5397, 'wmpr': 0.5552, 'elo0s+ropr': 0.5265} 3021 4307 45 | parent gain [0.0295 0.0216 0.0367]
+197 982 events; mean shares {'own': 0.459, 'sched': 0.248, 'noise': 0.293, 'model_own': 0.451}
+190 925 events; mean shares {'own': 0.439, 'sched': 0.218, 'noise': 0.343, 'model_own': 0.419}
+181 868 events; mean shares {'own': 0.414, 'sched': 0.191, 'noise': 0.395, 'model_own': 0.422}
+173 664 events; mean shares {'own': 0.392, 'sched': 0.187, 'noise': 0.421, 'model_own': 0.413}
+154 470 events; mean shares {'own': 0.34, 'sched': 0.134, 'noise': 0.526, 'model_own': 0.358}
+      true_own  true_sched  true_noise  est_own  est_sched  est_noise  est_model_own  est_model_noise
+snr                                                                                                  
+0.45     0.219       0.114       0.668    0.161      0.094      0.745          0.197            0.708
+0.60     0.270       0.159       0.571    0.214      0.099      0.686          0.251            0.650
+0.75     0.315       0.211       0.474    0.293      0.120      0.587          0.329            0.551
+0.90     0.372       0.244       0.383    0.339      0.204      0.456          0.376            0.420
+overall bias {'own': np.float64(-0.042), 'sched': np.float64(-0.053), 'noise': np.float64(0.095), 'model_own': np.float64(-0.006)} events 900
+197 {'dec_own': 0.459, 'dec_sched': 0.248, 'dec_noise': 0.293, 'sh_win': 0.314, 'sh_official': 0.328, 'sh_ropr': 0.466} {'z': 1.157, 'event': 1.067, 'past': 1.12, 'past_strict': 1.102}
+190 {'dec_own': 0.439, 'dec_sched': 0.218, 'dec_noise': 0.343, 'sh_win': 0.301, 'sh_official': 0.326, 'sh_ropr': 0.531} {'z': 0.997, 'event': 1.007, 'past': 0.915, 'past_strict': 0.932}
+181 {'dec_own': 0.414, 'dec_sched': 0.191, 'dec_noise': 0.395, 'sh_win': 0.288, 'sh_official': 0.31, 'sh_ropr': 0.467} {'z': 0.945, 'event': 0.987, 'past': 0.938, 'past_strict': 0.945}
+173 {'dec_own': 0.392, 'dec_sched': 0.187, 'dec_noise': 0.421, 'sh_win': 0.277, 'sh_official': 0.314, 'sh_ropr': 0.522} {'z': 0.991, 'event': 0.986, 'past': 0.927, 'past_strict': 0.922}
+154 {'dec_own': 0.34, 'dec_sched': 0.134, 'dec_noise': 0.526, 'sh_win': 0.247, 'sh_official': 0.251, 'sh_ropr': 0.368} {'z': 1.028, 'event': 1.045, 'past': 0.914, 'past_strict': 0.926}
+{'own': -0.04211469400292431, 'sched': -0.05265634426539942, 'noise': 0.09465090174523538, 'model_own': -0.005917621763200225, 'n': 900} {'overall_z': 1.0051216672211358, 'overall_event': 0.9955720748947741, 'min_setting_z': 0.998407785882455, 'max_setting_z': 1.0107664058556391, 'seasons': 24}
+CHAIN DONE
