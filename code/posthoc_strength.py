@@ -129,7 +129,7 @@ def simulate_season(rng, n_teams=3000, n_regions=30, region_sd=0.5, grow_sd=0.0,
     return pd.concat(rows, ignore_index=True)
 
 
-def e2_on_matches(q, targets, variants=("z",), min_count=6, past_only_starts=None):
+def e2_on_matches(q, targets, variants=("z",), min_count=6, past_only_starts=None, ends=None):
     a = alliance_rows(q)
     all_teams = sorted(set(a.t1) | set(a.t2)); tix = {t: i for i, t in enumerate(all_teams)}
     eds = sorted(a.ed.unique()); eix = {e: i for i, e in enumerate(eds)}
@@ -144,6 +144,12 @@ def e2_on_matches(q, targets, variants=("z",), min_count=6, past_only_starts=Non
                 sol, cnt = event_effect_ratings(a, tix, eix, drop_ed=ed)
             elif v == "past":
                 ap = a[a.ed.map(starts) < starts[ed]]
+                if len(ap) < 100:
+                    continue
+                sol, cnt = season_ratings(ap, tix)
+            elif v == "past_strict":
+                # only events that had ENDED before the target event started (no overlapping events)
+                ap = a[a.ed.map(ends) < starts[ed]]
                 if len(ap) < 100:
                     continue
                 sol, cnt = season_ratings(ap, tix)
@@ -197,7 +203,14 @@ def real_mode(season):
     rng = np.random.default_rng(season)
     targets = sorted(rng.choice(tg.ed.values, min(NSAMPLE, len(tg)), replace=False))
     q = q.copy(); q["start"] = q.ed.map(M.groupby("ed").start.first())
-    D = e2_on_matches(q, targets, variants=("z", "event", "past"))
+    variants = tuple(os.environ.get("VARIANTS", "z,event,past").split(","))
+    ends = None
+    if "past_strict" in variants:
+        from vexlib import load_events
+        end_by_event = {e["id"]: (e.get("end") or e.get("start"))[:10] for e in load_events(season)}
+        ends = M.groupby("ed").event.first().map(end_by_event)
+        q["start"] = q.start.astype(str).str[:10]
+    D = e2_on_matches(q, targets, variants=variants, ends=ends)
     out = {}
     for v, d in D.items():
         d.to_parquet(os.path.join(OUT, f"posthoc_strength_{season}_{v}.parquet"))
@@ -206,7 +219,10 @@ def real_mode(season):
         s["ci_all_known"] = boot_ratio(d[d.all_known]) if d.all_known.sum() > 200 else [np.nan, np.nan]
         out[v] = s
         print(season, v, s, flush=True)
-    json.dump(out, open(os.path.join(OUT, f"posthoc_strength_{season}.json"), "w"), indent=1)
+    path = os.path.join(OUT, f"posthoc_strength_{season}.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    old.update(out)
+    json.dump(old, open(path, "w"), indent=1)
 
 
 if __name__ == "__main__":

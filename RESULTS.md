@@ -164,3 +164,23 @@ results stay the headline. Every check run is listed. Code: `code/posthoc_*.py`;
   comes from the restriction itself (`code/posthoc_precise.py`, `out/posthoc_precise_sim.csv`; the
   seed labels of the first four rows may be swapped between seeds 1 and 2, as two runs shared a log).
 - Abstract cut to under 250 words.
+
+## Revision after outside review (29-30 Nov 2026)
+
+Full point-by-point record in `RESPONSE_TO_REVIEW.md`. Main numbers:
+
+- Simulator with the deployable penalty (`posthoc_sim.py`): official 4.6-5.7 of the true top 8, ridge OPR
+  5.3-6.9; oracle penalty differs by at most 0.01. Win-only tuned rating 4.7 / 5.2 vs official 5.0 / 5.6
+  vs ridge OPR 5.9 / 6.7 (SNR 0.7 / 1.3). Pair strong with weak: -1.5 to -1.6 teams.
+- Partner regression in win-rate units (`posthoc_partner.py`): IQR effects own 11-16 pts, partner 4-5,
+  opponent 5-7; draw SD / own SD 0.62-0.68. 20+ appearance subset keeps 68-76% of teams.
+- Strictly prior strength (`posthoc_strength.py`, VARIANTS=past_strict): ratio 0.92-1.10.
+- Elimination prediction (`posthoc_elims2.py`): strict pre-event Elo changed log-loss by < 0.006;
+  Elo + ridge beats ridge by 0.010-0.032 (paired lower bound 0.007); chronological split keeps the
+  ordering; WMPR log-loss 0.416-0.561 (about ridge OPR in two seasons, worse in three).
+- Audit (`posthoc_audit.py`): leagues 67-105 events per season, 1-4% of E2 targets; without them ratio
+  0.96-1.05, elimination gain 1.6-3.6 pts. 0-0 matches: 0-6% have a start time (89-97% of all quals do).
+  Published records equal rebuilt in 81-88% of team-events; aligned-only E2 ratio 0.95-1.05
+  (`posthoc_aligned.py`). Per-event randomization z: mean -0.04 to 0.01, SD 1.06-1.09.
+- Decomposition demoted to exploratory (Section 5.8): its simulation "truth" used the estimator's own
+  component definitions, so the check could not validate the partition.

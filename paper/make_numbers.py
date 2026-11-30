@@ -19,9 +19,9 @@ ci2 = lambda c: f"{c[0]:.2f}--{c[1]:.2f}"
 cipts = lambda c: f"{100 * c[0]:+.1f} to {100 * c[1]:+.1f}"
 num = lambda x: f"{int(round(x)):,}".replace(",", "{,}")
 
-macros = []
+macros = {}
 def mac(name, val):
-    macros.append(f"\\newcommand{{\\{name}}}{{{val}}}")
+    macros[name] = val   # a later definition replaces an earlier one
 
 for s in SEASONS:
     d, t = S[s], TAG[s]
@@ -140,7 +140,7 @@ res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\mid
     row("Half-vs-half, ridge OPR", lambda d: f2(d["splithalf"]["half_ropr"])),
     row("Events where ridge OPR is more reproducible (\\%)", lambda d: f"{100 * d['splithalf']['ropr_better_share']:.0f}"),
     r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Elimination winners called correctly, \% (E3)}} \\",
-    row("Official rank", lambda d: pct(d["elims"]["common_rank"])),
+    row("Published rank", lambda d: pct(d["elims"]["common_rank"])),
     row("Average Win Points", lambda d: pct(d["elims"]["common_avg_wp"])),
     row("OPR", lambda d: pct(d["elims"]["common_opr"])),
     row("Ridge OPR", lambda d: pct(d["elims"]["common_ropr"])),
@@ -151,6 +151,7 @@ res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\mid
     r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{Predicting the team's rank at its next event, Spearman (E5)}} \\",
     row("Rank percentile now", lambda d: f2(d["next"]["pct->next_pct"])),
     row("Ridge OPR now", lambda d: f2(d["next"]["ropr_z->next_pct"])),
+    row("Difference, 95\\% CI", lambda d: f"{d['next']['diff_ropr_vs_pct_nextrank_ci'][0]:.3f} to {d['next']['diff_ropr_vs_pct_nextrank_ci'][1]:.3f}"),
     row("Team-event pairs", lambda d: num(d["next"]["pairs"])),
     r"\bottomrule", r"\end{tabular}"])
 
@@ -259,6 +260,161 @@ if os.path.exists(PHp):
         mac("msShareRange", rng_([100 * DCt[s]["teams_ms_share"] for s in SEASONS if s in DCt and "teams_ms_share" in DCt[s]], lambda x: f"{x:.0f}"))
         mac("mixRange", rng_([100 * DCt[s]["e2_events_mixed"] for s in SEASONS if s in DCt and "e2_events_mixed" in DCt[s]], lambda x: f"{x:.0f}"))
 
+# ---------------- checks added after the outside review ----------------
+def J(name):
+    p = os.path.join(OUT, name)
+    return json.load(open(p)) if os.path.exists(p) else None
+pt_tab = r"\emph{pending}"
+PT = J("posthoc_partner.json")
+if PT:
+    Pm = lambda f: [f(PT[s]["main"]) for s in SEASONS]
+    mac("iqrOwnRange", rng_(Pm(lambda r: r["own"]["iqr_effect_pts"]), lambda x: f"{x:.0f}"))
+    mac("iqrPartnerRange", rng_(Pm(lambda r: r["partner"]["iqr_effect_pts"]), lambda x: f"{x:.0f}"))
+    mac("iqrOppRange", rng_(Pm(lambda r: -r["opponent"]["iqr_effect_pts"]), lambda x: f"{x:.0f}"))
+    mac("schedSdRatioRange", rng_(Pm(lambda r: r["sched_sd_over_own_sd"]), f2))
+    mac("twentyShareRange", rng_([100 * PT[s]["twenty_plus"]["n_teams"] / PT[s]["main"]["n_teams"] for s in SEASONS], lambda x: f"{x:.0f}"))
+    rp = lambda label, fn: " & ".join([label] + [fn(PT[s]["main"]) for s in SEASONS]) + r" \\"
+    cs = lambda c: (lambda r: f"{r[c]['coef']:.3f} ({r[c]['se']:.3f})")
+    pt_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+        rp("Own strength: coefficient (SE)", cs("own")),
+        rp("\\quad spread (SD) / IQR effect, points", lambda r: f"{r['own']['sd']:.2f} / {r['own']['iqr_effect_pts']:+.1f}"),
+        rp("Mean partner: coefficient (SE)", cs("partner")),
+        rp("\\quad spread (SD) / IQR effect, points", lambda r: f"{r['partner']['sd']:.2f} / {r['partner']['iqr_effect_pts']:+.1f}"),
+        rp("Mean opponent: coefficient (SE)", cs("opponent")),
+        rp("\\quad spread (SD) / IQR effect, points", lambda r: f"{r['opponent']['sd']:.2f} / {r['opponent']['iqr_effect_pts']:+.1f}"),
+        rp("Draw SD / own SD", lambda r: f2(r["sched_sd_over_own_sd"])),
+        rp("Teams / events", lambda r: f"{num(r['n_teams'])} / {num(r['n_events'])}"),
+        " & ".join(["Teams with 20+ outside appearances"] + [num(PT[s]["twenty_plus"]["n_teams"]) for s in SEASONS]) + r" \\",
+        r"\bottomrule", r"\end{tabular}"])
+E2 = J("posthoc_elims2.json")
+if E2:
+    Q2 = lambda f: [f(E2[s]) for s in SEASONS]
+    mac("llBestGainRange", rng_(Q2(lambda r: r["gain_ll_ropr_to_elo0s+ropr"][0]), lambda x: f"{x:.3f}"))
+    mac("llBestGainLo", f"{min(Q2(lambda r: r['gain_ll_ropr_to_elo0s+ropr'][1])):.3f}")
+    mac("llGainRange", rng_(Q2(lambda r: r["gain_ll_rank_to_rank+ropr"][0]), lambda x: f"{x:.3f}"))
+    mac("llGainLo", f"{min(Q2(lambda r: r['gain_ll_rank_to_rank+ropr'][1])):.3f}")
+    mac("llRankAddRange", rng_(Q2(lambda r: r["gain_ll_ropr_to_rank+ropr"][0]), lambda x: f"{x:.3f}"))
+    mac("chronoRankRange", rng_(Q2(lambda r: r["chrono"]["rank"]["logloss"]), lambda x: f"{x:.3f}"))
+    mac("chronoOprRange", rng_(Q2(lambda r: r["chrono"]["ropr"]["logloss"]), lambda x: f"{x:.3f}"))
+    mac("wmprRange", rng_(Q2(lambda r: r["wmpr"]["logloss"]), lambda x: f"{x:.3f}"))
+TW = J("posthoc_twin_summary.json")
+if TW:
+    T2 = lambda keys: [TW[s][k] for s in SEASONS for k in keys]
+    mac("twOffRange", rng_(T2(["off_d", "off_m"]), lambda x: f"{x:.1f}"))
+    mac("twOprRange", rng_(T2(["ropr_d", "ropr_m"]), lambda x: f"{x:.1f}"))
+    mac("twBestRange", rng_([100 * v for v in T2(["best_missed_d", "best_missed_m"])], lambda x: f"{x:.0f}"))
+    mac("snrMatchedRange", rng_(T2(["snr_matched"]), f2))
+    mac("twOracleDiff", f"{max(abs(TW[s][a] - TW[s][b]) for s in SEASONS for a, b in [('ropr_d', 'orc_d'), ('ropr_m', 'orc_m')]):.2f}")
+import pandas as pd
+dp = os.path.join(OUT, "posthoc_sim_decompose.csv")
+if os.path.exists(dp):
+    DD = pd.read_csv(dp)
+    g = lambda rk, snr, col="mean": float(DD[(DD.ranker == rk) & (DD.snr == snr)][col].iloc[0])
+    for rk, nm in [("win_rate", "dcWin"), ("wins_true_adjusted", "dcAdj"), ("official", "dcOff"), ("winonly", "dcWinonly"),
+                   ("margin_true_adjusted", "dcMarg"), ("wmpr", "dcWmpr"), ("ridge_est", "dcOpr")]:
+        mac(nm + "Lo", f"{g(rk, 0.7):.1f}"); mac(nm + "Hi", f"{g(rk, 1.3):.1f}")
+    mac("dcOprGainLo", f"{g('ridge_est', 0.7, 'diff_vs_official'):.1f}"); mac("dcOprGainHi", f"{g('ridge_est', 1.3, 'diff_vs_official'):.1f}")
+fp = os.path.join(OUT, "posthoc_sim_fixes.csv")
+if os.path.exists(fp):
+    FF = pd.read_csv(fp); F8 = FF[FF.m == 8]
+    f = lambda v, rk, snr, col="mean": float(F8[(F8.variant == v) & (F8.ranker == rk) & (F8.snr == snr)][col].iloc[0])
+    mac("fixOprRange", rng_([f("random schedule", "ridge_est", x, "diff_vs_official") for x in (0.7, 1.3)], lambda x: f"{x:.1f}"))
+    mac("fixBalRange", rng_([f("random schedule", "official", x) - f("strong partnered with weak", "official", x) for x in (0.7, 1.3)], lambda x: f"{x:.1f}"))
+    mac("topSixteenOffRange", rng_([f("random schedule", "official16", x) for x in (0.7, 1.3)], lambda x: f"{x:.1f}"))
+    mac("topSixteenOprRange", rng_([f("random schedule", "ridge_est16", x) for x in (0.7, 1.3)], lambda x: f"{x:.1f}"))
+wc = J("posthoc_sim_winonly_C.json")
+if wc:
+    mac("winonlyC", f"{wc['C']}")
+strict = [J(f"posthoc_strength_{s}.json") for s in SEASONS]
+if all(x and "past_strict" in x for x in strict):
+    mac("stStrictRange", rng_([x["past_strict"]["ratio"] for x in strict], f2))
+    allk = [x[v]["ratio_all_known"] for x in strict for v in ("z", "event", "past_strict")]
+    mac("stKnownRange", rng_(allk, f2))
+AU = J("posthoc_audit.json")
+if AU:
+    A2 = lambda k: [AU[s][k] for s in SEASONS]
+    mac("leagueRange", rng_(A2("league_events"), num))
+    mac("nolgRatioRange", rng_(A2("nolg_ratio"), f2))
+    mac("nolgElimRange", rng_([100 * v for v in A2("nolg_elim_diff")], lambda x: f"{x:.1f}"))
+    mac("zzStartedRange", rng_([100 * a / max(b, 1) for a, b in zip(A2("zero_zero_started"), A2("zero_zero"))], lambda x: f"{x:.0f}"))
+    mac("startedShareRange", rng_([100 * v for v in A2("quals_started_share")], lambda x: f"{x:.0f}"))
+    mac("recExactRange", rng_([100 * v for v in A2("records_exact")], lambda x: f"{x:.0f}"))
+    mac("recOneRange", rng_([100 * v for v in A2("records_within_one")], lambda x: f"{x:.0f}"))
+    mac("rcZmeanRange", rng_(A2("rc_z_mean"), f2)); mac("rcZsdRange", rng_(A2("rc_z_sd"), f2))
+    mac("rcZtwoRange", rng_([100 * v for v in A2("rc_z_abs_gt2")], lambda x: f"{x:.1f}"))
+    mac("corrOPRange", rng_(A2("corr_own_partner"), lambda x: f"{x:.3f}")); mac("corrOORange", rng_(A2("corr_own_opponent"), lambda x: f"{x:.3f}"))
+    mac("unknownShareRange", rng_([100 * v for v in A2("unknown_share")], lambda x: f"{x:.0f}"))
+    mac("unknownGap", f"{max(abs(AU[s]['partner_dm_known'] - AU[s]['partner_dm_unknown']) for s in SEASONS):.3f}")
+AL = J("posthoc_aligned.json")
+if AL:
+    mac("alignedRange", rng_([AL[s]["ratio"] for s in SEASONS], f2))
+    mac("alignedShareRange", rng_([100 * AL[s]["share"] for s in SEASONS], lambda x: f"{x:.0f}"))
+DCt0 = J("datacount.json")
+if DCt0:
+    mac("zzRange", rng_([100 * DCt0[s]["quals_zero_zero"] / DCt0[s]["quals_raw"] for s in SEASONS], lambda x: f"{x:.1f}"))
+
+if PHp and os.path.exists(PHp) and E2 and AU:
+    f3 = lambda x: f"{x:.3f}"
+    rowp = lambda label, fn: " & ".join([label] + [fn(s) for s in SEASONS]) + r" \\"
+    mc = lambda txt: r"\multicolumn{" + str(len(SEASONS) + 1) + r"}{l}{\emph{" + txt + r"}} \\"
+    st = lambda s, v, k="ratio": (f2(PH[s]["strength"][v][k]) if v in PH[s].get("strength", {}) else "--")
+    PH = json.load(open(PHp))
+    for s_ in SEASONS:
+        sj = J(f"posthoc_strength_{s_}.json")
+        if sj: PH[s_]["strength"] = sj
+    post_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+        mc("Half-vs-half Spearman, median event"),
+        rowp("Win rate (as E7)", lambda s: f2(PH[s]["sh_win"])),
+        rowp("Official-style order", lambda s: f2(PH[s]["sh_official"])),
+        rowp("Ridge OPR (as E7)", lambda s: f2(PH[s]["sh_ropr"])),
+        mc("Elimination matches, cross-validated log-loss (lower is better)"),
+        rowp("Published rank", lambda s: f3(E2[s]["rank"]["logloss"])),
+        rowp("Ridge OPR", lambda s: f3(E2[s]["ropr"]["logloss"])),
+        rowp("WMPR", lambda s: f3(E2[s]["wmpr"]["logloss"])),
+        rowp("Rank and ridge OPR", lambda s: f3(E2[s]["rank+ropr"]["logloss"])),
+        rowp("Season Elo before the event", lambda s: f3(E2[s]["elo0s"]["logloss"])),
+        rowp("Season Elo before + ridge OPR", lambda s: f3(E2[s]["elo0s+ropr"]["logloss"])),
+        rowp("Gain, rank $\\to$ rank + ridge OPR (95\\% CI)", lambda s: "{:.3f} ({:.3f}, {:.3f})".format(*E2[s]["gain_ll_rank_to_rank+ropr"])),
+        rowp("Brier score, rank / ridge OPR", lambda s: f"{E2[s]['rank']['brier']:.3f} / {E2[s]['ropr']['brier']:.3f}"),
+        rowp("Later half of season, rank / ridge OPR", lambda s: f"{E2[s]['chrono']['rank']['logloss']:.3f} / {E2[s]['chrono']['ropr']['logloss']:.3f}"),
+        mc("Partner / own ratio under other strength measures (sample of up to 300 events)"),
+        rowp("Original measure, same sample", lambda s: st(s, "z")),
+        rowp("Season model with event intercepts", lambda s: st(s, "event")),
+        rowp("Only events that ended earlier", lambda s: st(s, "past_strict")),
+        rowp("Original, unknown teams dropped", lambda s: st(s, "z", "ratio_all_known")),
+        rowp("All events, league targets removed", lambda s: f2(AU[s]["nolg_ratio"])),
+        mc("Exploratory split of win-rate spread (\\%; model-dependent, Section~\\ref{sec:decomp})"),
+        rowp("Own / draw / remainder", lambda s: f"{100*PH[s]['dec_own']:.0f} / {100*PH[s]['dec_sched']:.0f} / {100*PH[s]['dec_noise']:.0f}"),
+        r"\bottomrule", r"\end{tabular}"])
+    if "datacount" in PH:
+        DCt = PH["datacount"]
+        rowd = lambda label, fn: " & ".join([label] + [fn(DCt[s]) if s in DCt else "--" for s in SEASONS]) + r" \\"
+        rowa = lambda label, fn: " & ".join([label] + [fn(AU[s]) for s in SEASONS]) + r" \\"
+        dc_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\midrule",
+            rowd("Events listed (all queried)", lambda d: num(d["events_listed"])),
+            rowa("\\quad of which leagues", lambda a: num(a["league_events"])),
+            rowd("Events with match data", lambda d: num(d["events_with_matches"])),
+            rowd("Event-divisions with match data", lambda d: num(d["divisions_with_matches"])),
+            rowd("Qualification matches downloaded", lambda d: num(d["quals_raw"])),
+            rowd("\\quad excluded: not two teams per alliance", lambda d: num(d["quals_not_2v2"])),
+            rowd("\\quad excluded: recorded 0--0", lambda d: num(d["quals_zero_zero"])),
+            rowd("Qualification matches kept", lambda d: num(d["quals_kept"])),
+            rowd("\\quad of which ties (\\%)", lambda d: pct(d["quals_ties"] / d["quals_kept"])),
+            " & ".join(["Event-divisions with 8+ teams, 10+ matches (Table 1)"] + [num(S[x]["calib"]["events"]) for x in SEASONS]) + r" \\",
+            " & ".join(["\\quad qualification matches in them"] + [num(S[x]["calib"]["matches"]) for x in SEASONS]) + r" \\",
+            rowd("Teams", lambda d: num(d["teams"])),
+            rowd("E2 target event-divisions", lambda d: num(d["e2_events"])),
+            rowd("E2 team rows / with season strength", lambda d: f"{num(d['e2_team_rows'])} / {num(d['e2_team_rows_used'])}"),
+            rowa("Elimination matches downloaded (not 0--0)", lambda a: num(a["el_kept"])),
+            rowa("\\quad at E3 target events", lambda a: num(a["el_in_targets"])),
+            rowa("\\quad not tied", lambda a: num(a["el_in_targets_nontie"])),
+            rowa("\\quad all four teams rated (E3 rows)", lambda a: num(a["el_rows"])),
+            rowa("\\quad no method gives equal sums (main results)", lambda a: num(a["el_common"])),
+            rowa("Published records equal to rebuilt (\\%)", lambda a: pct(a["records_exact"])),
+            rowd("Teams listed as middle school (\\%)", lambda d: pct(d["teams_ms_share"]) if "teams_ms_share" in d else "--"),
+            rowd("E2 events mixing grades (\\%)", lambda d: pct(d["e2_events_mixed"]) if "e2_events_mixed" in d else "--"),
+            r"\bottomrule", r"\end{tabular}"])
+
 def verdict(ok):
     return "supported" if ok else "\\textbf{not supported}"
 
@@ -280,15 +436,16 @@ if hyp_rows:
         [" & ".join([lab] + [("--" if h[i] is None else verdict(h[i])) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
             "H1 partner/own effect, CI above 0.5", "H2 ridge OPR beats rank on eliminations",
             "H3 ridge OPR beats rank on next-event rank", "H4 ridge OPR more reproducible",
-            "H5 schedule random ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defense game)"])
+            "H5 schedule check detects no strength-related draw ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defense game)"])
          if i < 5 or any(h[5] is not None for _, h in hyp_rows)] + [r"\bottomrule", r"\end{tabular}"])
 else:
     hyp_tab = r"\emph{Confirmation seasons not yet analyzed.}"
 
 with open(os.path.join(os.path.dirname(__file__), "numbers.tex"), "w") as fh:
-    fh.write("\n".join(macros) + "\n")
+    fh.write("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items()) + "\n")
 for name, body in [("tab_data.tex", data_tab), ("tab_results.tex", res_tab), ("tab_hyp.tex", hyp_tab),
-                   ("tab_posthoc.tex", post_tab), ("tab_datacount.tex", dc_tab)]:
+                   ("tab_posthoc.tex", post_tab), ("tab_datacount.tex", dc_tab),
+                   ("tab_partner.tex", pt_tab)]:
     with open(os.path.join(os.path.dirname(__file__), name), "w") as fh:
         fh.write(body + "\n")
 print("seasons", SEASONS, "macros", len(macros))

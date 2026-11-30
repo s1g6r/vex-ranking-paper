@@ -17,6 +17,10 @@ State on 28 Nov 2026 (overnight session):
   paper (Section 5.2, Table 3, Appendices B-C). Rebuild: `cd code && python3 posthoc_summary.py && cd
   ../paper && python3 make_numbers.py && python3 make_figs.py`, then pdflatex/bibtex.
 
+- Revision after Sathvik's review (29-30 Nov): paper reframed around prediction, decomposition demoted,
+  simulator rerun with the deployable penalty, all wording fixes; see RESPONSE_TO_REVIEW.md. Rebuild the
+  submission folder with `paper/make_submission.sh`.
+
 Held for Sagar (not done by Claude):
 
 1. Write the "Use of AI tools" section in your own words, fill in your email, affiliation and the
