@@ -28,7 +28,7 @@
 \author{}\date{}
 \else
 \author{\authorName\\\small \authorPlace\\\small \texttt{\authorEmail}}
-\date{Draft, \today}
+\date{\ifnum\anonmode=2 Review copy, \today\else Draft, \today\fi}
 \fi
 
 \begin{document}
@@ -470,8 +470,8 @@ frozen plan.
 
 \section*{Data and code availability}
 All data are public through the VEX Events API. Code, the frozen analysis plan with its hash, and every
-reported number are available at
-\ifnum\anonmode=1 \texttt{\anonRepoURL} (anonymized for review).\else \texttt{\repoURL}.\fi
+reported number are
+\ifnum\anonmode=1 available at \texttt{\anonRepoURL} (anonymized for review).\else\ifnum\anonmode=2 in a repository that will be made public on GitHub before submission.\else available at \texttt{\repoURL}.\fi\fi
 
 \ifnum\anonmode=1
 \section*{Declarations}
@@ -481,8 +481,10 @@ Funding, competing interests and the use of AI tools are declared on the title p
 No funding was received. The author competes in V5RC as a member of a team; no team's individual
 results are reported.
 
+\ifnum\anonmode=2\else
 \section*{Use of AI tools}
 \input{ai_statement.tex}
+\fi
 \fi
 
 \bibliographystyle{plainnat}
