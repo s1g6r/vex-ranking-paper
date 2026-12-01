@@ -156,7 +156,7 @@ res_tab = "\n".join([r"\begin{tabular}{" + cols + "}", r"\toprule", head, r"\mid
     row("Ridge OPR now", lambda d: f2(d["next"]["ropr_z->next_pct"])),
     row("Difference, 95\\% CI", lambda d: f"{d['next']['diff_ropr_vs_pct_nextrank_ci'][0]:.3f} to {d['next']['diff_ropr_vs_pct_nextrank_ci'][1]:.3f}"),
     row("Team-event pairs", lambda d: num(d["next"]["pairs"])),
-    *([row("Difference, source ended before next began$^\\dagger$", lambda d: "{:.3f} to {:.3f}".format(*TMj[d["_s"]]["next_event"]["strict"]["diff_ropr_vs_pct_nextrank_ci"])),
+    *([row("Difference, source ended before next began$^a$", lambda d: "{:.3f} to {:.3f}".format(*TMj[d["_s"]]["next_event"]["strict"]["diff_ropr_vs_pct_nextrank_ci"])),
        row("\\quad pairs kept", lambda d: num(TMj[d["_s"]]["next_event"]["strict"]["pairs"]))] if TMj else []),
     r"\bottomrule", r"\end{tabular}"])
 
@@ -392,7 +392,7 @@ if PHp and os.path.exists(PHp) and E2 and AU:
         rowp("Gain, rank $\\to$ rank + ridge OPR (95\\% CI)", lambda s: "{:.3f} ({:.3f}, {:.3f})".format(*E2[s]["gain_ll_rank_to_rank+ropr"])),
         rowp("Brier score, rank / ridge OPR", lambda s: f"{E2[s]['rank']['brier']:.3f} / {E2[s]['ropr']['brier']:.3f}"),
         rowp("Elimination matches scored", lambda s: num(E2[s]["n"])),
-        rowp("Later events only, rank / ridge OPR$^\\ddagger$", lambda s: f"{TMj[s]['chrono_strict']['rank']['logloss']:.3f} / {TMj[s]['chrono_strict']['ropr']['logloss']:.3f}"),
+        rowp("Later events only, rank / ridge OPR$^b$", lambda s: f"{TMj[s]['chrono_strict']['rank']['logloss']:.3f} / {TMj[s]['chrono_strict']['ropr']['logloss']:.3f}"),
         rowp("\\quad test matches (train, dropped)", lambda s: f"{num(TMj[s]['chrono_strict']['test_n'])} ({num(TMj[s]['chrono_strict']['train_n'])}, {num(TMj[s]['chrono_strict']['dropped_crossing_n'])})"),
         rowp("Gain, rank $\\to$ ridge OPR, grouped by parent event", lambda s: "{:.3f} ({:.3f}, {:.3f})".format(*TMj[s]["parent_grouped"]["gain_ll_rank_to_ropr"])),
         mc("Partner / own ratio, frozen E2 outcome (published W/L/T record)"),

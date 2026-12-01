@@ -23,7 +23,7 @@
 \setlength{\parskip}{0.4em}
 \fi
 
-\title{What the Ranking Misses:\\Partner Luck and Score-Based Ratings in VEX Robotics Qualification}
+\title{What the ranking misses: partner luck and score-based ratings in VEX robotics qualification}
 \ifnum\anonmode=1
 \author{}\date{}
 \else
@@ -98,7 +98,7 @@ Points, then average Strength of Schedule points, then highest and second-highes
 random draw \citep{vexT13}; the seasons we study used the same Win Point, Autonomous Point and Strength
 of Schedule structure. At a tournament every team is ranked on the same number of qualification
 matches, and surrogate appearances, used to fill a schedule, do not count toward rankings; leagues, which
-run over several weeks, follow different participation rules and are examined separately below. In our
+run over several weeks, follow different participation rules and are examined separately (Appendix~\ref{app:data}). In our
 data the median team plays six or seven qualification matches (Table~\ref{tab:data}). Events with at least
 32 teams may run 16 elimination alliances rather than eight; we use the top eight as the main seeding
 measure and report the top sixteen as a check.
@@ -138,6 +138,9 @@ Ratings use every qualification appearance, including surrogate appearances; ran
 from the published rankings table, and win rates from the counted matches. For brevity the five frozen
 analyses are labeled E2 (partner effect), E3 (elimination prediction), E5 (next-event prediction), E7
 (split-half reproducibility) and the schedule check; their hypotheses are H1--H5 (Section~\ref{sec:design}).
+The data are public competition records published by the organizer and identify teams only by team
+number; the study involved no contact with competitors and no personal data, so no ethical approval was
+required. Informed consent: not applicable.
 
 \begin{table}[t]
 \centering\small
@@ -220,7 +223,7 @@ better summed rank for the official ranking. For these accuracy comparisons (the
 that ended in a tie, and matches where any compared method gives the two alliances equal sums, are
 excluded, so all methods are scored on the same matches (\accNRange{} per season). The probability models
 added later (Section~\ref{sec:elims}) also exclude tied matches but keep tied predictions, since a zero
-difference simply gives a probability of one half; they score \probNRange{} matches per season. Intervals
+difference gives a probability of one half; they score \probNRange{} matches per season. Intervals
 for elimination differences are paired bootstraps over event-divisions.
 \emph{Next event.} For each team the frozen analysis pairs each event with the team's next event in the
 season, ordered by start date, and correlates each measure at the first with the team's rank percentile
@@ -349,7 +352,7 @@ frozen H1 threshold; the line at 1 is a reference value, not an equivalence test
 \begin{table}[t]
 \centering\small
 \caption{Main results by season. Intervals are 95\% paired bootstrap intervals over events, except the
-next-event intervals, which resample teams as the frozen plan specifies. $^\dagger$Added after the plan was
+next-event intervals, which resample teams as the frozen plan specifies. $^a$Added after the plan was
 frozen: only pairs whose source event ended before the next event started.}
 \label{tab:results}
 \resizebox{\linewidth}{!}{\input{tab_results.tex}}
@@ -449,7 +452,7 @@ bootstrap interval over events.}
 \centering\small
 \caption{Checks added after the plan was frozen. Log-loss is per elimination match, from 5-fold
 cross-validation with folds grouped by event-division; these models keep tied predictions, so they score
-more matches than Table~\ref{tab:results}. $^\ddagger$Fitted on events that ended before a date cutoff,
+more matches than Table~\ref{tab:results}. $^b$Fitted on events that ended before a date cutoff,
 tested on events that started on or after it; events crossing the cutoff are dropped. Ratios in the last
 block use a sample of events and, except the first row, win rate rebuilt from match scores.}
 \label{tab:posthoc}
@@ -463,7 +466,7 @@ penalty estimated as on real data, would seed \twOprRange{}, a gain of \twGainRa
 figures by at most \twOracleDiff{} teams. The best team misses the top eight seeds in \twBestRange{}\% of
 simulated events. In 32-team events, where sixteen alliances are possible, the official ranking places
 \topSixteenOffRange{} of the true top sixteen in the top sixteen and ridge OPR \topSixteenOprRange{}. These
-figures depend on the simulation model; the real-data results above do not.
+figures depend on the simulation model; the real-data results in Sections~\ref{sec:partner}--\ref{sec:elims} do not.
 
 \subsection{Confirmation}
 Table~\ref{tab:hyp} reports the five frozen hypotheses in the three held-out seasons. The four directional
@@ -597,10 +600,10 @@ results are reported.
 \fi
 \fi
 
-\bibliographystyle{plainnat}
-\bibliography{refs}
 
 \appendix
+\counterwithin{table}{section}\counterwithin{figure}{section}
+\renewcommand{\thetable}{\thesection.\arabic{table}}\renewcommand{\thefigure}{\thesection.\arabic{figure}}
 \section{Simulation details}\label{app:sim}
 
 Each simulated event has $n$ teams with strengths $\theta_i \sim N(0, r^2)$, where $r$ is the
@@ -672,7 +675,7 @@ losses and ties equal those rebuilt from match scores (\recOneRange{}\% within o
 reflect disqualifications, penalties, surrogate appearances and replays, which the scores alone do not
 show. The frozen partner analysis takes each team's win rate from the published record but its partner and
 opponent means from every qualification appearance, so for these team-events the two cover slightly
-different matches. Restricted to the \alignedShareRange{}\% of team-events whose published and rebuilt
+different matches. Restricted to the \alignedShareRange{}\% of the partner analysis's team-events whose published and rebuilt
 win, loss and tie counts agree, the partner-to-own ratio is \alignedRange{}. Equal counts do not prove that
 the same matches were counted, so this is a count-reconciled subset rather than a match-level alignment.
 
@@ -727,7 +730,7 @@ law of total variance; we have not done this.
 
 \paragraph{Season strength.} Simulated seasons had 3,000 teams in 30 regions, each team attending one plus
 a Poisson(2.5) number of events, with events formed within region and time window and 5--10\% of entries
-travelling to another region. Settings: no region effects; region effects with half the spread of
+traveling to another region. Settings: no region effects; region effects with half the spread of
 individual strength; region effects as large as individual strength with less travel; and region
 effects plus team improvement during the season. Each setting was simulated six times with 250 target
 events, and the E2 pipeline was run unchanged. For the real-data checks the event-intercept model was
@@ -756,5 +759,8 @@ include the target event; partners who won together then share that event's nois
 wrongly suggested non-random schedules ($z = 7.5$ in Push Back, on the part of the season downloaded at that
 point). This was found and fixed during exploration, before the plan was frozen; the frozen check uses
 leave-one-event-out strengths.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
 
 \end{document}

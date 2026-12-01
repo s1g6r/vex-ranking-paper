@@ -1,7 +1,7 @@
 Dear Dr. Fellingham,
 
-Please consider the enclosed manuscript, "What the Ranking Misses: Partner Luck and Score-Based Ratings in VEX
-Robotics Qualification," for publication in the Journal of Quantitative Analysis in Sports.
+Please consider the enclosed manuscript, "What the ranking misses: partner luck and score-based ratings in VEX
+robotics qualification," for publication in the Journal of Quantitative Analysis in Sports.
 
 The VEX V5 Robotics Competition is a large amateur competition: more than a thousand sanctioned
 tournaments a season for middle and high school teams, with regional, state and world championships.
@@ -17,8 +17,8 @@ and its methods apply to any competition that ranks individuals from shared team
 FIRST robotics and rotating-partner formats.
 
 The manuscript has not been published and is not under consideration elsewhere. All data are public, and
-code is available at an anonymized repository for review. The use of AI tools is disclosed on the title
-page. The author competes in this competition as a member of a team; no team's individual results are
+code is available at an anonymized repository for review. The use of AI tools is disclosed in the Methods
+and in the Ethical and Legal Declarations form. The author competes in this competition as a member of a team; no team's individual results are
 reported.
 
 Sincerely,
