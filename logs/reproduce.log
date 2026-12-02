@@ -1,0 +1,26 @@
+reproduce_paper.sh  2026-12-01T18:30:55-06:00
+commit: 0aafd37
+python 3.13.18 numpy 2.5.3 pandas 3.0.5 scipy 1.18.1 sklearn 1.9.1 matplotlib 3.11.2
+
+== 1. frozen plan and frozen code match their hashes
+519ca133d80b666a9c4481bcda92fc09f4b98b864cb51e47940c1f2578b7fd56  PLAN.md (first 3,273 bytes)
+519ca133d80b666a9c4481bcda92fc09f4b98b864cb51e47940c1f2578b7fd56  PLAN.md
+all frozen files OK
+
+== 2. numbers and tables regenerate from out/
+same  numbers.tex
+same  tab_data.tex
+same  tab_datacount.tex
+same  tab_hyp.tex
+same  tab_partner.tex
+same  tab_posthoc.tex
+same  tab_results.tex
+
+== 3. figures regenerate from out/
+same  fig_elims.pdf
+same  fig_fixes.pdf
+same  fig_partner.pdf
+same  fig_sim.pdf
+same  fig_splithalf.pdf
+
+RESULT: everything regenerated identically

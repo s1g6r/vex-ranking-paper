@@ -243,8 +243,8 @@ penalty is reported only as an idealized benchmark. All methods are scored on th
 and we report Monte Carlo standard errors for means and paired differences. The simulator is calibrated
 in two ways: directly, with each season's median estimated signal-to-noise ratio (\snrRange{}), and
 indirectly, with the ratio at which the simulated agreement between the official ranking and ridge OPR
-matches the agreement observed at real events of the same sizes (\snrMatchedRange{}; in \twUnmatchedName{}
-no ratio reproduces the observed agreement, so that season has only the direct scenario). These are
+matches the agreement observed at real events of the same sizes (\snrMatchedRange{}; in \twUnmatchedName{} no ratio on the tested grid, extended
+through 4.0, reproduces the observed agreement, so that season has only the direct scenario). These are
 sensitivity scenarios, not an interval for the truth, and the direct calibration failed an event-level
 validity check (Appendix~\ref{app:sim}); simulated seeding accuracies should be read as model-dependent.
 The illustrative simulations in Section~\ref{sec:fixes} use 0.7 and 1.3 as a lower and a higher scenario,
@@ -286,8 +286,12 @@ is a floor on everything that is not noise.
 Table~\ref{tab:results} and Figure~\ref{fig:partner} give the frozen partner analysis. In every season the
 partner coefficient is close to the own coefficient: the ratio is \prPB{} (95\% CI \prCIPB{}) in
 Push Back, \prHS{} (\prCIHS{}) in High Stakes, \prOU{} (\prCIOU{}) in Over Under, \prSU{}
-(\prCISU{}) in Spin Up and \prTP{} (\prCITP{}) in Tipping Point. Every interval lies above the frozen
-threshold of 0.5, so H1 holds; the estimates are compatible with similar per-unit effects, but H1 is not an
+(\prCISU{}) in Spin Up and \prTP{} (\prCITP{}) in Tipping Point. Some events run several divisions (\epMultiRange{} per season, \epMultiRowsRange{}\% of team
+rows), which share a venue and dates; resampling whole events instead of event-divisions, with the
+same rows and outcome, changes the bootstrap standard error by a factor of \epSeRatioMin{} to \epSeRatioMax{}
+and moves the lowest interval bound from \epFrozenLoMin{} to \epParentLoMin{}. Repeated teams across events
+are a further dependence that neither bootstrap addresses. Every interval lies above the frozen threshold of
+0.5, so H1 holds; the estimates are compatible with similar per-unit effects, but H1 is not an
 equivalence test and we do not claim one. The mean-opponent coefficient is about twice the own coefficient
 with the opposite sign (\oratRange{}), as expected when the opponent variable averages two teams.
 
@@ -427,11 +431,12 @@ events; models are fitted only on events that ended before the cutoff and tested
 started on or after it, the \chronoDropRange{}\% of matches at events crossing the cutoff are dropped, and
 all divisions of an event stay on one side. Log-loss on the later events is \chronoRankRange{} for the rank
 and \chronoOprRange{} for ridge OPR, a gain of \chronoGainRange{} (lower bound at least \chronoGainLo{},
-bootstrapping events). Some events have several divisions, which share a venue and possibly teams across the
-season; grouping folds and the bootstrap by parent event instead of event-division gives a gain of
+bootstrapping events). Some events have several divisions, which share a venue and dates; grouping folds and the bootstrap by parent event instead of event-division gives a gain of
 \pgGainRange{} for ridge OPR over the rank (lower bound at least \pgGainLo{}). WMPR, the signed-margin rating,
 also beats the rank (log-loss \wmprRange{}); it beats ridge OPR in Push Back and Over Under and is worse in the
-other three seasons, each difference by 0.007 to 0.015 with an interval excluding zero.
+other three seasons, each difference by 0.007 to 0.015 with an interval excluding zero. No single
+score-based rating was best in every season; what holds in every season is that score-based ratings add
+information the rank lacks.
 
 Season-long ratings, the kind an organizer could publish, were also tested: a chronological Elo over all of
 a season's matches ($K = \eloK{}$, chosen on Push Back qualification matches only), whose pre-event value
@@ -647,8 +652,11 @@ and Autonomous Win Point rate) at a common signal-to-noise ratio on a grid from 
 each, and report results both at the season's median directly estimated ratio and at the ratio whose
 simulated agreement matches the observed mean agreement, interpolating linearly between grid points; the
 summary code stops rather than extrapolating outside the grid. In \twUnmatchedName{} the observed mean
-agreement (\twUnmatchedObs{}) is higher than the model produces anywhere: extending the grid to 4.0 raised the
-simulated agreement only to \twUnmatchedMax{}. That season therefore has no agreement-matched scenario. In
+agreement (\twUnmatchedObs{}, standard error 0.002 over events) is higher than the model produced anywhere on
+the tested grid: extending the grid through 4.0 raised the simulated agreement only to \twUnmatchedMax{}
+(Monte Carlo standard error 0.001), still rising slowly, a gap of about four standard errors. We found no
+match over the tested range and do not claim that none exists beyond it; that season has no
+agreement-matched scenario here. In
 the earlier version with the overstated Autonomous Win Point rate a match was found, because a higher,
 strength-linked rate makes the simulated official order agree more with ridge OPR; the corrected model
 does not reproduce Push Back's agreement, which is one more reason to treat the simulated levels as
@@ -662,7 +670,10 @@ excluded, and matches where a compared method gives equal sums are excluded.
 \paragraph{Leagues.} \leagueRange{} events per season have ``league'' in their name; we use this
 name-based screen because the API has no reliable league field, so it may miss or misclassify a few events.
 Leagues run over several weeks with uneven participation. They were included in the frozen analyses.
-Removing the screened event-divisions from the targets gives a partner-to-own ratio of \nolgRatioRange{} and an elimination gain for ridge OPR of
+The API's event-type field is empty for every event, so we checked the screen against duration instead:
+\lcOverlapRange{}\% of name-screened events span more than a week, and most disagreements are one-day league
+finals, skills-only or cancelled events. Removing targets flagged by either screen gives a partner-to-own
+ratio of \lcEitherRange{}. Removing the name-screened event-divisions from the targets gives a partner-to-own ratio of \nolgRatioRange{} and an elimination gain for ridge OPR of
 \nolgElimRange{} points, close to the full results.
 
 \paragraph{Zero-zero matches.} \zzStartedRange{}\% of the qualification matches recorded as 0--0 have a
@@ -715,8 +726,15 @@ c_{r_2} - c_{b_1} - c_{b_2} + e$, with $e \sim N(0, s^2)$ and $c$ estimated by r
 same penalty rule as ridge OPR. The signed design is rank-deficient (adding a constant to every team
 changes nothing), so the least-squares step uses a pseudo-inverse with an explicit cutoff; an earlier
 version used NumPy's default cutoff, which on some machines keeps the numerically zero eigenvalue and
-collapses the estimated penalty to its lower clip. The same applies to WMPR. Results here use the explicit
-cutoff. A team's chance of winning a match is $\Phi(\text{predicted margin}/s)$. The
+collapses the estimated penalty to its lower clip. The same applies to WMPR. Results here use
+the explicit cutoff, $10^{-10}$ relative to the largest eigenvalue. Across all \wcEvents{} real events with at
+least 12 teams and 20 matches, every match graph was connected, the eigenvalues that should be zero were at
+most $\wcNullMax$ of the largest, and the smallest genuine one was at least $\wcNonnullMin$; a few events
+have extra exactly-zero directions, because they have fewer matches than teams or two teams that always
+share an alliance, and the cutoff removes those too. Cutoffs of $10^{-8}$ and $10^{-12}$ give the same
+penalty and ratings in every event, and $10^{-6}$ differs in one. With NumPy's default cutoff the penalty
+fell to its lower clip in \wcDefaultFloorRange{}\% of events and the top eight changed in
+\wcDefaultTopRange{}\%. A team's chance of winning a match is $\Phi(\text{predicted margin}/s)$. The
 draw's share is the variance across teams of the difference between the mean of these chances over the
 team's actual matches and $\Phi(c_i/s)$, the chance against average partners and opponents, divided by the
 variance of win rate; own strength is the stepped-up split-half reliability; the remainder is called noise.
