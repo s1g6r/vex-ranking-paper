@@ -61,6 +61,9 @@ Post-hoc analyses (added after the freeze; each writes the file named):
 | `python code/posthoc_splithalf.py $S` | `out/posthoc_splithalf_<s>.parquet` | official-style split-half, Figure 2 |
 | `python code/posthoc_strength.py sim` | `out/posthoc_strength_sim.csv` | simulated-season check |
 | `VARIANTS=z,event,past,past_strict python code/posthoc_strength.py real $S` | `out/posthoc_strength_<s>.json` | strength sensitivities (Table 4) |
+| `python code/posthoc_e2_parent.py $S` | `out/posthoc_e2_parent.json` | E2 with parent-event bootstrap |
+| `python code/posthoc_league_check.py $S` | `out/posthoc_league_check.json` | league screen vs event duration |
+| `python code/posthoc_wmpr_checks.py $S` | `out/posthoc_wmpr_checks.json` | WMPR pseudo-inverse checks |
 | `python code/posthoc_strength_common.py $S` | `out/posthoc_strength_common.json` | outcome-only and common-row comparisons (Table 4) |
 | `python code/posthoc_precise.py SEED REPS` | `out/posthoc_precise_sim.csv` | 20+ appearance check |
 | `python code/posthoc_partner.py` | `out/posthoc_partner.json` | Table 2 (win-rate units) |
@@ -83,6 +86,14 @@ Simulations (generated data only, no token; `logs/` has the run logs and package
 | `python code/posthoc_sim.py decompose` | `out/posthoc_sim_decompose.csv` | "Where the information is lost" |
 
 Then `python paper/make_numbers.py && python paper/make_figs.py` as in part 1.
+
+## Checks
+
+- `bash reproduce_paper.sh`: frozen hashes, then numbers, tables and figures regenerated from `out/` and
+  compared byte for byte (no token needed).
+- `bash verify_posthoc.sh` (`FULL=1` to include the calibrated simulations): reruns the post-hoc analyses
+  and compares their outputs byte for byte.
+- `VERIFICATION.md` explains what each check does and does not verify.
 
 ## Notes
 

@@ -23,7 +23,7 @@ Y = np.arange(len(SEASONS))[::-1]
 
 
 def save(fig, name):
-    fig.tight_layout(); fig.savefig(os.path.join(FIG, name)); plt.close(fig)
+    fig.tight_layout(); fig.savefig(os.path.join(FIG, name), metadata={"CreationDate": None, "Creator": None, "Producer": None}); plt.close(fig)
 
 
 # Figure 1: partner and opponent effects relative to own effect

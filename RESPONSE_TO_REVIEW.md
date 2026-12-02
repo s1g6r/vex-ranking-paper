@@ -1,3 +1,62 @@
+# Response to the third review (1 Dec 2026)
+
+**Push Back wording and uncertainty.** The paper now says no ratio "on the tested grid, extended through
+4.0" reproduces the observed agreement, and that we do not claim none exists beyond it. Uncertainty:
+- Simulated agreement at r = 4.0 is 0.800 with a Monte Carlo SE of 0.001, still rising slowly.
+- Observed agreement is 0.810 with an SE of 0.002 over events.
+- The gap is about four standard errors.
+
+**WMPR framing.** Results now say that no single score-based rating was best in every season. What holds
+in every season is that score-based ratings add information the rank lacks.
+
+**1. Partner-regression uncertainty** (`code/posthoc_e2_parent.py`). Same rows, outcome, demeaning and
+regression as frozen E2.
+- The event-division bootstrap is computed from summed X'X and X'y per resampled unit. With the same seed
+  and draws it reproduces the frozen intervals exactly; the script asserts this.
+- Resampling parent events instead (all divisions kept together):
+  - 17-32 parents per season have several divisions, holding 9-13% of rows.
+  - The bootstrap SE changes by a factor of 0.97-1.07.
+  - The lowest interval bound moves from 0.89 to 0.86 (Tipping Point: 0.887-1.092 becomes 0.864-1.100
+    at 400 reps).
+- Every interval stays far above 0.5, so the inference does not change. The paper reports this and
+  names repeated-team dependence as a separate, unaddressed issue.
+
+**2. Reviewed version and history.**
+- Attached is a git bundle with the full history: commit 4974ef9 and everything after it. Use
+  `git clone vex-ranking-paper.bundle`.
+- `VERIFICATION.md` separates three things:
+  - the frozen-analysis reproduction (`logs/analyze5.log`);
+  - byte-for-byte reruns of every post-hoc analysis from raw data or simulation code
+    (`verify_posthoc.sh`, `logs/verify_posthoc.log`), including the calibrated simulations;
+  - regeneration of all numbers, tables and figures from the derived outputs, with no token
+    (`reproduce_paper.sh`, `logs/reproduce.log`).
+- Figure PDFs are now written without timestamps, so they compare byte for byte.
+- The public repository is still to come.
+
+**3. WMPR numerical checks** (`code/posthoc_wmpr_checks.py`, all 6,084 real events with 12+ teams and
+20+ matches, plus 400 simulated events).
+- Every match graph was connected (one group of teams).
+- At the 1e-10 cutoff, the effective rank equals n - 1 except in 10 events. Those have extra
+  exactly-zero directions (fewer matches than teams, or two teams always on the same alliance), all below
+  1e-16 relative.
+- Zero eigenvalues are at most 3e-15 of the largest. The smallest genuine eigenvalue is at least 2e-7.
+- Cutoffs of 1e-8 and 1e-12 give identical penalties and ratings in every event; 1e-6 differs in one
+  Tipping Point event, whose smallest real eigenvalue is about 2e-7.
+- With NumPy's default cutoff, the penalty hit its 0.25 floor in 20-26% of real events and the top eight
+  changed in 33-40%.
+- Per-event tolerance, rank, eigenvalues and penalties are in `out/posthoc_wmpr_checks_events.csv`.
+
+**4. Leagues** (`code/posthoc_league_check.py`).
+- The API's event_type field is empty for every event in all five seasons, so there is no league flag
+  to check against.
+- As a proxy: 83-96% of name-screened events span more than a week. Most disagreements are one-day
+  league finals, skills-only events or cancelled events.
+- Removing targets flagged by either screen gives a partner/own ratio of 0.96-1.05.
+- The paper keeps "name-based screen" and says it may miss or misclassify a few events.
+- The data manifest and timeline stay with the release.
+
+---
+
 # Response to the second review (30 Nov 2026)
 
 Thanks for running the code. Everything below was done on the full data in the workspace, not only the

@@ -464,6 +464,29 @@ if E2:
     mac("accNRange", rng_([S[s]["elims"]["common_n"] for s in SEASONS], num))
 
 
+EP = J("posthoc_e2_parent.json")
+if EP:
+    mac("epParentLoMin", f2(min(EP[s]["parent_ci_400"][0] for s in SEASONS)))
+    mac("epFrozenLoMin", f2(min(EP[s]["frozen_ci"][0] for s in SEASONS)))
+    mac("epMultiRange", rng_([EP[s]["multi_division_parents"] for s in SEASONS], lambda x: f"{x:.0f}"))
+    mac("epMultiRowsRange", rng_([100 * EP[s]["rows_in_multi_division_parents"] for s in SEASONS], lambda x: f"{x:.0f}"))
+    mac("epSeRatioMax", f"{max(EP[s]['parent_se_2000'] / EP[s]['ed_se_2000'] for s in SEASONS):.2f}")
+    mac("epSeRatioMin", f"{min(EP[s]['parent_se_2000'] / EP[s]['ed_se_2000'] for s in SEASONS):.2f}")
+LC = J("posthoc_league_check.json")
+if LC:
+    mac("lcOverlapRange", rng_([100 * LC[s]["both"] / LC[s]["name"] for s in SEASONS], lambda x: f"{x:.0f}"))
+    mac("lcEitherRange", rng_([LC[s]["ratio_no_either"] for s in SEASONS], f2))
+WC = J("posthoc_wmpr_checks.json")
+if WC:
+    real = [WC[s] for s in WC if not s.startswith("sim")]
+    mac("wcEvents", num(sum(r["events"] for r in real)))
+    _m, _e = f"{max(r['null_max_rel_max'] for r in real):.0e}".split("e")
+    mac("wcNullMax", _m + r"\times 10^{" + str(int(_e)) + "}")
+    mac("wcNonnullMin", (lambda m, e: m + r"\times 10^{" + str(int(e)) + "}")(*f"{min(r['nonnull_min_rel_regular'] for r in real):.0e}".split("e")))
+    mac("wcDefaultFloorRange", rng_([100 * r["share_default_lam_at_floor"] for r in real], lambda x: f"{x:.0f}"))
+    mac("wcDefaultTopRange", rng_([100 * (1 - r["share_same_top8_default"]) for r in real], lambda x: f"{x:.0f}"))
+
+
 def verdict(ok):
     return "supported" if ok else "\\textbf{not supported}"
 
