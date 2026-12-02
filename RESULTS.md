@@ -203,3 +203,15 @@ Full record in `RESPONSE_TO_REVIEW.md` (top section). Main numbers:
   draw share now 13-25%.
 - Strength checks: outcome definition alone moves the ratio by at most 0.04; common eligible rows give
   0.86-1.13 (original) and 0.92-1.10 (strictly earlier).
+
+## Third outside review (1 Dec 2026)
+
+- E2 with parent-event bootstrap: SE changes by a factor of 0.97-1.07; lowest bound 0.89 -> 0.86. Inference
+  unchanged.
+- WMPR cutoff checks on 6,084 real events: null eigenvalues <= 3e-15, smallest genuine >= 2e-7; cutoffs
+  1e-12 to 1e-8 identical; NumPy default floored the penalty in 20-26% of events.
+- League screen: event_type empty in the API; 83-96% of name-screened events span more than a week;
+  removing either screen gives 0.96-1.05.
+- Push Back agreement: simulated 0.800 (MC SE 0.001) at r = 4.0 vs observed 0.810 (SE 0.002).
+- Every post-hoc output reruns byte for byte (logs/verify_posthoc.log); the paper regenerates byte for
+  byte from out/ (logs/reproduce.log).
