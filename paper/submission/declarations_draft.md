@@ -11,11 +11,11 @@ manuscript must match the template.
 - **Informed consent:** Not applicable.
 - **Author contributions:** The author has accepted responsibility for the entire content of this
   manuscript and approved its submission. [Add your own description of what you did.]
-- **Use of Large Language Models, AI and Machine Learning Tools:** [WRITE THIS YOURSELF. It must say
-  truthfully what Claude did (code, analysis runs, simulations, literature checks, drafting and editing
-  text) and what you did. JQAS also requires that if AI was used in the design or methodology, the
-  tool and its purpose are named in the Methods section of the manuscript, so add a matching sentence
-  to Methods (Section 4) too.]
+- **Use of Large Language Models, AI and Machine Learning Tools:** AI (Claude, Anthropic) helped with
+  the mechanistic tasks of this work: writing and running the code that downloads and analyzes the data,
+  running the simulations, checking references and formatting the manuscript. It also drafted and edited
+  parts of the text. [INTERIM: same wording as paper/ai_statement.tex; add what you checked or redid
+  yourself before submitting.]
 - **Conflict of interest:** The author competes in the VEX V5 Robotics Competition as a member of a
   team. No team's individual results are reported.
 - **Research funding:** None declared.
