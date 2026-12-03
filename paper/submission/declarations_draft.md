@@ -11,7 +11,7 @@ manuscript must match the template.
 - **Informed consent:** Not applicable.
 - **Author contributions:** The author has accepted responsibility for the entire content of this
   manuscript and approved its submission. [Add your own description of what you did.]
-- **Use of Large Language Models, AI and Machine Learning Tools:** Generative AI (Claude, Anthropic) was used extensively for the mechanistic parts of this work. It wrote and ran the code that downloads, cleans and analyzes the data; ran the simulations; produced the tables and figures from that code; searched for and checked related literature; drafted and edited much of the manuscript text; and formatted the submission to the journal's requirements. The research question came from the author's earlier project on VEX match data. The author chose the question, the data source and the journal, and decided to revise the paper in response to outside review. All figures are charts drawn by code from the data; no image-generation tool was used. The author takes full responsibility for the content.
+- **Use of Large Language Models, AI and Machine Learning Tools:** Claude (Anthropic) assisted with analysis design and literature review, generated and ran data-processing, analysis and simulation code, and drafted and edited substantial parts of the manuscript. AI-assisted external feedback using Codex (OpenAI) informed revisions. The author originated the research question, selected the data source, made revision decisions, and takes full responsibility for the work.
 - **Conflict of interest:** The author competes in the VEX V5 Robotics Competition as a member of a
   team. No team's individual results are reported.
 - **Research funding:** None declared.
