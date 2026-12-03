@@ -11,6 +11,9 @@ Submit at ScholarOne: mc.manuscriptcentral.com/dgjqas
 - `cover_letter.txt`: paste into the cover letter box.
 
 ## Do before submitting (only you can)
+0. **Ask the editor first** (Sathvik's advice): De Gruyter requires AI disclosure but excludes
+   AI-generated papers, so send the Editor-in-Chief the accurate contribution description and ask how
+   the policy applies before submitting.
 1. **AI disclosure, in your own words, in three places that must agree:** `paper/ai_statement.tex`
    (title page), one or two sentences in the Methods (JQAS: if AI was used in design or methodology,
    name the tool and its purpose in Methods), and the declarations template. Every sentence must be true.
