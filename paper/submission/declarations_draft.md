@@ -11,7 +11,7 @@ manuscript must match the template.
 - **Informed consent:** Not applicable.
 - **Author contributions:** The author has accepted responsibility for the entire content of this
   manuscript and approved its submission. [Add your own description of what you did.]
-- **Use of Large Language Models, AI and Machine Learning Tools:** Claude (Anthropic) helped with the analysis design, literature review, code, and drafting and editing of the manuscript. Feedback from an outside reader, prepared with Codex (OpenAI), informed revisions. The author originated the research question, selected the data source, made the revision decisions, and takes full responsibility for the work.
+- **Use of Large Language Models, AI and Machine Learning Tools:** Claude (Anthropic) was used to help plan the analysis, write and run the code, draft and edit the text, and audit the manuscript. The author takes full responsibility for the work.
 - **Conflict of interest:** The author competes in the VEX V5 Robotics Competition as a member of a
   team. No team's individual results are reported.
 - **Research funding:** None declared.
