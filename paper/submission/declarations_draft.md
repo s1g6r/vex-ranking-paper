@@ -12,7 +12,7 @@ true, and upload it at submission. What the manuscript says must match the templ
 - **Informed consent:** Not applicable.
 - **Author contributions:** The author has accepted responsibility for the entire content of this
   manuscript and approved its submission.
-- **Use of Large Language Models, AI and Machine Learning Tools:** AI tools (Claude, Anthropic) were used in preparing the manuscript and code. The author takes full responsibility for the work.
+- **Use of Large Language Models, AI and Machine Learning Tools:** The author used AI tools (Claude, Anthropic) in this work and takes full responsibility for its content.
 - **Conflict of interest:** The author competes in the VEX V5 Robotics Competition as a member of a
   team. No team's individual results are reported.
 - **Research funding:** None declared.
