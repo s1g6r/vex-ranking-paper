@@ -1,142 +1,128 @@
-\begin{thebibliography}{21}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{}
 
-\bibitem[Aoki et~al.(2017)Aoki, Assun{\c{c}}{\~a}o, and Vaz~de Melo]{aoki2017}
-Raquel Y.~S. Aoki, Renato~M. Assun{\c{c}}{\~a}o, and Pedro O.~S. Vaz~de Melo.
+\bibitem[Aoki et~al., 2017]{aoki2017}
+Aoki, R. Y.~S., Assun{\c{c}}{\~a}o, R.~M., and Vaz~de Melo, P. O.~S. (2017).
 \newblock Luck is hard to beat: The difficulty of sports prediction.
-\newblock In \emph{Proceedings of the 23rd ACM SIGKDD Conference on Knowledge
-  Discovery and Data Mining}, 2017.
+\newblock In {\em Proceedings of the 23rd ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining}.
 
-\bibitem[Brown(1910)]{brown1910}
-William Brown.
+\bibitem[Brown, 1910]{brown1910}
+Brown, W. (1910).
 \newblock Some experimental results in the correlation of mental abilities.
-\newblock \emph{British Journal of Psychology}, 3:\penalty0 296--322, 1910.
+\newblock {\em British Journal of Psychology}, 3:296--322.
 
-\bibitem[Cohen et~al.(2021)Cohen, Schmidt-Kraepelin, and Mansour]{cohen2021}
-Lee Cohen, Ulrike Schmidt-Kraepelin, and Yishay Mansour.
+\bibitem[Cohen et~al., 2021]{cohen2021}
+Cohen, L., Schmidt-Kraepelin, U., and Mansour, Y. (2021).
 \newblock Dueling bandits with team comparisons.
-\newblock In \emph{Advances in Neural Information Processing Systems 34}, 2021.
+\newblock In {\em Advances in Neural Information Processing Systems 34}.
 
-\bibitem[Csat{\'o}(2021)]{csato2021}
-L{\'a}szl{\'o} Csat{\'o}.
-\newblock \emph{Tournament Design: How Operations Research Can Improve Sports
+\bibitem[Csat{\'o}, 2021]{csato2021}
+Csat{\'o}, L. (2021).
+\newblock {\em Tournament Design: How Operations Research Can Improve Sports
   Rules}.
-\newblock Palgrave Pivots in Sports Economics. Palgrave Macmillan, 2021.
+\newblock Palgrave Pivots in Sports Economics. Palgrave Macmillan.
 
-\bibitem[Devriesere et~al.(2025)Devriesere, Csat{\'o}, and
-  Goossens]{devriesere2025}
-Karel Devriesere, L{\'a}szl{\'o} Csat{\'o}, and Dries Goossens.
+\bibitem[Devriesere et~al., 2025]{devriesere2025}
+Devriesere, K., Csat{\'o}, L., and Goossens, D. (2025).
 \newblock Tournament design: A review from an operational research perspective.
-\newblock \emph{European Journal of Operational Research}, 324:\penalty0 1--21,
-  2025.
+\newblock {\em European Journal of Operational Research}, 324:1--21.
 
-\bibitem[Efron and Tibshirani(1993)]{efron1993}
-Bradley Efron and Robert~J. Tibshirani.
-\newblock \emph{An Introduction to the Bootstrap}.
-\newblock Chapman and Hall, 1993.
+\bibitem[Efron and Tibshirani, 1993]{efron1993}
+Efron, B. and Tibshirani, R.~J. (1993).
+\newblock {\em An Introduction to the Bootstrap}.
+\newblock Chapman and Hall.
 
-\bibitem[Gardner(2016)]{gardner2016}
-William Gardner.
+\bibitem[Gardner, 2016]{gardner2016}
+Gardner, W. (2016).
 \newblock An overview and analysis of statistics used to rate {FIRST} robotics
   teams.
 \newblock
-  \url{https://www.chiefdelphi.com/uploads/default/original/3X/e/b/ebd6f208f128bcc2d44267c7b6d25a4ae53aa8a4.pdf},
-  2016.
+  \url{https://www.chiefdelphi.com/uploads/default/original/3X/e/b/ebd6f208f128bcc2d44267c7b6d25a4ae53aa8a4.pdf}.
 \newblock Version 6, 14 May 2016.
 
-\bibitem[{Guinness World Records}(2018)]{guinness2018}
-{Guinness World Records}.
+\bibitem[{Guinness World Records}, 2018]{guinness2018}
+{Guinness World Records} (2018).
 \newblock Over 30,000 students help to break the record for largest robot
   competition.
 \newblock
-  \url{https://guinnessworldrecords.com/news/commercial/2018/5/over-30-000-students-help-to-break-the-record-for-largest-robot-competition-525746},
-  2018.
+  \url{https://guinnessworldrecords.com/news/commercial/2018/5/over-30-000-students-help-to-break-the-record-for-largest-robot-competition-525746}.
 \newblock Accessed 28 November 2026.
 
-\bibitem[Gupta(2023)]{statbotics}
-Abhijit Gupta.
+\bibitem[Gupta, 2023]{statbotics}
+Gupta, A. (2023).
 \newblock Statbotics: the {Expected Points Added} ({EPA}) model.
-\newblock \url{https://github.com/avgupta456/statbotics}, 2023.
+\newblock \url{https://github.com/avgupta456/statbotics}.
 \newblock Accessed 27 November 2026.
 
-\bibitem[Heckel et~al.(2019)Heckel, Shah, Ramchandran, and
-  Wainwright]{heckel2019}
-Reinhard Heckel, Nihar~B. Shah, Kannan Ramchandran, and Martin~J. Wainwright.
+\bibitem[Heckel et~al., 2019]{heckel2019}
+Heckel, R., Shah, N.~B., Ramchandran, K., and Wainwright, M.~J. (2019).
 \newblock Active ranking from pairwise comparisons and when parametric
   assumptions do not help.
-\newblock \emph{The Annals of Statistics}, 47:\penalty0 3099--3126, 2019.
+\newblock {\em The Annals of Statistics}, 47:3099--3126.
 
-\bibitem[Herbrich et~al.(2007)Herbrich, Minka, and Graepel]{trueskill}
-Ralf Herbrich, Tom Minka, and Thore Graepel.
+\bibitem[Herbrich et~al., 2007]{trueskill}
+Herbrich, R., Minka, T., and Graepel, T. (2007).
 \newblock {TrueSkill}: A {B}ayesian skill rating system.
-\newblock In \emph{Advances in Neural Information Processing Systems 19}, pages
-  569--576, 2007.
+\newblock In {\em Advances in Neural Information Processing Systems 19}, pages
+  569--576.
 
-\bibitem[Hoerl and Kennard(1970)]{hoerl1970}
-Arthur~E. Hoerl and Robert~W. Kennard.
+\bibitem[Hoerl and Kennard, 1970]{hoerl1970}
+Hoerl, A.~E. and Kennard, R.~W. (1970).
 \newblock Ridge regression: Biased estimation for nonorthogonal problems.
-\newblock \emph{Technometrics}, 12:\penalty0 55--67, 1970.
+\newblock {\em Technometrics}, 12:55--67.
 
-\bibitem[Holzmeister and Johannesson(2025)]{holzmeister2025}
-Felix Holzmeister and Magnus Johannesson.
+\bibitem[Holzmeister and Johannesson, 2025]{holzmeister2025}
+Holzmeister, F. and Johannesson, M. (2025).
 \newblock Skills vs. luck: Decomposing deviations from expected performance in
   {European} football leagues.
-\newblock \emph{Journal of Sports Economics}, 26:\penalty0 953--975, 2025.
+\newblock {\em Journal of Sports Economics}, 26:953--975.
 
-\bibitem[Huang et~al.(2008)Huang, Lin, and Weng]{huang2008}
-Tzu-Kuo Huang, Chih-Jen Lin, and Ruby~C. Weng.
+\bibitem[Huang et~al., 2008]{huang2008}
+Huang, T.-K., Lin, C.-J., and Weng, R.~C. (2008).
 \newblock Ranking individuals by group comparisons.
-\newblock \emph{Journal of Machine Learning Research}, 9:\penalty0 2187--2216,
-  2008.
+\newblock {\em Journal of Machine Learning Research}, 9:2187--2216.
 
-\bibitem[Lim et~al.(2018)Lim, Chiang, and Teng]{lim2018}
-Alejandro Lim, Chin-Tsang Chiang, and Jen-Chieh Teng.
+\bibitem[Lim et~al., 2018]{lim2018}
+Lim, A., Chiang, C.-T., and Teng, J.-C. (2018).
 \newblock Estimating robot strengths with application to selection of alliance
   members in {FIRST} robotics competitions.
-\newblock arXiv:1810.05763 [stat.AP], 2018.
+\newblock arXiv:1810.05763 [stat.AP].
 
-\bibitem[Sauer et~al.(2024)Sauer, Cseh, and Lenzner]{sauer2023}
-Pascal Sauer, {\'A}gnes Cseh, and Pascal Lenzner.
+\bibitem[Sauer et~al., 2024]{sauer2023}
+Sauer, P., Cseh, {\'A}., and Lenzner, P. (2024).
 \newblock Improving ranking quality and fairness in {Swiss}-system chess
   tournaments.
-\newblock \emph{Journal of Quantitative Analysis in Sports}, 20:\penalty0
-  127--146, 2024.
+\newblock {\em Journal of Quantitative Analysis in Sports}, 20:127--146.
 
-\bibitem[Spearman(1910)]{spearman1910}
-Charles Spearman.
+\bibitem[Spearman, 1910]{spearman1910}
+Spearman, C. (1910).
 \newblock Correlation calculated from faulty data.
-\newblock \emph{British Journal of Psychology}, 3:\penalty0 271--295, 1910.
+\newblock {\em British Journal of Psychology}, 3:271--295.
 
-\bibitem[Teng et~al.(2022)Teng, Chiang, and Lim]{teng2022}
-Jen-Chieh Teng, Chin-Tsang Chiang, and Alvin Lim.
+\bibitem[Teng et~al., 2022]{teng2022}
+Teng, J.-C., Chiang, C.-T., and Lim, A. (2022).
 \newblock An effective method for identifying clusters of robot strengths.
-\newblock arXiv:2207.12956, 2022.
+\newblock arXiv:2207.12956.
 
-\bibitem[{VEX Robotics}(2025)]{vexT13}
-{VEX Robotics}.
+\bibitem[{VEX Robotics}, 2025]{vexT13}
+{VEX Robotics} (2025).
 \newblock {VEX V5 Robotics Competition 2025--2026: Push Back} game manual, rule
   {T13}: Qualification match tiebreakers.
 \newblock
-  \url{https://events.vex.com/storage/game_manual/VEX_V5_Robotics_Competition_2025-2026_Push_Back/rules/T13.html},
-  2025.
+  \url{https://events.vex.com/storage/game_manual/VEX_V5_Robotics_Competition_2025-2026_Push_Back/rules/T13.html}.
 \newblock Accessed 28 November 2026.
 
-\bibitem[{VEX Robotics Game Design Committee}(2021)]{vexqa807}
-{VEX Robotics Game Design Committee}.
+\bibitem[{VEX Robotics Game Design Committee}, 2021]{vexqa807}
+{VEX Robotics Game Design Committee} (2021).
 \newblock Official {Q\&A} 807, {VRC} 2021--2022 tipping point: Level of contact
   allowed when grasping a goal.
-\newblock \url{https://events.vex.com/V5RC/2021-2022/QA/807}, 2021.
+\newblock \url{https://events.vex.com/V5RC/2021-2022/QA/807}.
 
-\bibitem[VRC Data Analysis()]{vrcdata}
-VRC Data Analysis.
+\bibitem[VRC Data Analysis, 2023]{vrcdata}
+VRC Data Analysis (2023).
 \newblock {VRC Data Analysis}: {TrueSkill} rankings for {VEX} teams.
 \newblock
-  \url{https://www.vexforum.com/t/spin-up-final-trueskill-rankings-and-a-note-to-515r/114005},
-  2023.
+  \url{https://www.vexforum.com/t/spin-up-final-trueskill-rankings-and-a-note-to-515r/114005}.
 \newblock Accessed 27 November 2026.
 
 \end{thebibliography}

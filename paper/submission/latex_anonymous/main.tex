@@ -71,7 +71,7 @@ contributions, so a unit of partner strength should matter about as much as a un
 symmetry follows from sharing an outcome and is not the point of this paper. The open questions are
 empirical: how much the realized draw moves real records, how reproducible the resulting ranking is, and
 whether the published scores contain information that the ranking throws away. Robot-strength ratings
-that use alliance scores rather than wins, such as Offensive Power Rating (OPR), are common in the FIRST
+that use alliance scores rather than wins, such as offensive power rating (OPR), are common in the FIRST
 Robotics Competition (FRC) community \citep{gardner2016,statbotics}, and \citet{lim2018} evaluated
 OPR-type ratings, playoff prediction and ranking agreement for FRC championships. We extend that work to
 VEX's two-team alliances and its far larger number of small events, with an evaluation design built
@@ -104,8 +104,9 @@ data the median team plays six or seven qualification matches (Table~\ref{tab:da
 measure and report the top sixteen as a check.
 
 \paragraph{Strength ratings from alliance scores.} OPR estimates each team's contribution to its
-alliance's score by least squares on the event's alliance-level scores; CCWM does the same for the
-winning margin and so credits defense \citep{gardner2016}. Expected Points Added extends Elo to points
+alliance's score by least squares on the event's alliance-level scores; the calculated contribution to
+winning margin (CCWM) does the same for the
+margin and so credits defense \citep{gardner2016}. Expected Points Added extends Elo to points
 for FRC \citep{statbotics}. \citet{lim2018} compared OPR-type models with the FRC ranking for the 2018
 championship divisions, proposed a winning margin power rating (WMPR) and clustered robots into strength
 groups, and asked how many qualification matches are needed; \citet{teng2022} refine the clustering. Community TrueSkill
@@ -781,7 +782,7 @@ wrongly suggested non-random schedules ($z = 7.5$ in Push Back, on the part of t
 point). This was found and fixed during exploration, before the plan was frozen; the frozen check uses
 leave-one-event-out strengths.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{apalike}
 \bibliography{refs}
 
 \end{document}
