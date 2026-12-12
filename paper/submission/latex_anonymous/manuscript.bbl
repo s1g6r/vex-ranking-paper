@@ -82,11 +82,11 @@ Huang, T.-K., Lin, C.-J., and Weng, R.~C. (2008).
 \newblock Ranking individuals by group comparisons.
 \newblock {\em Journal of Machine Learning Research}, 9:2187--2216.
 
-\bibitem[Lim et~al., 2018]{lim2018}
-Lim, A., Chiang, C.-T., and Teng, J.-C. (2018).
+\bibitem[Lim et~al., 2021]{lim2018}
+Lim, A., Chiang, C.-T., and Teng, J.-C. (2021).
 \newblock Estimating robot strengths with application to selection of alliance
   members in {FIRST} robotics competitions.
-\newblock arXiv:1810.05763 [stat.AP].
+\newblock {\em Computational Statistics \& Data Analysis}, 158:107181.
 
 \bibitem[Sauer et~al., 2024]{sauer2023}
 Sauer, P., Cseh, {\'A}., and Lenzner, P. (2024).
@@ -99,10 +99,10 @@ Spearman, C. (1910).
 \newblock Correlation calculated from faulty data.
 \newblock {\em British Journal of Psychology}, 3:271--295.
 
-\bibitem[Teng et~al., 2022]{teng2022}
-Teng, J.-C., Chiang, C.-T., and Lim, A. (2022).
+\bibitem[Teng et~al., 2024]{teng2022}
+Teng, J.-C., Chiang, C.-T., and Lim, A. (2024).
 \newblock An effective method for identifying clusters of robot strengths.
-\newblock arXiv:2207.12956.
+\newblock {\em Computational Statistics}, 39:3303--3345.
 
 \bibitem[{VEX Robotics}, 2025]{vexT13}
 {VEX Robotics} (2025).
