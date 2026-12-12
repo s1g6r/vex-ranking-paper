@@ -25,8 +25,8 @@ Submit at ScholarOne: mc.manuscriptcentral.com/dgjqas
 5. **Sathvik's final look.**
 6. **Declarations template:** download it from the JQAS journal page, fill it from
    `declarations_draft.md`, keep it identical to the manuscript.
-7. **Email the Editor-in-Chief about AI use** (draft in the chat) and wait for the answer, or about a
-   week.
+7. **Email the Editor-in-Chief about AI use** (draft in the chat) and wait for a response; follow up
+   after about a week if needed. No reply is not a yes. The small fixes can be done while waiting.
 8. **Submit** at https://mc.manuscriptcentral.com/dgjqas: upload the manuscript LaTeX source
    (`latex_anonymous/`) and its PDF (`manuscript_anonymous.pdf`), the title page, Figures 1-5 (EPS),
    the cover letter and the declarations form. Enter JEL codes Z20, C52, C15 and MSC codes 62F07, 62J07,

@@ -46,7 +46,8 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "out")
 def dates(season):
     ev = {str(e["id"]): e for e in load_events(season)}
     st = {k: (e.get("start") or "")[:10] or None for k, e in ev.items()}
-    en = {k: (e.get("end") or e.get("start") or "")[:10] or None for k, e in ev.items()}
+    # no fallback to the start date: a missing end date stays missing and the pair is dropped
+    en = {k: (e.get("end") or "")[:10] or None for k, e in ev.items()}
     return st, en
 
 

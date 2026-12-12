@@ -253,3 +253,29 @@ review copy is 20.
 - Parent-event or league-level clustering beyond event-level bootstrap; a repeated-team dependence analysis.
 - Season-specific registration grades (only download-time grade is available).
 - Uncertainty for the "in ranking places" counterfactual (it is labeled exploratory).
+
+
+## Fourth review (Sathvik with Codex, 12 Dec 2026, commit 99f85fc)
+
+Reviewer found the 194 simulation rows and all six tables reproduce exactly. Changes made:
+
+1. Figure numbers in the anonymous PDF read D.1-D.5 because endfloat placed them after Appendix D,
+   where the figure counter had been redefined. Removed the figure counter change (there are no appendix
+   figures); appendix tables keep A.1/B.1 numbering. The anonymous PDF now shows Figures 1-5.
+2. `make_submission.sh` now writes the anonymous bundle's own `config.tex` (anonymous link only, every
+   author macro empty), starts from clean auxiliary files, reruns LaTeX until references settle, stops on
+   unresolved references, and compiles the bundled source on its own to check it gives the same text.
+3. `reproduce_paper.sh` now compares the plan hash (Python hashlib, no `sha256sum --quiet`), and fails
+   when a generator, copy or the environment check fails. Tested in a throwaway copy: a changed first byte
+   of PLAN.md and a deliberately failing generator both give exit 1; a clean run gives exit 0. The script
+   notes that exact figure bytes depend on the Matplotlib build and fonts.
+4. Gardner reference now cites the linked PDF's own version: V4.0, 5 June 2015.
+5. Missing end dates: the strict-timing code no longer falls back to the start date. New
+   `code/posthoc_date_check.py` (out/posthoc_date_check.json) shows no event in any of the five seasons
+   is missing a start or end date, and none ends before it starts, so the fallback was never used.
+   posthoc_timing.json and posthoc_elims2.json rerun byte for byte after the change.
+6. Cleanup: stray brace in refs.bib removed; review copy now gives the public repo link; Figure 1's
+   right-side label and axis label no longer clip; title page fits on one page.
+
+Not changed, author's decision pending: the AI-use wording (reviewer suggested a fuller version) and
+whether to shorten Appendix C for length (35 pages vs a typical 20-30).
