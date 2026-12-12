@@ -34,10 +34,10 @@ for y, s in zip(Y, SEASONS):
                 fmt="o", color=BLUE, ms=5, elinewidth=2, capsize=0)
     ax.text(L["partner_ratio_ci"][1] + 0.03, y, f"{L['partner_ratio']:.2f}", va="center", color=TEXT, fontsize=8)
 ax.axvline(1, color=TEXT2, lw=1); ax.axvline(0.5, color=TEXT2, lw=1, ls="--")
-ax.text(1.02, Y.max() + 0.55, "equal per-unit effect (reference)", ha="left", color=TEXT2, fontsize=7)
+ax.text(1.02, Y.max() + 0.55, "equal per-unit effect", ha="left", color=TEXT2, fontsize=7)
 ax.text(0.48, Y.max() + 0.55, "frozen H1 threshold", ha="right", color=TEXT2, fontsize=7)
-ax.set_yticks(Y, ylab); ax.set_xlim(0, 1.4); ax.set_ylim(-0.6, Y.max() + 0.9)
-ax.set_xlabel("Effect of mean partner strength on win rate, relative to own strength (95% CI)")
+ax.set_yticks(Y, ylab); ax.set_xlim(0, 1.5); ax.set_ylim(-0.6, Y.max() + 0.9)
+ax.set_xlabel("Partner-strength effect on win rate relative to own-strength effect (95% CI)")
 ax.grid(axis="y", visible=False)
 save(fig, "fig_partner.pdf")
 

@@ -1,10 +1,22 @@
-reproduce_paper.sh  2026-12-11T23:42:50-06:00
-commit: 12fec6d
+reproduce_paper.sh  2026-12-12T00:25:49-06:00
+commit: 99f85fc
 python 3.13.18 numpy 2.5.3 pandas 3.0.5 scipy 1.18.1 sklearn 1.9.1 matplotlib 3.11.2
 
 == 1. frozen plan and frozen code match their hashes
-519ca133d80b666a9c4481bcda92fc09f4b98b864cb51e47940c1f2578b7fd56  PLAN.md (first 3,273 bytes)
-519ca133d80b666a9c4481bcda92fc09f4b98b864cb51e47940c1f2578b7fd56  PLAN.md
+OK    PLAN.md
+OK    code/analyze.py
+OK    code/build_dataset.py
+OK    code/calibrate.py
+OK    code/fetch.py
+OK    code/randcheck.py
+OK    code/real.py
+OK    code/sim.py
+OK    code/sim_defence.py
+OK    code/sim_fixes.py
+OK    code/sim_grid.py
+OK    code/twin.py
+OK    code/twin_matched.py
+OK    code/vexlib.py
 all frozen files OK
 
 == 2. numbers and tables regenerate from out/

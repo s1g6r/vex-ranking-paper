@@ -55,3 +55,13 @@ same  posthoc_twin_summary.json
 
 RESULT: every rerun output identical
 (the calibrated simulation rows were rerun separately just above; all identical)
+
+verify_posthoc.sh timing elims  2026-12-12T00:18:18-06:00  commit 99f85fc
+
+$ python posthoc_elims2.py build 197 190 181 173 154 && python posthoc_elims2.py score 197 190 181 173 154
+same  posthoc_elims2.json
+
+$ python posthoc_timing.py 197 190 181 173 154
+same  posthoc_timing.json
+
+RESULT: every rerun output identical

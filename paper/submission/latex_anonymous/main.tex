@@ -593,7 +593,7 @@ improve competition outcomes under changed incentives.
 \section*{Data and code availability}
 All data are public through the VEX Events API. Code, the frozen analysis plan with its hash, and every
 reported number are
-\ifnum\anonmode=1 available at \texttt{\anonRepoURL} (anonymized for review).\else\ifnum\anonmode=2 in a repository that will be made public on GitHub before submission.\else available at \texttt{\repoURL}.\fi\fi
+\ifnum\anonmode=1 available at \texttt{\anonRepoURL} (anonymized for review).\else\ifnum\anonmode=2 at \texttt{\repoURL}.\else available at \texttt{\repoURL}.\fi\fi
 
 \ifnum\anonmode=1
 \section*{Declarations}
@@ -611,8 +611,8 @@ results are reported.
 
 
 \appendix
-\counterwithin{table}{section}\counterwithin{figure}{section}
-\renewcommand{\thetable}{\thesection.\arabic{table}}\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\counterwithin{table}{section}% appendix tables are A.1, B.1, ...; there are no appendix figures, so figure numbers stay 1-5
+\renewcommand{\thetable}{\thesection.\arabic{table}}
 \section{Simulation details}\label{app:sim}
 
 Each simulated event has $n$ teams with strengths $\theta_i \sim N(0, r^2)$, where $r$ is the

@@ -207,7 +207,9 @@ def real_mode(season):
     ends = None
     if "past_strict" in variants:
         from vexlib import load_events
-        end_by_event = {e["id"]: (e.get("end") or e.get("start"))[:10] for e in load_events(season)}
+        evs = load_events(season)
+        assert all(e.get("end") for e in evs), "event without an end date"  # see posthoc_date_check.py
+        end_by_event = {e["id"]: e["end"][:10] for e in evs}
         ends = M.groupby("ed").event.first().map(end_by_event)
         q["start"] = q.start.astype(str).str[:10]
     D = e2_on_matches(q, targets, variants=variants, ends=ends)

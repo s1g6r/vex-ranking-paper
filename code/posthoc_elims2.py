@@ -48,7 +48,10 @@ def build(season):
     ev = {e["id"]: e for e in load_events(season)}
     ed_event = M.groupby("ed").event.first()
     start_of = {ed: (ev[e].get("start") or "")[:10] for ed, e in ed_event.items()}
-    end_of = {ed: (ev[e].get("end") or ev[e].get("start") or "")[:10] for ed, e in ed_event.items()}
+    # no fallback to the start date; posthoc_date_check.py confirms no event in the five seasons lacks an end date
+    missing = [ed for ed, e in ed_event.items() if not ev[e].get("end")]
+    assert not missing, f"events without an end date: {missing[:5]}"
+    end_of = {ed: ev[e]["end"][:10] for ed, e in ed_event.items()}
     ev_meta = M.groupby("ed").agg(level=("level", "first")).reset_index()
     ev_meta["nteams"] = ev_meta.ed.map(R.groupby("ed").team.nunique())
     targets = ev_meta[(ev_meta.level.isin(BIG)) | (ev_meta.nteams >= 24)]
