@@ -277,5 +277,7 @@ Reviewer found the 194 simulation rows and all six tables reproduce exactly. Cha
 6. Cleanup: stray brace in refs.bib removed; review copy now gives the public repo link; Figure 1's
    right-side label and axis label no longer clip; title page fits on one page.
 
-Not changed, author's decision pending: the AI-use wording (reviewer suggested a fuller version) and
-whether to shorten Appendix C for length (35 pages vs a typical 20-30).
+AI-use wording: the author chose a brief statement over the reviewer's fuller version (commit 3e5c92d).
+Length (18 Dec): the exploratory split in Appendix C is cut to a two-sentence note pointing to its code in
+the repository, so the paper no longer reports its numbers. The WMPR numerical checks that shared that
+paragraph are kept as their own paragraph.
