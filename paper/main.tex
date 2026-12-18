@@ -716,39 +716,22 @@ partners whose mean strength differed from that of known teams by at most \unkno
 None of these analyses were in the frozen plan. Some were run after a self-review of the draft and the
 rest after an outside review; every check that was run is reported.
 
-\paragraph{Exploratory split of records.}\label{sec:decomp} We also tried to split the spread of win rates
-at an event into the teams' own strength, the draw and match noise. The split combines two different
-estimators: the split-half reliability of win rate (Pearson, stepped up with the Spearman--Brown formula)
-for own strength, and a fitted margin model for the draw; match noise is the remainder. These are not
-guaranteed to be non-overlapping parts of one variance: the margin model's baseline is win probability at
-average strength rather than averaged over random schedules, covariance between the parts is assigned to
-the remainder, and Spearman--Brown assumes parallel halves. Taken at face value it gives \decOwnRange{}\% own
-strength, \decSchedRange{}\% draw and \decNoiseRange{}\% remainder (means over events of 24 or more teams). We
-report it only as a rough, model-dependent description, not as a partition of any team's ranking, and draw
-no conclusion from it. The margin model is $y_{\text{red}} - y_{\text{blue}} = c_{r_1} +
-c_{r_2} - c_{b_1} - c_{b_2} + e$, with $e \sim N(0, s^2)$ and $c$ estimated by ridge regression with the
-same penalty rule as ridge OPR. The signed design is rank-deficient (adding a constant to every team
-changes nothing), so the least-squares step uses a pseudo-inverse with an explicit cutoff; an earlier
-version used NumPy's default cutoff, which on some machines keeps the numerically zero eigenvalue and
-collapses the estimated penalty to its lower clip. The same applies to WMPR. Results here use
-the explicit cutoff, $10^{-10}$ relative to the largest eigenvalue. Across all \wcEvents{} real events with at
-least 12 teams and 20 matches, every match graph was connected, the eigenvalues that should be zero were at
-most $\wcNullMax$ of the largest, and the smallest genuine one was at least $\wcNonnullMin$; a few events
-have extra exactly-zero directions, because they have fewer matches than teams or two teams that always
-share an alliance, and the cutoff removes those too. Cutoffs of $10^{-8}$ and $10^{-12}$ give the same
-penalty and ratings in every event, and $10^{-6}$ differs in one. With NumPy's default cutoff the penalty
-fell to its lower clip in \wcDefaultFloorRange{}\% of events and the top eight changed in
-\wcDefaultTopRange{}\%. A team's chance of winning a match is $\Phi(\text{predicted margin}/s)$. The
-draw's share is the variance across teams of the difference between the mean of these chances over the
-team's actual matches and $\Phi(c_i/s)$, the chance against average partners and opponents, divided by the
-variance of win rate; own strength is the stepped-up split-half reliability; the remainder is called noise.
-The simulation check (\decSimN{} events of 24, 36 and 48 teams, six matches per team, signal-to-noise 0.45
-to 0.9) compared these estimates with the same quantities computed from the true strengths and noise. That
-comparison uses the same component definitions as the estimator, so it checks estimation, not whether the
-definitions form a proper partition; it found the own share understated by about \decBiasOwn{} points.
-Taking the noise share from the model as well gives \decModelOwnRange{}\% own strength. A proper version
-would define the target as $g_i = E_S\,E[W_i \mid i, S]$ over the event's schedule distribution and use the
-law of total variance; we have not done this.
+\paragraph{WMPR numerical checks.} WMPR's signed design is rank-deficient (adding a constant to every
+team changes nothing), so its least-squares step uses a pseudo-inverse with an explicit cutoff, $10^{-10}$
+relative to the largest eigenvalue. An earlier version used NumPy's default cutoff, which on some machines
+keeps the numerically zero eigenvalue and collapses the estimated penalty to its lower clip. Across all
+\wcEvents{} real events with at least 12 teams and 20 matches, every match graph was connected, the
+eigenvalues that should be zero were at most $\wcNullMax$ of the largest, and the smallest genuine one was
+at least $\wcNonnullMin$; a few events have extra exactly-zero directions, because they have fewer matches
+than teams or two teams that always share an alliance, and the cutoff removes those too. Cutoffs of
+$10^{-8}$ and $10^{-12}$ give the same penalty and ratings in every event, and $10^{-6}$ differs in one.
+With NumPy's default cutoff the penalty fell to its lower clip in \wcDefaultFloorRange{}\% of events and
+the top eight changed in \wcDefaultTopRange{}\%.
+
+\paragraph{Split of records.} We also tried to split the spread of win rates at an event into own
+strength, the draw and match noise. Its parts come from two different estimators and are not guaranteed to
+be separate pieces of one variance, so we draw no conclusion from it; the code and output are in the
+repository (\texttt{posthoc\_decompose.py}).
 
 \paragraph{Season strength.} Simulated seasons had 3,000 teams in 30 regions, each team attending one plus
 a Poisson(2.5) number of events, with events formed within region and time window and 5--10\% of entries
