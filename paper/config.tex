@@ -3,7 +3,9 @@
 \newcommand{\authorPlace}{Independent researcher, Naperville, Illinois, USA}
 \newcommand{\authorEmail}{rs1g6r@gmail.com}
 % JQAS asks the corresponding author for street, city, postal code and country, and recommends an ORCID.
-\newcommand{\authorAddress}{4616 Mather Ct, Naperville, IL 60564, USA}
+% The street address lives in config_private.tex, which is kept out of the public repo.
+\InputIfFileExists{config_private.tex}{}{}
+\providecommand{\authorAddress}{[street address], Naperville, IL [ZIP code], USA}
 \newcommand{\authorORCID}{https://orcid.org/0009-0000-0364-8978}
 % Public GitHub repository (title page and the non-anonymous draft)
 \newcommand{\repoURL}{https://github.com/s1g6r/vex-ranking-paper}

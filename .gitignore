@@ -1,23 +1,24 @@
-.token
-data/
-out/*.parquet
-out/*.log
-out/twin_*.csv
-out/calib_*.csv
-__pycache__/
+# per-event simulation rows: large, regenerated exactly by the commands in README (fixed seeds);
+# the per-grid-point means are kept in out/posthoc_twin_summary.json
 *.pyc
 .DS_Store
-paper/build.log
+.token
+/figs/
+__pycache__/
+data/
+out/*.log
+out/*.parquet
+out/calib_*.csv
+out/posthoc_twin_*.csv
+out/superseded/**/*.parquet
+out/superseded/*_awp_uncorrected.csv
+out/twin_*.csv
 paper/*.aux
 paper/*.bbl
 paper/*.blg
-paper/*.fls
 paper/*.fdb_latexmk
+paper/*.fls
 paper/*.log
 paper/*.out
-/figs/
-# per-event simulation rows: large, regenerated exactly by the commands in README (fixed seeds);
-# the per-grid-point means are kept in out/posthoc_twin_summary.json
-out/posthoc_twin_*.csv
-out/superseded/*_awp_uncorrected.csv
-out/superseded/**/*.parquet
+paper/build.log
+paper/config_private.tex
