@@ -22,3 +22,5 @@ paper/*.log
 paper/*.out
 paper/build.log
 paper/config_private.tex
+paper/submission/title_page.pdf
+paper/titlepage.pdf
