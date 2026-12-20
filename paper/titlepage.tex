@@ -1,6 +1,7 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}\onehalfspacing
+\usepackage{xurl}
 \input{config.tex}
 \pagestyle{empty}
 \begin{document}
@@ -30,7 +31,7 @@ results are reported in the paper.
 
 \subsection*{Data and code availability}
 All data are public through the VEX Events API. Code, the frozen analysis plan with its hash, and every
-reported number are available at \texttt{\repoURL}.
+reported number are available at \expandafter\url\expandafter{\repoURL}.
 
 \subsection*{Use of AI tools}
 \input{ai_statement.tex}

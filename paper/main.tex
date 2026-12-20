@@ -11,6 +11,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage[round]{natbib}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
@@ -490,7 +491,7 @@ detect a strength-related draw. The extra prediction made for Tipping Point (P6)
 added for Tipping Point before its data were downloaded. ``Supported'' for H5 means the diagnostic did not
 detect a departure.}
 \label{tab:hyp}
-\input{tab_hyp.tex}
+\ifnum\anonmode=1\resizebox{\linewidth}{!}{\input{tab_hyp.tex}}\else\input{tab_hyp.tex}\fi
 \end{table}
 
 \subsection{Possible rule changes in simulation}\label{sec:fixes}
@@ -593,7 +594,7 @@ improve competition outcomes under changed incentives.
 \section*{Data and code availability}
 All data are public through the VEX Events API. Code, the frozen analysis plan with its hash, and every
 reported number are
-\ifnum\anonmode=1 available at \texttt{\anonRepoURL} (anonymized for review).\else\ifnum\anonmode=2 at \texttt{\repoURL}.\else available at \texttt{\repoURL}.\fi\fi
+\ifnum\anonmode=1 available at \expandafter\url\expandafter{\anonRepoURL} (anonymized for review).\else\ifnum\anonmode=2 at \expandafter\url\expandafter{\repoURL}.\else available at \expandafter\url\expandafter{\repoURL}.\fi\fi
 
 \ifnum\anonmode=1
 \section*{Declarations}

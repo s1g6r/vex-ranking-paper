@@ -508,7 +508,7 @@ if hyp_rows:
         [" & ".join([lab] + [("--" if h[i] is None else verdict(h[i])) for _, h in hyp_rows]) + r" \\" for i, lab in enumerate([
             "H1 partner/own effect, CI above 0.5", "H2 ridge OPR beats rank on eliminations",
             "H3 ridge OPR beats rank on next-event rank", "H4 ridge OPR more reproducible",
-            "H5 schedule check detects no strength-related draw ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defense game)"])
+            "H5 no strength-related draw detected ($|z|<3$)", "P6 CCWM at least as good as ridge OPR (defense game)"])
          if i < 5 or any(h[5] is not None for _, h in hyp_rows)] + [r"\bottomrule", r"\end{tabular}"])
 else:
     hyp_tab = r"\emph{Confirmation seasons not yet analyzed.}"
