@@ -1,5 +1,5 @@
 set -e
-cd /home/claude/vexpaper
+cd "$(dirname "$0")/.."
 sha256sum -c out/freeze_hashes.txt > out/freeze_check_173.txt && cd code
 python3 build_dataset.py 173
 python3 calibrate.py 173 > ../out/calib_173.log

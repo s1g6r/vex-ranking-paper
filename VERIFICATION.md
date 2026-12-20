@@ -8,7 +8,7 @@ itself verify the post-hoc analyses (B); each needs its own rerun.
 - `out/freeze_hashes.txt`: SHA-256 of the frozen plan and the 13 frozen files. `reproduce_paper.sh`
   checks them; none of those files has changed since the freeze.
 - `code/analyze5.py` reruns the frozen `analyze.py` on all five seasons from the per-team and per-match
-  outputs. The rerun reproduced `out/summary.json` byte for byte (`logs/analyze5.log`, commit 4974ef9).
+  outputs. The rerun reproduced `out/summary.json` byte for byte (`logs/analyze5.log`, commit 081d06b).
 - Not rerun from the raw API download in this check: `real.py`, `build_dataset.py`, `calibrate.py`.
   Their outputs are the frozen inputs above.
 
@@ -31,9 +31,10 @@ byte for byte with the one the paper uses. Log: `logs/verify_posthoc.log`.
 `posthoc_e2_parent.py` also checks itself against the frozen result: its event-division bootstrap
 reproduces the frozen E2 interval exactly (same seed, same draws) before switching to parent events.
 
-These reruns are on the author's machine. An earlier outside rerun (second review) reproduced 14 of 16
-simulation rows; the other two were the WMPR rows, traced to the pseudo-inverse cutoff and fixed. The
-analyses added in the second and third reviews have not yet been rerun by anyone else.
+These reruns are on the author's machine. An outside rerun in the second review reproduced 14 of 16
+simulation rows; the other two were the WMPR rows, traced to the pseudo-inverse cutoff and fixed. A later
+outside rerun (fourth review) reproduced all 194 simulation rows exactly, WMPR included, and regenerated
+the numbers and tables byte for byte. It did not rerun the real-data analyses, which need the raw download.
 
 ## C. The paper regenerates from the derived outputs
 

@@ -1,5 +1,5 @@
 set -e
-cd /home/claude/vexpaper
+cd "$(dirname "$0")/.."
 grep code/ out/freeze_hashes.txt | sha256sum -c - > out/freeze_check_154.txt
 cd code
 python3 build_dataset.py 154
@@ -14,10 +14,10 @@ cp ../out/summary.json ../out/summary_154_only.json
 cp ../out/summary_4seasons.json ../out/summary.json
 python3 - <<'PY'
 import json
-a = json.load(open('/home/claude/vexpaper/out/summary.json'))
-b = json.load(open('/home/claude/vexpaper/out/summary_154_only.json'))
+a = json.load(open('../out/summary.json'))
+b = json.load(open('../out/summary_154_only.json'))
 a['154'] = b['154']
-json.dump(a, open('/home/claude/vexpaper/out/summary.json', 'w'), indent=2)
+json.dump(a, open('../out/summary.json', 'w'), indent=2)
 print('merged', list(a))
 PY
 python3 schedule_places.py 197 190 181 173 154 > ../out/schedule_places.log 2>&1

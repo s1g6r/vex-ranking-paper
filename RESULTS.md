@@ -20,8 +20,8 @@ signal-to-noise 0.47, the noisiest of the five seasons.
 | H5 schedule random | z = -1.24 | supported |
 | P6 CCWM at least as good as ridge OPR | 71.7% vs 72.8% (CCWM 1.1 pts behind) | not supported |
 
-P6 failing means the defence explanation for CCWM's weaker showing is not supported; the paper now says
-CCWM was never more accurate than ridge OPR in any season, including this defence-heavy game, and offers
+P6 failing means the defense explanation for CCWM's weaker showing is not supported; the paper now says
+CCWM was never more accurate than ridge OPR in any season, including this defense-heavy game, and offers
 the extra-noise explanation as the alternative. Teams with >= 20 outside appearances: 0.82 (0.69-0.95).
 
 ## 2026-11-28: confirmation season 2, Spin Up (173), frozen code
@@ -67,7 +67,7 @@ noise level coincide, 0.61); best team misses the top 8 in 17% of simulated even
 freeze time: `out/freeze_hashes.txt` (PLAN.md sha256 519ca133...7fd56).
 
 Seen before freezing: everything below, plus a look at 15 Push Back events earlier the same day.
-Seasons 181 and 173 were downloaded (raw API responses only) but not parsed or analysed.
+Seasons 181 and 173 were downloaded (raw API responses only) but not parsed or analyzed.
 
 ## 2026-11-27: exploration, Push Back (197) and High Stakes (190)
 
@@ -107,8 +107,8 @@ Retained failures and corrections:
   Redone with leave-one-event-out ratings: z = -0.45 and -0.51.
 - Simulated fix "pair strong with weak" made the ranking worse (4.5 to 3.1 of the true top 8 at
   SNR 0.55, 8 matches): equal alliances turn every match into a coin flip. Kept in the record.
-- A simulated defence component removes most of ridge OPR's advantage over CCWM and the ranking
-  (`out/sim_defence.csv`); in real data OPR still beat CCWM in both seasons.
+- A simulated defense component removes most of ridge OPR's advantage over CCWM and the ranking
+  (`out/sim_defense.csv`); in real data OPR still beat CCWM in both seasons.
 
 Simulated fixes (32 teams, 8 matches; `out/sim_fixes.csv`), true top 8 seeded top 8, at noise 0.7 / 1.3:
 today's rule 5.1 / 5.6; Swiss-style second half 5.1 / 5.8; win points with OPR tiebreak 5.2 / 5.7;
@@ -167,7 +167,7 @@ results stay the headline. Every check run is listed. Code: `code/posthoc_*.py`;
 
 ## Revision after outside review (29-30 Nov 2026)
 
-Full point-by-point record in `RESPONSE_TO_REVIEW.md`. Main numbers:
+Main numbers:
 
 - Simulator with the deployable penalty (`posthoc_sim.py`): official 4.6-5.7 of the true top 8, ridge OPR
   5.3-6.9; oracle penalty differs by at most 0.01. Win-only tuned rating 4.7 / 5.2 vs official 5.0 / 5.6
@@ -187,7 +187,7 @@ Full point-by-point record in `RESPONSE_TO_REVIEW.md`. Main numbers:
 
 ## Second outside review (30 Nov 2026)
 
-Full record in `RESPONSE_TO_REVIEW.md` (top section). Main numbers:
+Main numbers:
 
 - E5 with source end < target start (`posthoc_timing.py`): removes 0.8-3.9% of pairs; ridge-minus-rank
   difference for next-event rank 0.041-0.085 (frozen 0.041-0.084), lowest interval bound 0.031.

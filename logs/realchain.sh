@@ -1,5 +1,5 @@
 set -e
-cd /home/claude/vexpaper/code
+cd "$(dirname "$0")/../code"
 S="197 190 181 173 154"
 python posthoc_elims2.py build $S
 python posthoc_elims2.py score $S

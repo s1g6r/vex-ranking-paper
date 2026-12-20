@@ -1,9 +1,12 @@
 # per-event simulation rows: large, regenerated exactly by the commands in README (fixed seeds);
 # the per-grid-point means are kept in out/posthoc_twin_summary.json
+*.fff
 *.pyc
 .DS_Store
 .token
 /figs/
+NEXT.md
+RESPONSE_TO_REVIEW.md
 __pycache__/
 data/
 out/*.log
@@ -22,5 +25,8 @@ paper/*.log
 paper/*.out
 paper/build.log
 paper/config_private.tex
+paper/submission/CHECKLIST.md
+paper/submission/cover_letter.txt
+paper/submission/declarations_draft.md
 paper/submission/title_page.pdf
 paper/titlepage.pdf

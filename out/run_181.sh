@@ -1,5 +1,5 @@
 set -e
-cd /home/claude/vexpaper/code
+cd "$(dirname "$0")/../code"
 python3 build_dataset.py 181
 python3 calibrate.py 181 > ../out/calib_181.log
 python3 real.py main 181
