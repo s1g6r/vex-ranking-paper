@@ -38,5 +38,6 @@ tmp=$(mktemp -d); cp -r $L/. "$tmp"/
 pdftotext submission/manuscript_anonymous.pdf "$tmp/a.txt"; pdftotext "$tmp/manuscript.pdf" "$tmp/b.txt"
 if cmp -s "$tmp/a.txt" "$tmp/b.txt"; then echo "bundled anonymous source builds the same text"; else echo "BUNDLED SOURCE TEXT DIFFERS"; rm -rf "$tmp"; exit 1; fi
 rm -rf "$tmp"
+(cd submission && rm -f latex_anonymous.zip && zip -qr latex_anonymous.zip latex_anonymous)
 case "$anon" in \[*) echo "NOTE: anonymous repository link is still a placeholder";; esac
 echo "submission rebuilt: $(ls submission/figures | wc -l) figures"
