@@ -25,6 +25,8 @@ paper/*.log
 paper/*.out
 paper/build.log
 paper/config_private.tex
+paper/main.pdf
+paper/review.pdf
 paper/submission/CHECKLIST.md
 paper/submission/cover_letter.txt
 paper/submission/declarations_draft.md
