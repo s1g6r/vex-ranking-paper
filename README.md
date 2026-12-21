@@ -90,7 +90,9 @@ Then `python paper/make_numbers.py && python paper/make_figs.py` as in part 1.
 ## Checks
 
 - `bash reproduce_paper.sh`: frozen hashes, then numbers, tables and figures regenerated from `out/` and
-  compared byte for byte (no token needed).
+  compared with the committed files (no token needed). Use a fresh environment from `requirements.txt`
+  (`python -m venv venv && . venv/bin/activate && pip install -r requirements.txt`); figures match byte for
+  byte there, and elsewhere are compared by the text they draw.
 - `bash verify_posthoc.sh` (`FULL=1` to include the calibrated simulations): reruns the post-hoc analyses
   and compares their outputs byte for byte.
 - `VERIFICATION.md` explains what each check does and does not verify.

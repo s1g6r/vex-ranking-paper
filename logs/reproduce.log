@@ -1,5 +1,5 @@
-reproduce_paper.sh  2026-12-19T21:24:59-06:00
-commit: 2846bd0
+reproduce_paper.sh  2026-12-20T22:04:18-06:00
+commit: afba758
 python 3.13.18 numpy 2.5.3 pandas 3.0.5 scipy 1.18.1 sklearn 1.9.1 matplotlib 3.11.2
 
 == 1. frozen plan and frozen code match their hashes

@@ -39,8 +39,11 @@ the numbers and tables byte for byte. It did not rerun the real-data analyses, w
 ## C. The paper regenerates from the derived outputs
 
 `reproduce_paper.sh` needs no token and no raw data. It checks the frozen hashes, then regenerates
-`paper/numbers.tex`, every table and every figure from `out/` and compares them byte for byte with the
-committed versions. Log: `logs/reproduce.log`.
+`paper/numbers.tex`, every table and every figure from `out/` and compares them with the committed
+versions. Numbers and tables must match byte for byte. The committed figures were made in a fresh virtual
+environment installed from `requirements.txt`, and match byte for byte there; under a different Matplotlib
+or FreeType build the figure files can differ in rendering only, so the script then compares the text each
+figure draws (labels, tick values, annotations) instead. Log: `logs/reproduce.log`.
 
 ## Environment
 

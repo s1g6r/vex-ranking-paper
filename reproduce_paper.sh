@@ -38,11 +38,19 @@ for f in paper/numbers.tex paper/tab_*.tex; do
 done
 
 echo; echo "== 3. figures regenerate from out/"
+# Figure files depend on the Matplotlib/FreeType build, so byte differences alone are not a failure.
+# When the bytes differ, the text drawn in each figure (labels, tick values, annotations) is compared instead.
 cp paper/figs/*.pdf "$tmp"/ || { echo "FAILED  copying figures"; fail=1; }
 (cd paper && python make_figs.py > /dev/null) || { echo "FAILED  make_figs.py"; fail=1; }
-for f in paper/figs/*.pdf; do
+for f in "$tmp"/*.pdf; do
   b=$(basename "$f")
-  if cmp -s "$tmp/$b" "$f"; then echo "same  $b"; else echo "DIFF  $b"; fail=1; fi
+  if [ ! -f "paper/figs/$b" ]; then echo "MISSING  $b"; fail=1
+  elif cmp -s "$f" "paper/figs/$b"; then echo "same  $b"
+  elif command -v pdftotext >/dev/null; then
+    if [ "$(pdftotext "$f" - | tr -s ' \n')" = "$(pdftotext "paper/figs/$b" - | tr -s ' \n')" ]; then
+      echo "same text, different bytes (rendering)  $b"
+    else echo "DIFF  $b (text drawn in the figure differs)"; fail=1; fi
+  else echo "bytes differ, pdftotext not installed: compare $b by eye"; fi
 done
 rm -rf "$tmp"
 

@@ -14,6 +14,7 @@ NAME = {"197": "Push Back 25-26", "190": "High Stakes 24-25", "181": "Over Under
 ROLE = {"197": "exploration", "190": "exploration", "181": "confirmation", "173": "confirmation", "154": "replication"}
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+matplotlib.rcdefaults()  # ignore any local matplotlibrc, so output depends only on the pinned packages
 plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.edgecolor": GRID, "axes.labelcolor": TEXT,
                      "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.grid": True, "axes.axisbelow": True,
                      "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
