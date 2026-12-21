@@ -34,7 +34,8 @@ cd paper && latexmk -pdf main.tex
 
 ## 2. Download and reanalyze the API data (needs a token)
 
-Put a VEX Events API token in `.token` (never committed). A new download may not match the snapshot
+Request a VEX Events API token at https://events.vex.com/api/v2/accessRequest/create and put it in a
+file named `.token` at the top of the repository (never committed). A new download may not match the snapshot
 analyzed here, because the API can change past records; compare against `DATA_MANIFEST.tsv`.
 
 ```
@@ -74,7 +75,8 @@ Post-hoc analyses (added after the freeze; each writes the file named):
 | `python code/schedule_places.py $S` | `out/schedule_places.csv` | "in ranking places" |
 | `python code/posthoc_summary.py` | `out/posthoc_summary.json` | collects the above for the paper |
 
-Simulations (generated data only, no token; `logs/` has the run logs and package versions):
+Simulations (no token; the calibrated runs read `out/calib_<s>.csv`, which is included; `logs/` has the run
+logs and package versions):
 
 | Command | Output | Used for |
 |---|---|---|
