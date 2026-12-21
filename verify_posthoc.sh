@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Rerun the post-hoc analyses added in the second and third reviews from the raw data and simulation
-# code, and check that each output file comes out byte-identical to the one used in the paper.
-# Needs data/raw (API download). The long calibrated simulations (posthoc_sim.py twin, ~40 min on two
-# cores) are skipped unless FULL=1. Writes logs/verify_posthoc.log.
+# Rerun the post-hoc analyses added after the freeze and check that each output file comes out
+# byte-identical to the one used in the paper. The real-data steps (elims timing e2 strength league wmpr)
+# need data/raw from the API download and are skipped without it; the simulation steps (sims twin) need
+# only the repository. The long calibrated simulations (posthoc_sim.py twin, ~40 min on two cores) are
+# skipped unless FULL=1. Writes logs/verify_posthoc.log.
 # Optional arguments pick steps (elims timing e2 strength league wmpr sims twin); the log is appended to,
 # so long runs can be done in parts: bash verify_posthoc.sh elims; bash verify_posthoc.sh timing e2 ...
 set -u
@@ -11,6 +12,12 @@ S="197 190 181 173 154"
 LOG=logs/verify_posthoc.log
 mkdir -p logs
 STEPS="${*:-elims timing e2 strength league wmpr sims twin}"
+if [ ! -d data/raw ]; then
+  for st in elims timing e2 strength league wmpr; do
+    case " $STEPS " in *" $st "*) echo "skipping $st: needs data/raw (README part 2)";; esac
+  done
+  STEPS=$(echo " $STEPS " | sed -E 's/ (elims|timing|e2|strength|league|wmpr) / /g; s/ (elims|timing|e2|strength|league|wmpr) / /g')
+fi
 want () { case " $STEPS " in *" $1 "*) return 0;; *) return 1;; esac; }
 {
 echo; echo "verify_posthoc.sh $STEPS  $(date -Iseconds)  commit $(git rev-parse --short HEAD 2>/dev/null)"
