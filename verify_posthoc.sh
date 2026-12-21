@@ -16,7 +16,8 @@ if [ ! -d data/raw ]; then
   for st in elims timing e2 strength league wmpr; do
     case " $STEPS " in *" $st "*) echo "skipping $st: needs data/raw (README part 2)";; esac
   done
-  STEPS=$(echo " $STEPS " | sed -E 's/ (elims|timing|e2|strength|league|wmpr) / /g; s/ (elims|timing|e2|strength|league|wmpr) / /g')
+  kept=""; for st in $STEPS; do case "$st" in elims|timing|e2|strength|league|wmpr) ;; *) kept="$kept $st";; esac; done
+  STEPS="$kept"
 fi
 want () { case " $STEPS " in *" $1 "*) return 0;; *) return 1;; esac; }
 {
