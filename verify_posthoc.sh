@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the post-hoc analyses added after the freeze and check that each output file comes out
 # byte-identical to the one used in the paper. The real-data steps (elims timing e2 strength league wmpr)
-# need data/raw from the API download and are skipped without it; the simulation steps (sims twin) need
+# need data/raw from the API download and are skipped without it; the simulation steps (sims precise twin) need
 # only the repository. The long calibrated simulations (posthoc_sim.py twin, ~40 min on two cores) are
 # skipped unless FULL=1. Writes logs/verify_posthoc.log.
 # Optional arguments pick steps (elims timing e2 strength league wmpr sims twin); the log is appended to,
@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 S="197 190 181 173 154"
 LOG=logs/verify_posthoc.log
 mkdir -p logs
-STEPS="${*:-elims timing e2 strength league wmpr sims twin}"
+STEPS="${*:-elims timing e2 strength league wmpr sims precise twin}"
 if [ ! -d data/raw ]; then
   for st in elims timing e2 strength league wmpr; do
     case " $STEPS " in *" $st "*) echo "skipping $st: needs data/raw (README part 2)";; esac
@@ -43,6 +43,19 @@ want wmpr && check "python posthoc_wmpr_checks.py $S" posthoc_wmpr_checks.json p
 want sims && check "python posthoc_sim.py decompose" posthoc_sim_decompose.csv
 want sims && check "python posthoc_sim.py fixes" posthoc_sim_fixes.csv
 want sims && check "python posthoc_sim.py grid" posthoc_sim_grid.csv
+if want precise; then  # last digits of these ratios can differ across machines, so compare to 1e-9
+  echo; echo "\$ python posthoc_precise.py (seeds 1, 2 x2 reps; 11, 12 x4 reps)"
+  ptmp=$(mktemp -d)
+  (cd code && for a in "1 2" "2 2" "11 4" "12 4"; do python posthoc_precise.py $a "$ptmp/p.csv" > /dev/null || exit 1; done) || { echo "COMMAND FAILED"; fail=1; }
+  python - "$ptmp/p.csv" out/posthoc_precise_sim.csv <<'PY' || fail=1
+import sys, pandas as pd, numpy as np
+a, b = pd.read_csv(sys.argv[1]), pd.read_csv(sys.argv[2])
+ok = a[["seed", "rep"]].equals(b[["seed", "rep"]]) and np.allclose(a.iloc[:, 2:], b.iloc[:, 2:], rtol=0, atol=1e-9)
+print(("same (to 1e-9)  " if ok else "DIFF  ") + "posthoc_precise_sim.csv")
+sys.exit(0 if ok else 1)
+PY
+  rm -rf "$ptmp"
+fi
 if ! want twin; then :
 elif [ "${FULL:-0}" = 1 ]; then
   check "python posthoc_sim.py twin $S && python posthoc_sim.py twin_ext 197 2.2 2.7 3.3 4.0 && python posthoc_twin_summary.py" posthoc_twin_summary.json
@@ -51,7 +64,7 @@ else
   echo "(calibrated simulation rows not rerun; FULL=1 reruns them)"
 fi
 echo
-if [ $fail -eq 0 ]; then echo "RESULT: every rerun output identical"; else echo "RESULT: DIFFERENCES ABOVE (paper versions saved as out/*.paper)"; fi
+if [ $fail -eq 0 ]; then echo "RESULT: every rerun output matches"; else echo "RESULT: DIFFERENCES ABOVE (paper versions saved as out/*.paper)"; fi
 exit $fail
 } 2>&1 | tee -a "$LOG"
 exit "${PIPESTATUS[0]}"

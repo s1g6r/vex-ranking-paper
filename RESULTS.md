@@ -3,6 +3,15 @@
 Every number here comes from `out/summary.json` (real data) or the named `out/sim_*.csv` (simulation).
 Newest entries first.
 
+## 2026-12-25: outside reproduction on a second machine
+
+An outside rerun on a Mac (fresh clone, Python 3.13) matched the frozen hashes, numbers and all six tables
+byte for byte, the figures pixel for pixel, all 194 simulation rows, and the calibrated summary; across the
+206,176 calibrated rows only the fitted penalty `lam_hat` differed, by at most 2.6e-12. It found that
+`out/posthoc_precise_sim.csv` had replicate 0 of seeds 1 and 2 swapped (the file had been assembled by hand
+from printed output). `posthoc_precise.py` now writes each row with its seed and replicate, the file was
+regenerated from it, and the pooled figures used in the paper (mean 0.91, range 0.56-1.32) are unchanged.
+
 ## 2026-11-28: replication season, Tipping Point (154), frozen code
 
 Prediction P6 and the replication were added to PLAN.md (addendum v1.1) and committed before the data were

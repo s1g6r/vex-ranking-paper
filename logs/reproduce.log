@@ -1,5 +1,5 @@
-reproduce_paper.sh  2026-12-20T22:04:18-06:00
-commit: afba758
+reproduce_paper.sh  2026-12-25T18:26:48-06:00
+commit: 6b40e54
 python 3.13.18 numpy 2.5.3 pandas 3.0.5 scipy 1.18.1 sklearn 1.9.1 matplotlib 3.11.2
 
 == 1. frozen plan and frozen code match their hashes
@@ -29,10 +29,10 @@ same  tab_posthoc.tex
 same  tab_results.tex
 
 == 3. figures regenerate from out/
-same  fig_elims.pdf
-same  fig_fixes.pdf
 same  fig_partner.pdf
-same  fig_sim.pdf
 same  fig_splithalf.pdf
+same  fig_elims.pdf
+same  fig_sim.pdf
+same  fig_fixes.pdf
 
 RESULT: everything regenerated identically

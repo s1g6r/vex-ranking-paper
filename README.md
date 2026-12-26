@@ -18,13 +18,25 @@ Tipping Point (154) as a later replication.
 
 Two different things can be reproduced, and they need different inputs.
 
+## Setup
+
+- Python 3.13 (tested with 3.13.18; older versions such as 3.9 cannot install the pinned NumPy).
+- Not installed by pip: a TeX distribution with `pdflatex`, `bibtex` and `latexmk` (packages used include
+  endfloat, setspace, xurl and caption), Poppler (`pdftotext`, `pdftops`) and `zip`.
+- Run every command from the top of the repository, in Bash.
+
+```
+python3.13 -m venv venv
+. venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
 ## 1. Rebuild the paper from the derived outputs (no API token)
 
 The repository includes the summary outputs (`out/*.json`, `out/*.csv`) and the small per-event files the
 figures need (`out/splithalf_*.parquet`, `out/posthoc_splithalf_*.parquet`). From these:
 
 ```
-pip install -r requirements.txt
 python paper/make_numbers.py      # -> paper/numbers.tex and the six tab_*.tex tables
 python paper/make_figs.py         # -> paper/figs/*.pdf
 cd paper && latexmk -pdf main.tex
@@ -37,8 +49,9 @@ cd paper && latexmk -pdf main.tex
 Request a VEX Events API token at https://events.vex.com/api/v2/accessRequest/create and put it in a
 file named `.token` at the top of the repository (never committed). A new download may not match the snapshot
 analyzed here, because the API can change past records; compare against `DATA_MANIFEST.tsv`.
+Run this block in Bash: zsh passes `$S` as a single argument.
 
-```
+```bash
 S="197 190 181 173 154"
 python code/fetch.py $S                     # raw responses -> data/raw (rate limited, slow)
 python code/fetch_teams.py                  # team grade listing -> out/team_grades.csv
@@ -66,7 +79,7 @@ Post-hoc analyses (added after the freeze; each writes the file named):
 | `python code/posthoc_date_check.py $S` | `out/posthoc_date_check.json` | no event is missing a start or end date |
 | `python code/posthoc_wmpr_checks.py $S` | `out/posthoc_wmpr_checks.json` | WMPR pseudo-inverse checks |
 | `python code/posthoc_strength_common.py $S` | `out/posthoc_strength_common.json` | outcome-only and common-row comparisons (Table 4) |
-| `python code/posthoc_precise.py SEED REPS` | `out/posthoc_precise_sim.csv` | 20+ appearance check |
+| `python code/posthoc_precise.py SEED REPS out/posthoc_precise_sim.csv` (seeds 1, 2 with 2 reps; 11, 12 with 4) | `out/posthoc_precise_sim.csv` | 20+ appearance check |
 | `python code/posthoc_partner.py` | `out/posthoc_partner.json` | Table 2 (win-rate units) |
 | `python code/posthoc_aligned.py` | `out/posthoc_aligned.json` | count-reconciled subset |
 | `python code/posthoc_audit.py` | `out/posthoc_audit.json` | leagues (name-based), 0-0 matches, records, balance |
@@ -92,11 +105,12 @@ Then `python paper/make_numbers.py && python paper/make_figs.py` as in part 1.
 ## Checks
 
 - `bash reproduce_paper.sh`: frozen hashes, then numbers, tables and figures regenerated from `out/` and
-  compared with the committed files (no token needed). Use a fresh environment from `requirements.txt`
-  (`python -m venv venv && . venv/bin/activate && pip install -r requirements.txt`); figures match byte for
-  byte there, and elsewhere are compared by the text they draw.
+  compared with the committed files (no token needed). In the environment from Setup the figures match byte
+  for byte; elsewhere they are compared by the text they draw. The anonymous download leaves out PDF files,
+  so there the figures are generated and the comparison is reported as skipped.
 - `bash verify_posthoc.sh` (`FULL=1` to include the calibrated simulations): reruns the post-hoc analyses
-  and compares their outputs byte for byte.
+  and compares their outputs, byte for byte except the 20+ appearance check (to 1e-9). The real-data steps
+  need `data/raw` and are skipped without it.
 - `VERIFICATION.md` explains what each check does and does not verify.
 
 ## Notes

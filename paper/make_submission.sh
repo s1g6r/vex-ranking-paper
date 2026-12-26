@@ -20,6 +20,7 @@ for f in $(grep -o 'figs/fig_[a-z]*\.pdf' main.tex); do pdftops -eps $f submissi
 
 # anonymous LaTeX source: same text, but its config carries only the anonymous repository link
 L=submission/latex_anonymous
+mkdir -p "$L/figs"
 cp main.tex manuscript.tex numbers.tex tab_*.tex refs.bib manuscript.bbl ai_statement.tex $L/
 rm -f $L/figs/*; cp figs/*.pdf $L/figs/
 anon=$(sed -n 's/^\\newcommand{\\anonRepoURL}{\(.*\)}$/\1/p' config.tex)

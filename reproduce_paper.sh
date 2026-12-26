@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Check that the paper's numbers, tables and figures regenerate from the derived outputs in out/,
-# without the API token or the raw data. Exact figure bytes depend on the Matplotlib build and fonts;
-# numbers and tables should match on any machine with the pinned packages. Writes logs/reproduce.log. Exits non-zero on any mismatch.
+# without the API token or the raw data. Numbers and tables must match byte for byte. Figure files depend
+# on the Matplotlib/FreeType build, so when their bytes differ the text each figure draws is compared
+# instead; if the reference figures are absent (the anonymous download leaves out PDFs) they are generated
+# and the comparison is reported as skipped. Writes logs/reproduce.log. Exits non-zero on any mismatch.
 #   bash reproduce_paper.sh
 set -u
 cd "$(dirname "$0")"
@@ -38,24 +40,35 @@ for f in paper/numbers.tex paper/tab_*.tex; do
 done
 
 echo; echo "== 3. figures regenerate from out/"
-# Figure files depend on the Matplotlib/FreeType build, so byte differences alone are not a failure.
-# When the bytes differ, the text drawn in each figure (labels, tick values, annotations) is compared instead.
-cp paper/figs/*.pdf "$tmp"/ || { echo "FAILED  copying figures"; fail=1; }
+FIGS="fig_partner fig_splithalf fig_elims fig_sim fig_fixes"
+mkdir -p "$tmp/figs"
+have_ref=1
+for n in $FIGS; do [ -f "paper/figs/$n.pdf" ] || have_ref=0; done
+if [ $have_ref = 1 ]; then cp paper/figs/*.pdf "$tmp/figs/" || { echo "FAILED  copying figures"; fail=1; }
+else echo "reference figures not found in paper/figs (the anonymous download leaves out PDFs): generating only"; fi
+mkdir -p paper/figs
 (cd paper && python make_figs.py > /dev/null) || { echo "FAILED  make_figs.py"; fail=1; }
-for f in "$tmp"/*.pdf; do
-  b=$(basename "$f")
-  if [ ! -f "paper/figs/$b" ]; then echo "MISSING  $b"; fail=1
-  elif cmp -s "$f" "paper/figs/$b"; then echo "same  $b"
+text_only=0; skipped=0
+for n in $FIGS; do
+  f="paper/figs/$n.pdf"; r="$tmp/figs/$n.pdf"
+  if [ ! -f "$f" ]; then echo "MISSING  $n.pdf (not generated)"; fail=1
+  elif [ $have_ref = 0 ]; then echo "generated, not compared  $n.pdf"; skipped=1
+  elif cmp -s "$r" "$f"; then echo "same  $n.pdf"
   elif command -v pdftotext >/dev/null; then
-    if [ "$(pdftotext "$f" - | tr -s ' \n')" = "$(pdftotext "paper/figs/$b" - | tr -s ' \n')" ]; then
-      echo "same text, different bytes (rendering)  $b"
-    else echo "DIFF  $b (text drawn in the figure differs)"; fail=1; fi
-  else echo "bytes differ, pdftotext not installed: compare $b by eye"; fi
+    ta=$(pdftotext "$r" - 2>/dev/null) && tb=$(pdftotext "$f" - 2>/dev/null) \
+      || { echo "FAILED  pdftotext on $n.pdf"; fail=1; continue; }
+    if [ "$(echo "$ta" | tr -s ' \n')" = "$(echo "$tb" | tr -s ' \n')" ]; then
+      echo "same text, different bytes (rendering only)  $n.pdf"; text_only=1
+    else echo "DIFF  $n.pdf (text drawn in the figure differs)"; fail=1; fi
+  else echo "bytes differ and pdftotext is not installed: not compared  $n.pdf"; skipped=1; fi
 done
 rm -rf "$tmp"
 
 echo
-if [ $fail -eq 0 ]; then echo "RESULT: everything regenerated identically"; else echo "RESULT: MISMATCHES ABOVE"; fi
+if [ $fail -ne 0 ]; then echo "RESULT: MISMATCHES ABOVE"
+elif [ $skipped = 1 ]; then echo "RESULT: hashes, numbers and tables match; figures generated but not compared"
+elif [ $text_only = 1 ]; then echo "RESULT: hashes, numbers and tables match byte for byte; figures match by their text"
+else echo "RESULT: everything regenerated identically"; fi
 exit $fail
 } 2>&1 | tee "$LOG"
 exit "${PIPESTATUS[0]}"
